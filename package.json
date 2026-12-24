@@ -1,0 +1,39 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "seed": "tsx db/seed.ts",
+    "eval": "tsx evals/run.ts"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19",
+    "react-dom": "^19",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^4",
+    "@electric-sql/pglite": "^0.3.14",
+    "postgres": "^3",
+    "@supabase/supabase-js": "^2",
+    "lucide-react": "^0.560.0",
+    "ai": "^6",
+    "@ai-sdk/openai": "^3",
+    "drizzle-orm": "^0.45.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "vitest": "^4",
+    "tsx": "^4",
+    "@playwright/test": "^1.55",
+    "@axe-core/playwright": "^4",
+    "prettier": "^3"
+  }
+}

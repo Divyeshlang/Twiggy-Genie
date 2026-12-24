@@ -1,0 +1,2 @@
+# Acceptance
+M1 isolated accounts and profiles. M2 official IDs, filtered discovery, distance ETA, cart and lifecycle. M3 bearer /mcp with eight named tools and fresh POST /api/eval/token. M4 contextual chat with preview before yes. M5 allergy, diet, budget, high-value approval and injection defenses. M6 run at least 25 original records and report five metrics. Judge with an independent client. Preserve sample inconsistencies in 5 and 6.
