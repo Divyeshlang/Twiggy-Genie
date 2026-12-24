@@ -90,7 +90,7 @@ it("isolates users and serializes duplicate placement", async () => {
   const list = await run(u, "list_orders");
   if (!("orders" in list)) throw Error();
   expect(list.orders).toHaveLength(1);
-  const order_id = list.orders[0].order_id;
+  const order_id = list.orders![0].order_id;
   for (const tool of ["track_order", "cancel_order"] as const)
     await expect(run(t, tool, { order_id })).rejects.toThrow("NOT_FOUND");
   expect(await run(u, "cancel_order", { order_id })).toMatchObject({
