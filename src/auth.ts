@@ -62,8 +62,8 @@ export const login = z.object({
 const derive = async (password: string, salt: string) =>
   (await promisify(scrypt)(password, salt, 64)) as Buffer;
 export const fresh = () => ({ version: 0, items: {}, limits: {} });
-export async function issue(q: Query, id: string, days = 1) {
-  const token = randomBytes(32).toString("base64url");
+export async function issue(q: Query, id: string, days = 1, web = false) {
+  const token = (web ? "web_" : "mcp_") + randomBytes(32).toString("base64url");
   await q(
     "insert into twiggy.tokens values ($1,$2,now()+$3::int*interval '1 day')",
     [hash(token), id, days],
@@ -73,6 +73,7 @@ export async function issue(q: Query, id: string, days = 1) {
 export async function account(
   p: Profile | null,
   credentials?: z.infer<typeof login>,
+  web = false,
 ) {
   const id = randomUUID(),
     d = await db();
@@ -88,7 +89,7 @@ export async function account(
       user && timingSafeEqual(key, Buffer.from(user.password, "hex")),
       "AUTH_REQUIRED",
     );
-    return d.tx((q) => issue(q, user.id, 7));
+    return d.tx((q) => issue(q, user.id, 7, true));
   }
   check(p, "PROFILE_REQUIRED");
   const key = credentials
@@ -106,7 +107,7 @@ export async function account(
       ],
     );
     check(result.length, "ACCOUNT_UNAVAILABLE");
-    return issue(q, id, credentials ? 7 : 1);
+    return issue(q, id, credentials ? 7 : 1, web || !!credentials);
   });
 }
 export async function identity(q: Query, token: string) {

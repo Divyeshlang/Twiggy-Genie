@@ -5,3 +5,4 @@ Started from empty ACCIO. Inspected workspace and installed tools with Get-Child
 See docs/codex-evidence for stage details. Git log supplies exact commit identifiers and diffs.
 2026-12-24 • Commerce milestone and seed failure documented in 03-build and 04-test. 21 tests passed.
 Local MCP verified by SDK client. Smoke details in 04-test.
+2026-12-24 • UI and integration verification complete locally. See 03-build, 04-test, 05-review and screenshots. Development-time type checks and browser corrections documented there.

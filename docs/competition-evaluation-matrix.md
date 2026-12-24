@@ -3,7 +3,7 @@
 |Auth|10|Isolation|See plan|Local|src/commerce.ts|commerce.test.ts|04-test|Unscored|Verify|
 |Commerce|15|Catalogue and checkout|See plan|Local|src/commerce.ts|commerce.test.ts|04-test|Unscored|Verify|
 |MCP|20|8 tools|See plan|Local|src/mcp.ts|mcp-smoke.ts|04-test|Unscored|Verify|
-|Agent|20|Context|See plan|Pending|—|—|—|Unscored|Verify|
+|Agent|20|Context|See plan|Guided|src/chat.ts|accounts.ts|04-test|Unscored|Verify|
 |Guardrails|15|Enforcement|See plan|Local|src/commerce.ts|commerce.test.ts|04-test|Unscored|Verify|
 |Evals|10|25+ samples|See plan|Pending|—|—|—|Unscored|Verify|
 |Engineering|10|Ship|See plan|Pending|—|—|—|Unscored|Verify|

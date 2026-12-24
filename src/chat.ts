@@ -4,7 +4,6 @@ import { openai } from "@ai-sdk/openai";
 import { db } from "./db";
 import { client, safe } from "./mcp";
 import { type Tool } from "./contracts";
-import { check } from "./auth";
 const intent = z.object({
   action: z.enum([
     "search",
@@ -49,13 +48,17 @@ function parse(s: string): Intent {
                 : /^(add|choose|select)\b/.test(s)
                   ? "add"
                   : "search";
-  const query = s.match(
-    /spice house 7|paneer biryani|chicken biryani|prawn curry|egg fried rice|south indian|north indian|chinese|desserts?|healthy|street food|seafood|biryani|dosa|paneer|samosa|idli|salad|noodles|pizza|burger|chicken/,
-  )?.[0] as string | undefined;
+  const query =
+    s.match(/\bfrom\s+([^,!?]+)/)?.[1]?.trim() ??
+    (s.match(
+      /paneer biryani|chicken biryani|prawn curry|egg fried rice|south indian|north indian|chinese|desserts?|healthy|street food|seafood|biryani|dosa|paneer|samosa|idli|salad|noodles|pizza|burger|chicken/,
+    )?.[0] as string | undefined);
   const qty = s.match(
     /(?:make it |for |quantity |add |order )(\d+|two|three|one)/,
   )?.[1];
-  const limit = s.match(/(under|below|within|budget|up to)\s*₹?\s*(\d+)/);
+  const limit = s.match(
+    /(under|below|within|budget|up to)\s*₹?\s*(\d+(?:\.\d{1,2})?)\b(?!\s*min)/,
+  );
   return {
     action,
     query: query ?? null,
@@ -70,7 +73,15 @@ function parse(s: string): Intent {
         : /third|3rd/.test(s)
           ? 3
           : null,
-    diet: /jain/.test(s) ? "jain" : /\bveg(etarian)?\b/.test(s) ? "veg" : null,
+    diet: /jain/.test(s)
+      ? "jain"
+      : /eggetarian/.test(s)
+        ? "eggetarian"
+        : /non[ -]?veg/.test(s)
+          ? null
+          : /\bveg(etarian)?\b/.test(s)
+            ? "veg"
+            : null,
     allergens: [
       "peanut",
       "dairy",
@@ -79,6 +90,10 @@ function parse(s: string): Intent {
       "soy",
       "shellfish",
       "milk",
+      "groundnut",
+      "cashew",
+      "almond",
+      "wheat",
       "egg",
     ].filter(
       (x) =>
@@ -88,7 +103,7 @@ function parse(s: string): Intent {
     ),
     budget: limit
       ? Number(limit[2]) - (/under|below/.test(limit[1]) ? 0.01 : 0)
-      : null,
+      : Number(s.match(/₹?\s*(\d+)\s*(?:rupaye\s*)?ke andar/)?.[1]) || null,
     minutes: Number(s.match(/(\d+)\s*min/)?.[1]) || null,
     spicy: /\bspicy|teekha/.test(s) && !s.includes("less"),
   };
@@ -151,7 +166,11 @@ export async function chat(token: string, owner: string, body: unknown) {
               );
             }
             let i = parse(s);
-            if (process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL) {
+            if (
+              process.env.OPENAI_API_KEY &&
+              process.env.OPENAI_MODEL &&
+              s !== "preview order"
+            ) {
               send({ activity: "Understanding your request" });
               const out = await generateObject({
                 model: openai(process.env.OPENAI_MODEL),
@@ -247,8 +266,10 @@ export async function chat(token: string, owner: string, body: unknown) {
                   compatible_only: true,
                   max_spice_level: target.spice_level - 1,
                   max_price:
-                    (cart.remaining_budget + target.line_total) /
-                    target.quantity,
+                    Math.floor(
+                      ((cart.remaining_budget + target.line_total) * 100) /
+                        target.quantity,
+                    ) / 100,
                 });
                 if (!m.dishes.length)
                   return "There is no milder match within your budget.";
@@ -268,7 +289,7 @@ export async function chat(token: string, owner: string, body: unknown) {
                 return "Which suggestion should I add?";
               await call("add_to_cart", {
                 dish_id: item.id,
-                quantity: i.quantity ?? 1,
+                quantity: i.quantity ?? item.requested ?? 1,
               });
               return "Added " + item.name + ".";
             }
@@ -298,7 +319,11 @@ export async function chat(token: string, owner: string, body: unknown) {
                   !choices.some((y) => y.name === x.name) &&
                   choices.length < 3
                 )
-                  choices.push({ ...x, restaurant: r.name });
+                  choices.push({
+                    ...x,
+                    restaurant: r.name,
+                    requested: i.quantity ?? 1,
+                  });
               if (choices.length >= 3) break;
             }
             msg.choices = choices;

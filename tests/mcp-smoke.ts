@@ -21,6 +21,16 @@ async function test() {
   const t = await make(),
     t2 = await make();
   assert.notEqual(t, t2);
+  assert.equal(
+    (
+      await fetch(origin + "/api/profile", {
+        method: "PATCH",
+        headers: { Authorization: "Bearer " + t },
+        body: "{}",
+      })
+    ).status,
+    403,
+  );
   const c = await client(t, origin),
     other = await client(t2, origin);
   try {

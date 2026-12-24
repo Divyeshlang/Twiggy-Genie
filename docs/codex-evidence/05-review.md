@@ -1,0 +1,8 @@
+# Local Codex review • 2026-12-24
+Self-review of src/auth.ts, src/app/api, src/chat.ts and src/db.ts. No independent GitHub review yet.
+
+- High. A bearer credential could reach preference and session administration endpoints. Token generation now binds the scope prefix into the stored digest. Middleware requires a web session for these endpoints. Verified with SDK smoke and cookie-substitution checks in accounts.ts.
+- High. Tests inherited DATABASE_URL. Vitest now unconditionally uses in-memory PGlite. HTTP tests create disposable profiles on the target service, so run against isolated instances only.
+- Medium. An unavailable cuisine shortcut failed the first guest checkout. See 03-build for the fix. Production-browser rerun passed.
+- Medium. Two navigation landmarks lacked distinguishable names. Labelled both and repeated axe on the initial screen.
+- Open. Add distributed rate limits, automated temporary-data retention, protected hosted database roles and independent security review before public production. Conversation storage contains historical preview IDs, granted only to the owner. Redact expired IDs before long-term retention. The transport can validate state but cannot attest that an outside assistant obtained human consent.

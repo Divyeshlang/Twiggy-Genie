@@ -59,7 +59,7 @@ export function catalogue() {
   return { rs, ds };
 }
 async function connect() {
-  const url = process.env.DATABASE_URL;
+  const url = process.env.VITEST ? undefined : process.env.DATABASE_URL;
   if (!url) mkdirSync(".local", { recursive: true });
   const pg = url ? postgres(url, { prepare: false, max: 4 }) : null;
   const lite = pg

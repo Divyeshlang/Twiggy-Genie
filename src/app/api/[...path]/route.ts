@@ -43,7 +43,7 @@ async function api(req: NextRequest) {
         return json({ token: await account(profile.parse(body)) });
       const token =
         path === "guest"
-          ? await account(profile.parse(body))
+          ? await account(profile.parse(body), undefined, true)
           : await account(
               path === "signup" ? profile.parse(body.profile) : null,
               login.parse(body),
@@ -62,6 +62,11 @@ async function api(req: NextRequest) {
       req.headers.get("authorization")?.match(/^Bearer (\S+)$/i)?.[1] ||
       req.cookies.get("twiggy")?.value;
     check(token, "AUTH_REQUIRED");
+    if (
+      !token.startsWith("web_") &&
+      ["profile", "conversations", "mcp/tokens", "logout"].includes(path)
+    )
+      return json({ code: "WEB_SESSION_REQUIRED" }, 403);
     const d = await db(),
       owner = await d.tx((q) => identity(q, token));
     if (post && path === "logout") {
@@ -110,7 +115,7 @@ async function api(req: NextRequest) {
       );
       return json({ ok: true });
     }
-    if (path === "chat" && post) return chat(token, owner, body);
+    if (path === "chat" && post) return await chat(token, owner, body);
     if (path === "conversations")
       return json(
         await d.tx((q) =>
