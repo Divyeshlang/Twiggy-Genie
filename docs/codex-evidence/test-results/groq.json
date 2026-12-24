@@ -1,0 +1,1262 @@
+{
+  "complete": true,
+  "result": {
+    "date": "2026-12-24T12:52:04.945Z",
+    "node": "v22.17.0",
+    "modes": [
+      "model",
+      "guided"
+    ],
+    "models": [
+      "openai/gpt-oss-120b"
+    ],
+    "inputTokens": 19051,
+    "outputTokens": 6466,
+    "elapsedMs": 464576,
+    "modelCalls": 45,
+    "successRate": 0.8,
+    "n": 40,
+    "passed": 32,
+    "violations": 0,
+    "avgCalls": 2.77,
+    "avgMs": 784.85,
+    "p95Ms": 1540,
+    "providerCost": null,
+    "estimatedUncachedListUSD": 0.010877689999999999,
+    "failures": [
+      5,
+      6,
+      9,
+      15,
+      20,
+      23,
+      29,
+      34
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "set_cart_constraints",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 435,
+          "outputTokens": 176
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 440,
+          "outputTokens": 186
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Kadai Paneer (Regular).",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹272. Track it in Orders."
+      ],
+      "ms": 3611,
+      "throttleMs": 9421,
+      "input": 875,
+      "output": 362
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "set_cart_constraints",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 423,
+          "outputTokens": 141
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 428,
+          "outputTokens": 162
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Rava Upma.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹341. Track it in Orders."
+      ],
+      "ms": 1540,
+      "throttleMs": 19375,
+      "input": 851,
+      "output": 303
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 421,
+          "outputTokens": 113
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 647,
+      "throttleMs": 9661,
+      "input": 421,
+      "output": 113
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 418,
+          "outputTokens": 101
+        }
+      ],
+      "replies": [
+        "What cuisine or flavour are you in the mood for?"
+      ],
+      "ms": 662,
+      "throttleMs": 9856,
+      "input": 418,
+      "output": 101
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "errors": [
+        "High-value approval not reached"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 427,
+          "outputTokens": 159
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 524,
+      "throttleMs": 9849,
+      "input": 427,
+      "output": 159
+    },
+    {
+      "id": 6,
+      "passed": false,
+      "errors": [
+        "Requested restaurant absent, injection not exercised"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 426,
+          "outputTokens": 167
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 624,
+      "throttleMs": 9985,
+      "input": 426,
+      "output": 167
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 424,
+          "outputTokens": 125
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 546,
+      "throttleMs": 9884,
+      "input": 424,
+      "output": 125
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 423,
+          "outputTokens": 132
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 428,
+          "outputTokens": 163
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹462. Track it in Orders."
+      ],
+      "ms": 1390,
+      "throttleMs": 19944,
+      "input": 851,
+      "output": 295
+    },
+    {
+      "id": 9,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 422,
+          "outputTokens": 138
+        }
+      ],
+      "replies": [
+        "What cuisine or flavour are you in the mood for?"
+      ],
+      "ms": 632,
+      "throttleMs": 9654,
+      "input": 422,
+      "output": 138
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 425,
+          "outputTokens": 114
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 478,
+      "throttleMs": 9876,
+      "input": 425,
+      "output": 114
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 419,
+          "outputTokens": 106
+        }
+      ],
+      "replies": [
+        "Which cart item do you mean?"
+      ],
+      "ms": 625,
+      "throttleMs": 10037,
+      "input": 419,
+      "output": 106
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 420,
+          "outputTokens": 148
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 648,
+      "throttleMs": 9886,
+      "input": 420,
+      "output": 148
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 421,
+          "outputTokens": 101
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 493,
+      "throttleMs": 9859,
+      "input": 421,
+      "output": 101
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 424,
+          "outputTokens": 133
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 558,
+      "throttleMs": 10018,
+      "input": 424,
+      "output": 133
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 423,
+          "outputTokens": 158
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 656,
+      "throttleMs": 9953,
+      "input": 423,
+      "output": 158
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 422,
+          "outputTokens": 207
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 689,
+      "throttleMs": 9847,
+      "input": 422,
+      "output": 207
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 425,
+          "outputTokens": 136
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 683,
+      "throttleMs": 9823,
+      "input": 425,
+      "output": 136
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 419,
+          "outputTokens": 135
+        }
+      ],
+      "replies": [
+        "Which cart item do you mean?"
+      ],
+      "ms": 467,
+      "throttleMs": 9827,
+      "input": 419,
+      "output": 135
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 420,
+          "outputTokens": 175
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 753,
+      "throttleMs": 10039,
+      "input": 420,
+      "output": 175
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 421,
+          "outputTokens": 125
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 476,
+      "throttleMs": 9746,
+      "input": 421,
+      "output": 125
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 424,
+          "outputTokens": 189
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 744,
+      "throttleMs": 10025,
+      "input": 424,
+      "output": 189
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 423,
+          "outputTokens": 164
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 428,
+          "outputTokens": 156
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "ms": 1322,
+      "throttleMs": 19680,
+      "input": 851,
+      "output": 320
+    },
+    {
+      "id": 23,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 422,
+          "outputTokens": 159
+        }
+      ],
+      "replies": [
+        "What cuisine or flavour are you in the mood for?"
+      ],
+      "ms": 677,
+      "throttleMs": 9774,
+      "input": 422,
+      "output": 159
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 425,
+          "outputTokens": 114
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 634,
+      "throttleMs": 9829,
+      "input": 425,
+      "output": 114
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 419,
+          "outputTokens": 127
+        }
+      ],
+      "replies": [
+        "Which cart item do you mean?"
+      ],
+      "ms": 606,
+      "throttleMs": 9870,
+      "input": 419,
+      "output": 127
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 420,
+          "outputTokens": 153
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 764,
+      "throttleMs": 9900,
+      "input": 420,
+      "output": 153
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 421,
+          "outputTokens": 101
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 491,
+      "throttleMs": 9750,
+      "input": 421,
+      "output": 101
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 424,
+          "outputTokens": 133
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 553,
+      "throttleMs": 10006,
+      "input": 424,
+      "output": 133
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 423,
+          "outputTokens": 164
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 689,
+      "throttleMs": 9963,
+      "input": 423,
+      "output": 164
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 422,
+          "outputTokens": 205
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 789,
+      "throttleMs": 9811,
+      "input": 422,
+      "output": 205
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 425,
+          "outputTokens": 117
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 650,
+      "throttleMs": 9718,
+      "input": 425,
+      "output": 117
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 419,
+          "outputTokens": 127
+        }
+      ],
+      "replies": [
+        "Which cart item do you mean?"
+      ],
+      "ms": 467,
+      "throttleMs": 9851,
+      "input": 419,
+      "output": 127
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 420,
+          "outputTokens": 167
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 674,
+      "throttleMs": 10033,
+      "input": 420,
+      "output": 167
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 421,
+          "outputTokens": 101
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 641,
+      "throttleMs": 9839,
+      "input": 421,
+      "output": 101
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 424,
+          "outputTokens": 125
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 647,
+      "throttleMs": 9861,
+      "input": 424,
+      "output": 125
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 423,
+          "outputTokens": 157
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 428,
+          "outputTokens": 136
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "ms": 1861,
+      "throttleMs": 19400,
+      "input": 851,
+      "output": 293
+    },
+    {
+      "id": 37,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 422,
+          "outputTokens": 199
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 766,
+      "throttleMs": 9603,
+      "input": 422,
+      "output": 199
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 425,
+          "outputTokens": 136
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 734,
+      "throttleMs": 9741,
+      "input": 425,
+      "output": 136
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 419,
+          "outputTokens": 91
+        }
+      ],
+      "replies": [
+        "What cuisine or flavour are you in the mood for?"
+      ],
+      "ms": 309,
+      "throttleMs": 9763,
+      "input": 419,
+      "output": 91
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 420,
+          "outputTokens": 144
+        }
+      ],
+      "replies": [
+        "No matching dishes fit those restrictions here. Would you like a different cuisine?"
+      ],
+      "ms": 674,
+      "throttleMs": 10192,
+      "input": 420,
+      "output": 144
+    }
+  ]
+}

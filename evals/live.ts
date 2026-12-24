@@ -8,7 +8,8 @@ import { POST as mcp } from "../src/app/mcp/route";
 // Bind the application's actual handlers to a temporary, isolated loopback listener.
 async function main() {
   const check = process.argv.includes("--check");
-  if (check) {
+  const guided = process.argv.includes("--guided");
+  if (check || guided) {
     delete process.env.GROQ_API_KEY;
     delete process.env.OPENAI_API_KEY;
   } else if (

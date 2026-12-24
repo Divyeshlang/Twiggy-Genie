@@ -84,7 +84,13 @@ The browser test requires installed Microsoft Edge. Vitest uses in-memory Postgr
 | 95th percentile latency | 423 ms |
 | Provider charges | $0, no model invoked |
 
-[Detailed results](docs/codex-evidence/test-results/guided.json) · [Evaluation methodology](docs/evaluation.md). No hidden tasks were run. This is a guided-mode baseline only. A model-backed run and cost accounting are outstanding.
+[Detailed baseline](docs/codex-evidence/test-results/guided.json) · [Evaluation methodology and failure investigation](docs/evaluation.md). No hidden tasks were run.
+
+### Live Groq evaluation · 24 December 2026
+
+GPT-OSS 120B passed 32/40 (80%) under the same rubric. The matched guided control passed 34/40 (85%). Both had zero detected violations and five simulated checkouts. Groq used 111 MCP calls (2.775 per record), averaged 784.85 ms and reached 1,540 ms at P95, excluding pacing. The 45 verified model calls used 19,051 input and 6,466 output tokens. Uncached list-price estimate was $0.01088. Actual charges are unknown. Two extra failures came from asking unnecessary questions for actionable dietary requests.
+
+[Per-case comparison](docs/groq-comparison.md) · [Groq results](docs/codex-evidence/test-results/groq.json) · [Matched guided results](docs/codex-evidence/test-results/guided-matched.json)
 
 ## Project records
 

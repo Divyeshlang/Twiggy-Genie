@@ -4,6 +4,7 @@ import { catalogue } from "../src/db";
 import { groqModel } from "../src/model";
 import { setTimeout as pause } from "node:timers/promises";
 const live = process.argv.includes("--live");
+const isolatedGuided = process.argv.includes("--guided");
 const url =
   process.env.APP_ORIGIN ||
   (live ? "http://127.0.0.1:3101" : "http://127.0.0.1:3100");
@@ -186,7 +187,11 @@ export async function runEvaluation() {
     throw Error("Expected 40 official records");
   mkdirSync(".local", { recursive: true });
   const started = Date.now();
-  const file = live ? ".local/live-" + started + ".json" : ".local/evals.json";
+  const file = live
+    ? ".local/live-" + started + ".json"
+    : isolatedGuided
+      ? ".local/guided-" + started + ".json"
+      : ".local/evals.json";
   const rows = [];
   for (const s of samples) {
     const row = await evaluate(s);
@@ -244,4 +249,4 @@ export async function runEvaluation() {
   console.log("Report", file);
   if (result.violations || rows.every((x) => !x.passed)) process.exitCode = 1;
 }
-if (!live) void runEvaluation();
+if (!live && !isolatedGuided) void runEvaluation();

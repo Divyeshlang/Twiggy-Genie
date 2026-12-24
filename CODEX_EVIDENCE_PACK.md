@@ -20,3 +20,7 @@ Local MCP verified by SDK client. Smoke details in 04-test.
 
 Original session export unavailable. Repository evidence intentionally excludes credentials, private account data and raw dataset files.
 2026-12-24 • User requested local live LLM integration and 40 real intents. Groq model adapter and isolated runner added. Actual provider inference pending a private key. See 03-build and 04-test. No publication or deployment.
+
+## Live benchmark · 24 December 2026
+
+User requested a Groq run, comparison and failure investigation with no publication or deployment. Local evaluation completed on Node 22.17.0 with 40 distinct official IDs. [Live comparison](docs/groq-comparison.md) and [failure investigation](docs/evaluation.md) record 32 live vs 34 guided passes. [Test evidence](docs/codex-evidence/04-test.md) records commands, checks and outcomes. The data, scoring checks and application logic were unchanged. Git history for evals/compare.ts identifies the local analysis commit. Only the requested synthetic messages were used for inference. No secrets were saved in the reports.

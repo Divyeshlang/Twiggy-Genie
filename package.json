@@ -10,6 +10,7 @@
     "test": "vitest run",
     "seed": "tsx db/seed.ts",
     "eval": "tsx evals/run.ts",
+    "eval:guided": "node --import tsx evals/live.ts --guided",
     "eval:live": "node --use-system-ca --env-file-if-exists=.env.local --import tsx evals/live.ts --live"
   },
   "dependencies": {
