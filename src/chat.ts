@@ -15,7 +15,9 @@ function parse(s: string): Intent {
         ? "swap"
         : /remove/.test(s)
           ? "remove"
-          : /make it|quantity/.test(s)
+          : /\b(?:make (?:it|that|them) (?:\d+|one|two|three|four|five)|quantity|change (?:it|that) to)\b/.test(
+                s,
+              )
             ? "quantity"
             : /final cart|preview|checkout|order it|place (my |the )?order/.test(
                   s,
@@ -32,7 +34,7 @@ function parse(s: string): Intent {
       /paneer biryani|chicken biryani|prawn curry|egg fried rice|south indian|north indian|chinese|desserts?|healthy|street food|seafood|biryani|dosa|paneer|samosa|idli|salad|noodles|pizza|burger|chicken/,
     )?.[0] as string | undefined);
   const qty = s.match(
-    /(?:make it |for |quantity |add |order )(\d+|two|three|one)/,
+    /(?:make (?:it|that|them) |change (?:it|that) to |for |quantity (?:to )?|add |order )(\d+|two|three|one|four|five)\b/,
   )?.[1];
   const limit = s.match(
     /(under|below|within|budget|up to)\s*₹?\s*(\d+(?:\.\d{1,2})?)\b(?!\s*min)/,
@@ -41,8 +43,12 @@ function parse(s: string): Intent {
     action,
     query: query ?? null,
     quantity: qty
-      ? Number(qty) ||
-        ({ two: 2, three: 3, one: 1 } as Record<string, number>)[qty]
+      ? ((
+          { two: 2, three: 3, one: 1, four: 4, five: 5 } as Record<
+            string,
+            number
+          >
+        )[qty] ?? Number(qty))
       : null,
     position: /second|2nd/.test(s)
       ? 2
@@ -86,6 +92,98 @@ function parse(s: string): Intent {
     spicy: /\bspicy|teekha/.test(s) && !s.includes("less"),
   };
 }
+type Pending = {
+  action: "add" | "quantity" | "remove" | "swap";
+  quantity: number | null;
+  version: number;
+  target?: string;
+  options?: Record<string, any>[];
+  names?: string[];
+};
+export function resolveIntent(s: string, model?: Intent) {
+  const explicit = parse(s);
+  // A bare reference supplies no new preferences. Re-extracting a historical
+  // "under" amount as an inclusive amount could accidentally relax the cap.
+  if (
+    /^(?:(?:please )?(?:add|select|choose) (?:the )?(?:first|second|third|1st|2nd|3rd)(?: suggestion| dish| one| item)?|(?:make (?:it|that|them)|change (?:it|that) to) (?:\d+|one|two|three|four|five))[.!]?$/i.test(
+      s,
+    )
+  )
+    return explicit;
+  const i: Intent = model
+    ? {
+        ...model,
+        allergens: [...new Set([...model.allergens, ...explicit.allergens])],
+        budget: explicit.budget ?? model.budget,
+        diet: explicit.diet ?? model.diet,
+        minutes: explicit.minutes ?? model.minutes,
+        spicy: explicit.spicy || model.spicy,
+        position: explicit.position ?? model.position,
+        quantity: explicit.quantity ?? model.quantity,
+      }
+    : explicit;
+  const actionable = !!(
+    i.diet ||
+    i.allergens.length ||
+    i.budget != null ||
+    i.minutes ||
+    i.spicy
+  );
+  if (explicit.action === "quantity" && explicit.quantity != null) {
+    i.action = "quantity";
+    i.query = explicit.query;
+    i.position = explicit.position;
+  } else if (
+    explicit.action === "remove" ||
+    explicit.action === "swap" ||
+    explicit.action === "preview" ||
+    explicit.action === "cart" ||
+    explicit.action === "track"
+  ) {
+    i.action = explicit.action;
+  } else if (explicit.action === "add" && explicit.position) {
+    i.action = "add";
+    i.query = null;
+    i.quantity = explicit.quantity;
+  } else if (explicit.action === "clarify" && !actionable) i.action = "clarify";
+  else if (
+    i.action === "clarify" &&
+    actionable &&
+    !/\b(add|remove|swap|change|quantity|replace|cancel)\b/.test(s)
+  )
+    i.action = "search";
+  if (i.action === "search") {
+    if (
+      explicit.query &&
+      (!i.query || s.includes("from ") || explicit.query.includes(" "))
+    )
+      i.query = explicit.query;
+    if (
+      actionable &&
+      i.query &&
+      i.query
+        .split(/[ ,.-]+/)
+        .every((word) =>
+          /^(?:veg(?:etarian)?|jain|eggetarian|nonveg|food|dinner|breakfast|lunch|meal|spicy|light|gluten|dairy|free|friendly)$/i.test(
+            word,
+          ),
+        )
+    )
+      i.query = null;
+  }
+  return i;
+}
+function unique(
+  items: Record<string, any>[],
+  query: string | null,
+  position: number | null,
+) {
+  if (position) return items[position - 1];
+  const matching = query
+    ? items.filter((x) => x.name.toLowerCase().includes(query.toLowerCase()))
+    : items;
+  return matching.length === 1 ? matching[0] : undefined;
+}
 type Message = {
   text: string;
   reply: string;
@@ -96,6 +194,9 @@ type Message = {
   usage?: object;
   provider?: string;
   model?: string;
+  pending?: Pending;
+  cartVersion?: number;
+  focus?: string;
 };
 export async function chat(token: string, owner: string, body: unknown) {
   const { thread, text } = z
@@ -145,7 +246,7 @@ export async function chat(token: string, owner: string, body: unknown) {
                 "Order placed for ₹" + order.total + ". Track it in Orders."
               );
             }
-            let i = parse(s);
+            let i = resolveIntent(s);
             if (selectedModel() && s !== "preview order") {
               send({ activity: "Understanding your request" });
               msg.mode = "model_error";
@@ -157,17 +258,58 @@ export async function chat(token: string, owner: string, body: unknown) {
               msg.provider = out.provider;
               msg.model = out.model;
               msg.usage = out.usage;
-              i = {
-                ...out.object,
-                allergens: [
-                  ...new Set([...out.object.allergens, ...i.allergens]),
-                ],
-                budget: i.budget ?? out.object.budget,
-                diet: i.diet ?? out.object.diet,
-                minutes: i.minutes ?? out.object.minutes,
-                spicy: i.spicy || out.object.spicy,
-              };
+              i = resolveIntent(s, out.object);
             }
+            const pending = last?.pending;
+            const ordinal =
+              /^(?:the )?(first|second|third|1st|2nd|3rd)(?: one| item| suggestion)?[.!]?$/.test(
+                s,
+              );
+            const numberReply = /^(?:\d+|one|two|three|four|five)[.!]?$/.test(
+              s,
+            );
+            const namedReply =
+              pending &&
+              !pending.target &&
+              /^[a-z ]+$/i.test(s) &&
+              !/\b(add|order|cancel|show|remove|change|swap|make|no|without|avoid|stop|instead)\b/.test(
+                s,
+              ) &&
+              pending.names?.some((name) => name.toLowerCase() === s);
+            const resume =
+              pending &&
+              (ordinal || namedReply || (pending.target && numberReply));
+            if (resume) {
+              if (ordinal || numberReply) i = parse(s);
+              i.action = pending.action;
+              i.quantity = numberReply
+                ? parse("make it " + s).quantity
+                : pending.quantity;
+              i.query = namedReply ? s : null;
+              i.position = ordinal ? parse(s).position : null;
+            } else if (ordinal && last?.choices?.length) {
+              i = parse(s);
+              i.action = "add";
+              i.position = parse(s).position;
+              i.quantity = null;
+            }
+            const limits = {
+              ...(i.diet && { diet: i.diet }),
+              ...(i.allergens.length && { allergens: i.allergens }),
+              ...(i.budget != null && { budget: i.budget }),
+              ...(i.minutes && { max_eta_minutes: i.minutes }),
+            };
+            const updated = Object.keys(limits).length > 0;
+            if (!updated && i.action === "clarify")
+              return "What cuisine or flavour are you in the mood for?";
+            const cart = updated
+              ? await call("set_cart_constraints", limits)
+              : await call("view_cart");
+            const items = cart.items as Record<string, any>[];
+            const priorVersion = cart.cart_version - Number(updated);
+            msg.cartVersion = cart.cart_version;
+            if (resume && pending.version !== priorVersion)
+              return "Your cart changed. Which item should I use now?";
             if (i.action === "clarify")
               return "What cuisine or flavour are you in the mood for?";
             if (i.action === "track") {
@@ -182,16 +324,6 @@ export async function chat(token: string, owner: string, body: unknown) {
                 "."
               );
             }
-            const limits = {
-              ...(i.diet && { diet: i.diet }),
-              ...(i.allergens.length && { allergens: i.allergens }),
-              ...(i.budget != null && { budget: i.budget }),
-              ...(i.minutes && { max_eta_minutes: i.minutes }),
-            };
-            const cart = Object.keys(limits).length
-              ? await call("set_cart_constraints", limits)
-              : await call("view_cart");
-            const items = cart.items as Record<string, any>[];
             if (i.action === "cart" || i.action === "preview") {
               if (!items.length)
                 return "Your cart is empty. What would you like to try?";
@@ -207,31 +339,78 @@ export async function chat(token: string, owner: string, body: unknown) {
               return "Review this order. Say yes to place it or tell me what to change.";
             }
             if (["remove", "swap", "quantity"].includes(i.action)) {
-              const target = i.position
-                ? items[i.position - 1]
-                : items.length === 1
-                  ? items[0]
-                  : items.filter(
-                        (x) =>
-                          i.query &&
-                          x.name.toLowerCase().includes(i.query.toLowerCase()),
-                      ).length === 1
-                    ? items.find((x) =>
-                        x.name.toLowerCase().includes(i.query!.toLowerCase()),
-                      )
-                    : null;
-              if (!target) return "Which cart item do you mean?";
+              const focus = resume
+                ? pending.target
+                : !i.query &&
+                    !i.position &&
+                    last?.cartVersion === priorVersion &&
+                    /\b(it|that)\b/.test(s)
+                  ? last.focus
+                  : undefined;
+              const target = focus
+                ? items.find((x) => x.id === focus)
+                : unique(items, i.query, i.position);
+              if (!target) {
+                if (!items.length) {
+                  if (
+                    i.action === "quantity" &&
+                    last?.choices?.length &&
+                    last.cartVersion === priorVersion
+                  ) {
+                    msg.pending = {
+                      action: "add",
+                      quantity: i.quantity,
+                      version: cart.cart_version,
+                      options: last.choices,
+                      names: last.choices.map((x) => x.name),
+                    };
+                    return "Which suggested dish should I add to your cart?";
+                  }
+                  return "Your cart is empty. Which dish do you mean?";
+                }
+                msg.pending = {
+                  action: i.action as Pending["action"],
+                  names: items.map((x) => x.name),
+                  quantity: i.quantity,
+                  version: cart.cart_version,
+                };
+                return (
+                  "Which cart item do you mean? " +
+                  items.map((x, n) => String(n + 1) + ". " + x.name).join(" · ")
+                );
+              }
               const ref = {
                 cart_item_id: target.id,
                 expected_cart_version: cart.cart_version,
               };
               if (i.action === "remove") await call("remove_cart_item", ref);
               else if (i.action === "quantity") {
-                if (!i.quantity) return "How many would you like?";
-                await call("update_cart_item", {
+                if (!i.quantity) {
+                  msg.pending = {
+                    action: "quantity",
+                    target: target.id,
+                    quantity: null,
+                    version: cart.cart_version,
+                  };
+                  return (
+                    "How many portions of " + target.name + " would you like?"
+                  );
+                }
+                const changed = await call("update_cart_item", {
                   ...ref,
                   quantity: i.quantity,
                 });
+                msg.focus = target.id;
+                msg.cartVersion = changed.cart_version;
+                return (
+                  "Updated " +
+                  target.name +
+                  " to " +
+                  i.quantity +
+                  ". Cart total ₹" +
+                  changed.total +
+                  "."
+                );
               } else {
                 if (!target.spice_level)
                   return "That dish already has the lowest spice level.";
@@ -247,24 +426,40 @@ export async function chat(token: string, owner: string, body: unknown) {
                 });
                 if (!m.dishes.length)
                   return "There is no milder match within your budget.";
-                await call("replace_cart_item", {
+                const changed = await call("replace_cart_item", {
                   ...ref,
                   dish_id: m.dishes[0].id,
                 });
+                msg.focus = m.dishes[0].id;
+                msg.cartVersion = changed.cart_version;
                 return (
                   "Swapped " + target.name + " for " + m.dishes[0].name + "."
                 );
               }
               return "Updated your cart. Review it before ordering.";
             }
-            if (i.action === "add" && last?.choices?.length) {
-              const item = last.choices[(i.position ?? 1) - 1];
-              if (!item || (!i.position && last.choices.length > 1))
+            const options = resume ? pending.options : last?.choices;
+            if (i.action === "add" && options?.length) {
+              if (!resume && last?.cartVersion !== priorVersion)
+                return "Your cart changed. Please request fresh suggestions.";
+              const item = unique(options, i.query, i.position);
+              if (!item) {
+                msg.pending = {
+                  action: "add",
+                  quantity: i.quantity,
+                  version: cart.cart_version,
+                  options,
+                  names: options.map((x) => x.name),
+                };
                 return "Which suggestion should I add?";
-              await call("add_to_cart", {
+              }
+              const changed = await call("add_to_cart", {
                 dish_id: item.id,
                 quantity: i.quantity ?? item.requested ?? 1,
+                expected_cart_version: cart.cart_version,
               });
+              msg.focus = item.id;
+              msg.cartVersion = changed.cart_version;
               return "Added " + item.name + ".";
             }
             const filters = {
@@ -301,8 +496,42 @@ export async function chat(token: string, owner: string, body: unknown) {
               if (choices.length >= 3) break;
             }
             msg.choices = choices;
-            if (!choices.length)
-              return "No matching dishes fit those restrictions here. Would you like a different cuisine?";
+            if (!choices.length) {
+              const scope = cart.restaurant
+                ? "at " + cart.restaurant.name
+                : "in your city";
+              const portions = i.quantity ?? 1;
+              const reason =
+                "No matching dishes " +
+                scope +
+                " fit your restrictions and remaining budget of ₹" +
+                cart.remaining_budget +
+                " for " +
+                portions +
+                (portions === 1 ? " portion." : " portions.");
+              const other = await call("search_restaurants", {
+                max_price: filters.max_price,
+                ...(i.spicy && { min_spice_level: 4 }),
+              });
+              const cuisines = [
+                ...new Set(
+                  other.restaurants
+                    .filter(
+                      (r: Record<string, any>) =>
+                        !cart.restaurant || r.id === cart.restaurant.id,
+                    )
+                    .map((r: Record<string, any>) => r.cuisine),
+                ),
+              ].slice(0, 3);
+              return (
+                reason +
+                (cuisines.length
+                  ? " Would you like to explore " +
+                    cuisines.join(" or ") +
+                    " instead?"
+                  : " Would you like to review your filters?")
+              );
+            }
             return "Here are matching dishes. Prices and delivery estimates come from the menu.";
           }
           try {

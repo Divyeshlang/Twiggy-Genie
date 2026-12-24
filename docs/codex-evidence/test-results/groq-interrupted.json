@@ -1,0 +1,97 @@
+{
+  "complete": false,
+  "rows": [
+    {
+      "id": 1,
+      "passed": false,
+      "errors": [
+        "Tool or agent failure",
+        "Missing preview"
+      ],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "set_cart_constraints",
+        "view_cart"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 495,
+          "outputTokens": 109
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 500,
+          "outputTokens": 155
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "I couldn’t complete that request. BUDGET EXCEEDED. Check your cart before trying again.",
+        "Your cart is empty. What would you like to try?"
+      ],
+      "ms": 2704,
+      "throttleMs": 9533,
+      "input": 995,
+      "output": 264
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "set_cart_constraints",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 483,
+          "outputTokens": 109
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 488,
+          "outputTokens": 156
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Rava Upma.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹341. Track it in Orders."
+      ],
+      "ms": 1303,
+      "throttleMs": 19650,
+      "input": 971,
+      "output": 265
+    }
+  ]
+}

@@ -24,3 +24,6 @@ Original session export unavailable. Repository evidence intentionally excludes 
 ## Live benchmark · 24 December 2026
 
 User requested a Groq run, comparison and failure investigation with no publication or deployment. Local evaluation completed on Node 22.17.0 with 40 distinct official IDs. [Live comparison](docs/groq-comparison.md) and [failure investigation](docs/evaluation.md) record 32 live vs 34 guided passes. [Test evidence](docs/codex-evidence/04-test.md) records commands, checks and outcomes. The data, scoring checks and application logic were unchanged. Git history for evals/compare.ts identifies the local analysis commit. Only the requested synthetic messages were used for inference. No secrets were saved in the reports.
+
+## Dialogue revision • 24 December 2026
+User requested clarification and multi-turn fixes, a live comparison against 80% and local evidence only. Starting commit 724d2c8. Updated agent and prompt, tested the guided fallback and added a distinct clarification audit. See stages 03 and 04 for the interrupted attempt and correction. No publication or deployment.

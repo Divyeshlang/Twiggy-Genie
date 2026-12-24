@@ -5,3 +5,4 @@ Codex authored transport, local SDK smoke test, optional agent and guided mode.
 Codex wrote the guided evaluation harness, reviewed results and authored the README, architecture and CI configuration. See 05-review for findings.
 2026-12-24 • Codex consulted Groq docs and implemented a Groq adapter, transport check and live evaluation runner. Provider fixtures in unit tests are excluded from the benchmark.
 2026-12-24 • User requested live benchmark and failure analysis after privately configuring Groq. GPT-OSS 120B extracted intents from 40 simulated requests and five selection follow-ups. Deterministic code controlled MCP and checkout. Codex ran a local control and audited records without publishing or deploying.
+2026-12-24 • Codex revised agent policy and built regression tests. Interrupted Groq attempt saved separately. Provider identity and aggregate token counts only in traces. No raw credentials.

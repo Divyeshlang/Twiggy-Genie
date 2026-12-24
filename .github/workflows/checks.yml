@@ -25,6 +25,7 @@ jobs:
           unzip -q /tmp/fixture.zip -d data
       - run: pnpm check
       - run: pnpm test
+      - run: node --import tsx evals/live.ts --check
       - run: pnpm build
       - name: Local transport and guided regression
         run: |

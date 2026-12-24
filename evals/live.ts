@@ -88,6 +88,8 @@ async function main() {
       console.log(
         "Local transport check passed: isolated profile, chat, MCP search and menu. No provider request.",
       );
+      const { checkDialogue } = await import("../tests/dialogue");
+      await checkDialogue(process.env.APP_ORIGIN);
       return;
     }
     const { runEvaluation } = await import("./run");
@@ -98,6 +100,7 @@ async function main() {
   }
 }
 main().catch((e) => {
+  if (process.argv.includes("--check")) console.error(e.stack);
   console.error(
     e.message.startsWith("Set GROQ_API_KEY")
       ? e.message

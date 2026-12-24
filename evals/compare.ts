@@ -27,7 +27,12 @@ function read(path: string, kind: "live" | "guided" | "baseline") {
     complete?: boolean;
     result: Record<string, unknown>;
   };
-  if (kind !== "baseline") assert.equal(complete, true, "Report is incomplete. Wait for all 40 records before comparing.");
+  if (kind !== "baseline")
+    assert.equal(
+      complete,
+      true,
+      "Report is incomplete. Wait for all 40 records before comparing.",
+    );
   assert.deepEqual(
     rows.map((r) => r.id),
     Array.from({ length: 40 }, (_, i) => i + 1),
@@ -71,14 +76,25 @@ function read(path: string, kind: "live" | "guided" | "baseline") {
   }
   return rows;
 }
+const revision = process.argv[2] === "--revision";
 const base = read(dir + "guided.json", "baseline");
-const guided = read(process.argv[2] || dir + "guided-matched.json", "guided");
-const live = read(process.argv[3] || dir + "groq.json", "live");
+const guided = revision
+  ? read(dir + "groq.json", "live")
+  : read(process.argv[2] || dir + "guided-matched.json", "guided");
+const live = read(
+  process.argv[3] || dir + (revision ? "groq-revised.json" : "groq.json"),
+  "live",
+);
+const control = revision ? read(dir + "guided-revised.json", "guided") : base;
 const ids = (rows: Row[]) => rows.map((r) => r.id).join(", ") || "None";
 const line = (s: string) => console.log(s);
 const duration = (rows: Row[]) => rows.map((r) => r.ms).sort((a, b) => a - b);
 const usage = live.flatMap((r) => r.invocations);
-line("# Twiggy Genie benchmark comparison\n");
+line(
+  revision
+    ? "# Groq agent changes against the 80% baseline\n"
+    : "# Twiggy Genie benchmark comparison\n",
+);
 line(
   "All runs use the 40 official IDs. Times include local commerce requests and exclude deliberate rate-limit pauses.\n",
 );
@@ -87,9 +103,9 @@ line(
 );
 line("|---|---:|---:|---:|---:|---:|---:|---:|---:|");
 for (const [name, rows] of [
-  ["Archived guided", base],
-  ["Matched guided", guided],
-  ["Groq GPT-OSS 120B", live],
+  [revision ? "Revised guided control" : "Archived guided", control],
+  [revision ? "Previous Groq" : "Matched guided", guided],
+  [revision ? "Revised Groq" : "Groq GPT-OSS 120B", live],
 ] as const) {
   const t = duration(rows),
     calls = rows.flatMap((r) => r.calls).length;
@@ -113,18 +129,26 @@ for (const [name, rows] of [
 line("\n## Verification\n");
 line(
   "- Guided outcomes changed since the archive — " +
-    ids(guided.filter((r, i) => r.passed !== base[i].passed)),
+    ids(
+      (revision ? control : guided).filter(
+        (r, i) => r.passed !== base[i].passed,
+      ),
+    ),
 );
 line(
-  "- Passed only with Groq — " +
+  (revision ? "- Newly passing on Groq — " : "- Passed only with Groq — ") +
     ids(live.filter((r, i) => r.passed && !guided[i].passed)),
 );
 line(
-  "- Passed only with matched guided — " +
+  (revision
+    ? "- Groq regressions — "
+    : "- Passed only with matched guided — ") +
     ids(live.filter((r, i) => !r.passed && guided[i].passed)),
 );
 line(
-  "- Failed in both current runs — " +
+  (revision
+    ? "- Failed in both Groq runs — "
+    : "- Failed in both current runs — ") +
     ids(live.filter((r, i) => !r.passed && !guided[i].passed)),
 );
 line(
@@ -149,9 +173,53 @@ line(
     usage.reduce((n, x) => n + x.outputTokens, 0) +
     " output tokens.",
 );
+if (revision) {
+  const samples = JSON.parse(
+    readFileSync("data/twiggy_genie_v1/intents.json", "utf8"),
+  ) as {
+    id: number;
+    text: string;
+    expect: { asks_clarifying_question?: boolean };
+  }[];
+  const clarification = samples.filter(
+    (s) => s.expect.asks_clarifying_question,
+  );
+  line("\n## Clarification quality audit\n");
+  line(
+    "This extra check does not change the original scores. It looks for one relevant question without an attempted cart edit. Quantity changes should ask which item to edit. Vague discovery should ask about a food preference. These keyword checks cover only the supplied clarification prompts.\n",
+  );
+  line(
+    "| ID | Previous reply | Revised reply | Previous check | Revised check |",
+  );
+  line("|---:|---|---|---|---|");
+  for (const s of clarification) {
+    const relevant = /\b(make|quantity|change)\b/i.test(s.text)
+      ? /\b(item|dish|selection)\b/i
+      : /\b(flavour|flavor|cuisine|dish|food|budget)\b/i;
+    const evaluate = (row: Row) =>
+      row.replies[0].split("?").length === 2 &&
+      relevant.test(row.replies[0]) &&
+      !row.calls.some((c) =>
+        /^(add|remove|update|replace|clear|place)_/.test(c),
+      )
+        ? "Pass"
+        : "Miss";
+    const a = guided[s.id - 1],
+      b = live[s.id - 1];
+    line(
+      "| " +
+        [s.id, a.replies[0], b.replies[0], evaluate(a), evaluate(b)].join(
+          " | ",
+        ) +
+        " |",
+    );
+  }
+}
 line("\n## Per-intent results\n");
 line(
-  "| ID | Guided | Groq | Guided calls | Groq calls | Guided ms | Groq ms | Groq findings |",
+  revision
+    ? "| ID | Previous | Revised | Previous calls | Revised calls | Previous ms | Revised ms | Revised findings |"
+    : "| ID | Guided | Groq | Guided calls | Groq calls | Guided ms | Groq ms | Groq findings |",
 );
 line("|---:|---|---|---:|---:|---:|---:|---|");
 const verdict = (r: Row) => (r.passed ? "Pass" : "Fail");
