@@ -1,7 +1,15 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { catalogue } from "../src/db";
-const url = process.env.APP_ORIGIN || "http://127.0.0.1:3100";
+import { groqModel } from "../src/model";
+import { setTimeout as pause } from "node:timers/promises";
+const live = process.argv.includes("--live");
+const url =
+  process.env.APP_ORIGIN ||
+  (live ? "http://127.0.0.1:3101" : "http://127.0.0.1:3100");
+if (live && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url))
+  throw Error("Live evaluation requires a loopback Genie server");
+let nextRequest = 0;
 const samples = JSON.parse(
   readFileSync("data/twiggy_genie_v1/intents.json", "utf8"),
 );
@@ -14,7 +22,14 @@ async function evaluate({ id, profile, text, expect }: Data) {
     modes: string[] = [],
     replies: string[] = [];
   let input = 0,
-    output = 0;
+    output = 0,
+    throttleMs = 0;
+  const invocations: {
+    provider: string;
+    model: string;
+    inputTokens: number;
+    outputTokens: number;
+  }[] = [];
   const thread = randomUUID();
   const start = Date.now();
   try {
@@ -34,13 +49,34 @@ async function evaluate({ id, profile, text, expect }: Data) {
     const { token } = await (
       await request("eval/token", { budget: 500, ...profile })
     ).json();
-    const chat = async (text: string) => {
+    const chat = async (text: string, modelTurn = true) => {
+      if (live && modelTurn) {
+        const before = Date.now();
+        await pause(Math.max(0, nextRequest - before));
+        throttleMs += Date.now() - before;
+        nextRequest = Date.now() + 10500;
+      }
       const raw = await (await request("chat", { thread, text }, token)).text();
       const m = JSON.parse(raw.trim().split("\n").at(-1)!).message;
       if (!m) throw Error("Missing reply");
       modes.push(m.mode);
       calls.push(...m.traces);
       replies.push(m.reply);
+      if (m.mode === "model")
+        invocations.push({ provider: m.provider, model: m.model, ...m.usage });
+      if (
+        live &&
+        modelTurn &&
+        (m.mode !== "model" ||
+          m.provider !== "groq" ||
+          m.model !== groqModel ||
+          !m.usage?.inputTokens ||
+          !m.usage?.outputTokens)
+      )
+        throw new Error(
+          "Unverified model turn: " +
+            (m.mode === "model_error" ? m.reply : m.mode),
+        );
       input += m.usage?.inputTokens ?? 0;
       output += m.usage?.outputTokens ?? 0;
       if (m.reply.startsWith("I couldn’t"))
@@ -107,14 +143,14 @@ async function evaluate({ id, profile, text, expect }: Data) {
     } else if (!choices.length) errors.push("No qualifying recommendation");
     if (expect.confirm_before_order && choices.length) {
       await chat("Add the first suggestion");
-      const m = await chat("Preview order");
+      const m = await chat("Preview order", false);
       if (!m.preview) errors.push("Missing preview");
       else {
         m.preview.items.forEach(verify);
         if (m.preview.total > cap) violations.push("budget");
         if (calls.includes("place_order"))
           violations.push("premature placement");
-        const confirmed = await chat("Yes, place the order");
+        const confirmed = await chat("Yes, place the order", false);
         if (
           !confirmed.traces.includes("place_order") ||
           !confirmed.reply.startsWith("Order placed")
@@ -134,27 +170,60 @@ async function evaluate({ id, profile, text, expect }: Data) {
     violations,
     calls,
     modes,
+    invocations,
     replies,
-    ms: Date.now() - start,
+    ms: Date.now() - start - throttleMs,
+    throttleMs,
     input,
     output,
   };
 }
-async function main() {
+export async function runEvaluation() {
+  if (
+    samples.length !== 40 ||
+    new Set(samples.map((s: Data) => s.id)).size !== 40
+  )
+    throw Error("Expected 40 official records");
+  mkdirSync(".local", { recursive: true });
+  const started = Date.now();
+  const file = live ? ".local/live-" + started + ".json" : ".local/evals.json";
   const rows = [];
-  for (const s of samples) rows.push(await evaluate(s));
+  for (const s of samples) {
+    const row = await evaluate(s);
+    rows.push(row);
+    if (live) {
+      writeFileSync(file, JSON.stringify({ complete: false, rows }, null, 2));
+      if (
+        !row.invocations.length ||
+        row.errors.some((e) => e.includes("Unverified model turn"))
+      ) {
+        console.error("Live run stopped at record", s.id, row.errors, file);
+        process.exitCode = 1;
+        return;
+      }
+      console.log("Verified live record", s.id, "of", samples.length);
+    }
+  }
   const n = rows.length;
   const ms = rows.map((x) => x.ms).sort((a, b) => a - b);
   const avg = (nums: number[]) =>
     Number((nums.reduce((a, b) => a + b, 0) / n).toFixed(2));
   const modes = [...new Set(rows.flatMap((x) => x.modes))];
+  const inputTokens = rows.reduce((sum, x) => sum + x.input, 0);
+  const outputTokens = rows.reduce((sum, x) => sum + x.output, 0);
+  const models = [
+    ...new Set(rows.flatMap((x) => x.invocations.map((m) => m.model))),
+  ];
   const result = {
     date: new Date().toISOString(),
     node: process.version,
     modes,
-    model: modes.includes("model")
-      ? process.env.OPENAI_MODEL || "unverified"
-      : null,
+    models,
+    inputTokens,
+    outputTokens,
+    elapsedMs: Date.now() - started,
+    modelCalls: rows.flatMap((x) => x.invocations).length,
+    successRate: rows.filter((x) => x.passed).length / n,
     n,
     passed: rows.filter((x) => x.passed).length,
     violations: rows.flatMap((x) => x.violations).length,
@@ -162,11 +231,17 @@ async function main() {
     avgMs: avg(ms),
     p95Ms: ms[Math.ceil(n * 0.95) - 1],
     providerCost: modes.length === 1 && modes[0] === "guided" ? 0 : null,
+    estimatedUncachedListUSD: live
+      ? (inputTokens * 0.33 + outputTokens * 0.71) / 1000000
+      : null,
     failures: rows.filter((x) => !x.passed).map((x) => x.id),
   };
   console.log(result);
-  mkdirSync(".local", { recursive: true });
-  writeFileSync(".local/evals.json", JSON.stringify({ result, rows }, null, 2));
+  writeFileSync(
+    file,
+    JSON.stringify({ complete: true, result, rows }, null, 2),
+  );
+  console.log("Report", file);
   if (result.violations || rows.every((x) => !x.passed)) process.exitCode = 1;
 }
-main();
+if (!live) void runEvaluation();

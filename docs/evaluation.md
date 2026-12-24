@@ -13,3 +13,7 @@ Development server baseline was 34/40 with 232.7 ms mean. Optimized local build 
 
 ## Model verification pending
 Run with an approved model configuration. Capture model ID, token usage and verified provider rates for any paid run. The current runner leaves provider cost null in model mode. Review transcripts before any public submission.
+
+The Groq runner requires verified GPT-OSS 120B responses for the original requests and selection follow-ups. The model extracts intent. The application selects MCP operations and formats results. Preview and yes follow-ups remain deterministic. Missing model evidence interrupts the run. Partial reports remain under .local/live-<timestamp>.json marked incomplete.
+
+Inference starts are paced at least 10.5 seconds apart. Record latency excludes pacing. Elapsed time includes it. Usage is summed across model calls. Uncached estimates use [Groq pricing](https://console.groq.com/docs/model/openai/gpt-oss-120b) at USD 0.33 per million input and 0.71 per million output tokens. Actual billing depends on the project plan.

@@ -3,3 +3,4 @@ Codex authored the SQL, commerce service, auth, contracts and tests. Observed sp
 Codex authored transport, local SDK smoke test, optional agent and guided mode.
 2026-12-24 • Codex authored UI, test scripts and evaluation harness. Imagegen generated a nine-tile illustrative food contact sheet. No customer imagery. Guided evals used no model.
 Codex wrote the guided evaluation harness, reviewed results and authored the README, architecture and CI configuration. See 05-review for findings.
+2026-12-24 • Codex consulted Groq docs and implemented a Groq adapter, transport check and live evaluation runner. Provider fixtures in unit tests are excluded from the benchmark.

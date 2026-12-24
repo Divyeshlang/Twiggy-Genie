@@ -7,3 +7,4 @@ Catalogue import, isolated auth and evaluation users, cart editing, preview, two
 
 ## Partial or unverified
 OpenAI intent extraction is optional and untested. Tool activity streams, final text is sent as one reply. Live tracking uses SSE for the latest active order. Suggestions rank available cuisines by IST and a recent delivered cuisine. Full preference memory, complete Hinglish, group orders and voice are unverified or absent. No claimed bonuses. Managed auth, public hosting, Inspector, cloud isolation, CI and full accessibility review remain pending.
+Groq GPT-OSS 120B intent extraction and guarded live evaluation implemented locally. Provider inference not yet verified.

@@ -19,3 +19,4 @@ Local MCP verified by SDK client. Smoke details in 04-test.
 [Understand](docs/codex-evidence/01-understand.md) · [Plan](docs/codex-evidence/02-plan.md) · [Build](docs/codex-evidence/03-build.md) · [Test](docs/codex-evidence/04-test.md) · [Review](docs/codex-evidence/05-review.md) · [Document](docs/codex-evidence/06-document.md) · [Ship](docs/codex-evidence/07-ship.md) · [Automate](docs/codex-evidence/08-automate.md)
 
 Original session export unavailable. Repository evidence intentionally excludes credentials, private account data and raw dataset files.
+2026-12-24 • User requested local live LLM integration and 40 real intents. Groq model adapter and isolated runner added. Actual provider inference pending a private key. See 03-build and 04-test. No publication or deployment.

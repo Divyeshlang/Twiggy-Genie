@@ -1,6 +1,6 @@
 # Twiggy Genie
 
-A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. The default experience uses a limited guided parser. Optional OpenAI structured intent extraction requires configuration and has not been verified in this build.
+A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. The default experience uses a limited guided parser. Optional Groq or OpenAI structured intent extraction requires configuration and has not been verified in this build.
 
 ![Desktop workspace](docs/codex-evidence/screenshots/1366.png)
 
@@ -24,7 +24,13 @@ Use the guest session for an isolated test login, or create a disposable account
 
 See [.env.example](.env.example). APP_ORIGIN must be the exact trusted origin, with no trailing slash. Without DATABASE_URL a local PGlite database is created under .local. For hosted PostgreSQL supply a private connection string to an isolated, appropriately permissioned empty database. The bootstrap needs schema creation rights. Managed PostgreSQL and Supabase Auth have not been verified. Current sign-in uses local scrypt password verification and HTTP-only session cookies. No Supabase API keys are needed.
 
-OPENAI_API_KEY together with OPENAI_MODEL enables structured intent extraction. This sends user text and up to six recent requests to the configured provider and may incur costs. Use an approved model supporting structured outputs. With neither variable set, tool activity streams while deterministic rules handle supported requests. Natural-language coverage is limited. See [feature status](docs/feature-status.md).
+## Live intent extraction
+
+Create a dedicated [Groq key](https://console.groq.com/keys) in a free-plan project. Save it privately in .env.local after GROQ_API_KEY=. This ignored plaintext file must stay local. Never put a secret in the example file, chat, shell arguments or a NEXT_PUBLIC variable. Revoke any exposed key. Restart Next after configuration.
+
+Groq GPT-OSS 120B takes priority when configured. Otherwise OPENAI_API_KEY with OPENAI_MODEL selects the OpenAI adapter. The provider receives user text and up to six prior requests. Use simulated inputs. Review [limits](https://console.groq.com/settings/limits) and [data handling](https://console.groq.com/docs/your-data). Missing credentials select guided mode in the web app. Provider failures surface errors.
+
+Run **pnpm run eval:live** for the Groq-only benchmark. It starts an isolated loopback listener using the application routes and an in-memory database. No separate server or hosted database is required.
 
 ## External MCP connection
 

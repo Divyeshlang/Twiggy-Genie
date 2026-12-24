@@ -59,12 +59,16 @@ export function catalogue() {
   return { rs, ds };
 }
 async function connect() {
-  const url = process.env.VITEST ? undefined : process.env.DATABASE_URL;
+  const isolated = process.env.TWIGGY_EVAL_LOCAL === "1";
+  const url =
+    process.env.VITEST || isolated ? undefined : process.env.DATABASE_URL;
   if (!url) mkdirSync(".local", { recursive: true });
   const pg = url ? postgres(url, { prepare: false, max: 4 }) : null;
   const lite = pg
     ? null
-    : new PGlite(process.env.VITEST ? undefined : ".local/postgres");
+    : new PGlite(
+        process.env.VITEST || isolated ? undefined : ".local/postgres",
+      );
   async function tx<T>(fn: (q: Query) => Promise<T>): Promise<T> {
     if (pg)
       return (await pg.begin(async (t) =>

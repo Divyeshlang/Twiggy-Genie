@@ -14,6 +14,7 @@ import {
 import { client, safe } from "../../../mcp";
 import { names, type Tool } from "../../../contracts";
 import { chat } from "../../../chat";
+import { selectedModel } from "../../../model";
 const json = (o: unknown, status = 200) =>
   NextResponse.json(o, { status, headers: { "Cache-Control": "no-store" } });
 const limits = new Map<string, number>();
@@ -101,7 +102,7 @@ async function api(req: NextRequest) {
       return json({
         ...u.profile,
         email: u.email,
-        ai: !!(process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL),
+        ai: !!selectedModel(),
       });
     }
     if (path === "mcp/tokens" && post)
