@@ -1,0 +1,1 @@
+2026-12-24 • README describes local setup, evaluation identity, tool names, verification and limitations. ARCHITECTURE describes the running design. docs/evaluation.md records the rubric and six failures. No claims of competition eligibility.

@@ -1,0 +1,1 @@
+2026-12-24 • Authored .github/workflows/checks.yml with pinned dataset checksum, type checks, tests, production build, HTTP SDK test and guided runner. Local equivalents were exercised. GitHub Actions has not run. Validate upstream dataset access and CI environment after repository eligibility is established.

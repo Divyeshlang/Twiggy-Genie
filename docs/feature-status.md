@@ -2,3 +2,8 @@ Foundation underway. No release or verified competition score.
 Embedded seed and commerce tested. Hosted database unverified.
 SDK HTTP smoke passed locally. OpenAI provider not yet tested.
 Local production UI passed guest checkout and separate account tests.
+## Verified locally
+Catalogue import, isolated auth and evaluation users, cart editing, preview, two-step high-value placement, replay rejection, owner isolation, lifecycle derivation, cancellation, remote-style HTTP SDK transport over loopback and guided ordering. See README for exact test scope.
+
+## Partial or unverified
+OpenAI intent extraction is optional and untested. Tool activity streams, final text is sent as one reply. Live tracking uses SSE for the latest active order. Suggestions rank available cuisines by IST and a recent delivered cuisine. Full preference memory, complete Hinglish, group orders and voice are unverified or absent. No claimed bonuses. Managed auth, public hosting, Inspector, cloud isolation, CI and full accessibility review remain pending.

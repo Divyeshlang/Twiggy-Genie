@@ -1,0 +1,1 @@
+Codex session identifier for the underlying model was not verified. Observed capabilities include reading user-provided materials, planning, file edits, command execution, self-review, official SDK testing and Playwright browser automation. Imagegen generated public/food.png. No LLM was called by the guided ordering benchmark.

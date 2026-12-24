@@ -6,3 +6,16 @@ See docs/codex-evidence for stage details. Git log supplies exact commit identif
 2026-12-24 • Commerce milestone and seed failure documented in 03-build and 04-test. 21 tests passed.
 Local MCP verified by SDK client. Smoke details in 04-test.
 2026-12-24 • UI and integration verification complete locally. See 03-build, 04-test, 05-review and screenshots. Development-time type checks and browser corrections documented there.
+## Build and verification history
+- 54b1583 · Dependency baseline and stage records.
+- 27fa5b1 · Catalogue, SQL and transactional commerce.
+- 5c943e3 · Authenticated MCP transport and client.
+- 8216bcb · Web product, artwork, security review and browser tests.
+- Documentation and regression workflow · use git log --oneline -- docs/evaluation.md for the exact revision.
+
+2026-12-24 • tsx evals/run.ts ran every official record through local guided mode. See [saved results](docs/codex-evidence/test-results/guided.json). Production result 34/40, six failures kept. No model score, remote deployment, external review or CI run claimed. No backdating. All commits were created on the actual work date.
+
+## Lifecycle index
+[Understand](docs/codex-evidence/01-understand.md) · [Plan](docs/codex-evidence/02-plan.md) · [Build](docs/codex-evidence/03-build.md) · [Test](docs/codex-evidence/04-test.md) · [Review](docs/codex-evidence/05-review.md) · [Document](docs/codex-evidence/06-document.md) · [Ship](docs/codex-evidence/07-ship.md) · [Automate](docs/codex-evidence/08-automate.md)
+
+Original session export unavailable. Repository evidence intentionally excludes credentials, private account data and raw dataset files.

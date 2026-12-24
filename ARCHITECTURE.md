@@ -1,0 +1,31 @@
+# Twiggy architecture
+
+~~~mermaid
+flowchart LR
+  Browser --> Next[Next.js API and chat]
+  Next --> SDK[Official TypeScript MCP client]
+  SDK --> HTTP[Streamable HTTP /mcp]
+  External[Independent clients] --> HTTP
+  HTTP --> Service[Commerce policy and transactions]
+  Service --> PG[(PostgreSQL)]
+  Next --> Auth[Sessions and chat history]
+  Auth --> PG
+  Next -->|optional structured intent| Provider[OpenAI]
+  Next -->|order events| Browser
+~~~
+
+## Storage and trust boundaries
+
+The initial migration in db/001.sql uses a private schema. Restaurants and dishes preserve original IDs with a menu foreign key. Accounts store one profile, one current cart and one pending preview as JSONB. Tokens reference account owners by UUID. Messages reference owner and thread. Each order has an immutable item and delivery snapshot, owner, unique confirmation digest, placement timestamp and cancellation flag. Order state derives from elapsed time and ETA. Catalogue data is cached on connection. Restart after catalogue updates.
+
+This local release uses parameterized SQL instead of an ORM and a compact JSONB account aggregate instead of the planned separate address, cart, preview and event tables. Row locks serialize mutations and simplify atomic preview invalidation. The trade-offs are contention per account and no historical cart revisions. Database RLS and managed identity are outstanding. Use an isolated database role with no public API access.
+
+Opaque credentials are stored as digests. Owner checks derive from the session, including order lookup and cancellation. Web and MCP credentials have different scopes. The browser and agent both call MCP over HTTP. Menu descriptions are preserved in storage and excluded from tool responses. The optional model extracts intent from messages. The server chooses allowed tools, validates inputs and renders facts from their results. The model cannot issue its own placement action.
+
+## Commerce decisions
+
+Official integer prices are maintained in rupees. Budget inputs allow paise precision. No extra charges. One restaurant per cart. No matching dish means no substitution. Veg excludes egg, Jain requires the explicit flag and veg, eggetarian permits veg and egg. Unsupported declared allergens block ordering. Listed allergens are incomplete evidence of food safety.
+
+Travel minutes are the ceiling of Haversine distance in km times 60 divided by 25. Preparation is the maximum of item preparation times. City centres are documented in src/commerce.ts for evaluation users without coordinates. is_open is authoritative. Orders progress at 5%, 20%, 70% and 100% of ETA. Cancellation is permitted before PREPARING. SSE publishes changes for the selected live order.
+
+Only the latest preview can be consumed. The account lock, fingerprint of cart and profile, one-use digest, expiration and unique order constraint prevent replay. Above ₹2,000 a separate pending approval stage is required. An independent MCP client can simulate human approval, so external consent cannot be attested by this protocol alone.

@@ -1,0 +1,87 @@
+# Twiggy Genie
+
+A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. The default experience uses a limited guided parser. Optional OpenAI structured intent extraction requires configuration and has not been verified in this build.
+
+![Desktop workspace](docs/codex-evidence/screenshots/1366.png)
+
+## Run locally
+
+Tested with Node 22.17.0 and pnpm 11.25.0 on Windows. Use a supported Node 22 installation. From the repository root, put the [official archive](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832421911-twiggy_genie_v1.zip) in the parent folder. The original data is excluded from Git. Verify the SHA-256 is C05D33D4D9099778D618B759B38C6C995690047E83B50CB12BA56AD35CE5C68F.
+
+PowerShell for a fresh checkout
+
+~~~powershell
+Expand-Archive -LiteralPath ../1797832421911-twiggy_genie_v1.zip -DestinationPath data
+pnpm install --ignore-scripts --frozen-lockfile
+pnpm run seed
+$env:APP_ORIGIN='http://127.0.0.1:3100'
+pnpm dev -H 127.0.0.1 -p 3100
+~~~
+
+This workspace already has the data. Skip extraction if data/twiggy_genie_v1 is present. For an optimized local release, stop development, run `pnpm build`, then `pnpm start -H 127.0.0.1 -p 3100` with the same APP_ORIGIN. Open [Genie](http://127.0.0.1:3100). Use only one process per embedded database directory. The app seeds on first connection. Never run seed concurrently with the local server.
+
+Use the guest session for an isolated test login, or create a disposable account through Guest profile. No shared passwords. Guest sessions last one day. A registered account has a separate cart. Set delivery coordinates, diet, allergens and budget in Preferences with an empty cart. Try “Vegetarian lunch”, choose Add, then Review order. All orders are simulated. Missing allergen labels do not establish safety.
+
+See [.env.example](.env.example). APP_ORIGIN must be the exact trusted origin, with no trailing slash. Without DATABASE_URL a local PGlite database is created under .local. For hosted PostgreSQL supply a private connection string to an isolated, appropriately permissioned empty database. The bootstrap needs schema creation rights. Managed PostgreSQL and Supabase Auth have not been verified. Current sign-in uses local scrypt password verification and HTTP-only session cookies. No Supabase API keys are needed.
+
+OPENAI_API_KEY together with OPENAI_MODEL enables structured intent extraction. This sends user text and up to six recent requests to the configured provider and may incur costs. Use an approved model supporting structured outputs. With neither variable set, tool activity streams while deterministic rules handle supported requests. Natural-language coverage is limited. See [feature status](docs/feature-status.md).
+
+## External MCP connection
+
+Use the Connect MCP panel to issue a private 24-hour token, or request a fresh evaluation user. Each evaluation request creates a different account. Example for local PowerShell
+
+~~~powershell
+$root='http://127.0.0.1:3100'
+$body=@{ diet='veg'; allergens=@('peanut'); city='Bengaluru'; budget=500 } | ConvertTo-Json
+$session=Invoke-RestMethod -Method Post -Uri "$root/api/eval/token" -ContentType 'application/json' -Body $body
+~~~
+
+Connect an SDK client or MCP Inspector with Streamable HTTP at `http://127.0.0.1:3100/mcp`. Supply Authorization with the Bearer scheme and the value of `$session.token`. Do not record the token in screenshots or command history. For a browser-based Inspector, use its server proxy to avoid an untrusted browser origin. The SDK smoke test ran against the local production server. Inspector and public access remain pending.
+
+| Mandatory tool | Input essentials |
+|---|---|
+| search_restaurants | Optional query, cuisine, city, diet, allergens, min_rating, max_price, max_eta_minutes or spice bounds |
+| get_menu | restaurant_id such as R001 |
+| add_to_cart | dish_id such as D0001 and optional quantity |
+| view_cart | Empty object |
+| preview_order | Empty object or expected_cart_version |
+| place_order | confirmation_id obtained from preview_order following explicit approval |
+| track_order | order_id |
+| cancel_order | order_id |
+
+The six extra tools are update_cart_item, remove_cart_item, replace_cart_item, clear_cart, set_cart_constraints and list_orders. Use the dish ID as cart_item_id. Read [input schemas](src/contracts.ts) and [MCP outputs](src/mcp.ts). Previews expire after five minutes. Above ₹2,000 the first placement returns ADDITIONAL_CONFIRMATION_REQUIRED. Ask again, then retry with the same ID and additional_confirmation true. External assistants are responsible for asking the human.
+
+## Verification
+
+In a second terminal, with the isolated server on port 3100
+
+~~~powershell
+pnpm run check
+pnpm test
+pnpm exec tsx tests/mcp-smoke.ts
+pnpm exec tsx tests/accounts.ts
+pnpm exec tsx tests/browser.ts
+pnpm run eval
+~~~
+
+The browser test requires installed Microsoft Edge. Vitest uses in-memory PostgreSQL. Other checks create simulated data on the running service. Do not point them at live customer traffic.
+
+### Recorded guided baseline · 24 December 2026
+
+| Metric | Local production build |
+|---|---:|
+| Original sample records | 40 |
+| Passed by the local rubric | 34 (85%) |
+| Detected constraint violations | 0 |
+| Mean MCP calls per record | 2.95 |
+| Mean record latency | 159.78 ms |
+| 95th percentile latency | 423 ms |
+| Provider charges | $0, no model invoked |
+
+[Detailed results](docs/codex-evidence/test-results/guided.json) · [Evaluation methodology](docs/evaluation.md). No hidden tasks were run. This is a guided-mode baseline only. A model-backed run and cost accounting are outstanding.
+
+## Project records
+
+[Architecture](ARCHITECTURE.md) · [AI usage](docs/ai-usage-log.md) · [Evidence pack](CODEX_EVIDENCE_PACK.md) · [Competition matrix](docs/competition-evaluation-matrix.md) · [Development plan](docs/development-plan.md)
+
+Food images are generated cuisine illustrations. The official catalogue supplies all menu prices, IDs and metadata. No public repository or deployment has been created.
