@@ -1,0 +1,107 @@
+import { readFileSync, mkdirSync } from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import postgres from "postgres";
+import { z } from "zod";
+export const cities = [
+  "Bengaluru",
+  "Mumbai",
+  "Delhi",
+  "Hyderabad",
+  "Chennai",
+  "Pune",
+] as const;
+const rating = z.number().min(0).max(5);
+const restaurant = z.object({
+  id: z.string().regex(/^R\d{3}$/),
+  name: z.string(),
+  city: z.enum(cities),
+  cuisine: z.string(),
+  description: z.string(),
+  lat: z.number(),
+  lng: z.number(),
+  rating,
+  open_hours: z.string(),
+  is_open: z.boolean(),
+  price_band: z.int().min(1).max(4),
+});
+const dish = z.object({
+  id: z.string().regex(/^D\d{4}$/),
+  restaurant_id: z.string(),
+  name: z.string(),
+  veg_type: z.enum(["veg", "egg", "nonveg"]),
+  jain_friendly: z.boolean(),
+  spice_level: z.int().min(0).max(5),
+  allergens: z.array(z.string()),
+  price: z.int().positive(),
+  prep_minutes: z.int().positive(),
+  rating,
+});
+export type Dish = z.infer<typeof dish>;
+export type Restaurant = z.infer<typeof restaurant>;
+export type Query = <T = Record<string, unknown>>(
+  s: string,
+  p?: any[],
+) => Promise<T[]>;
+export function catalogue() {
+  const load = (name: string) =>
+    JSON.parse(readFileSync("data/twiggy_genie_v1/" + name + ".json", "utf8"));
+  const rs = restaurant.array().length(120).parse(load("restaurants")),
+    ds = dish.array().length(3000).parse(load("dishes"));
+  for (const [i, r] of rs.entries())
+    if (
+      r.id !== "R" + String(i + 1).padStart(3, "0") ||
+      ds.filter((d) => d.restaurant_id === r.id).length !== 25
+    )
+      throw Error("Restaurant integrity");
+  for (const [i, d] of ds.entries())
+    if (d.id !== "D" + String(i + 1).padStart(4, "0"))
+      throw Error("Dish integrity");
+  return { rs, ds };
+}
+async function connect() {
+  const url = process.env.DATABASE_URL;
+  if (!url) mkdirSync(".local", { recursive: true });
+  const pg = url ? postgres(url, { prepare: false, max: 4 }) : null;
+  const lite = pg
+    ? null
+    : new PGlite(process.env.VITEST ? undefined : ".local/postgres");
+  async function tx<T>(fn: (q: Query) => Promise<T>): Promise<T> {
+    if (pg)
+      return (await pg.begin(async (t) =>
+        fn(((s: string, p: any[] = []) => t.unsafe(s, p)) as Query),
+      )) as T;
+    return lite!.transaction(async (t) =>
+      fn(async <R>(s: string, p: any[] = []) => (await t.query<R>(s, p)).rows),
+    );
+  }
+  const data = await tx(async (q) => {
+    for (const sql of readFileSync("db/001.sql", "utf8").split(";"))
+      if (sql.trim()) await q(sql);
+    if (!(await q("select id from twiggy.restaurants limit 1")).length) {
+      const { rs, ds } = catalogue();
+      await q(
+        "insert into twiggy.restaurants select v->>'id',v from jsonb_array_elements($1::jsonb) v",
+        [JSON.stringify(rs)],
+      );
+      await q(
+        "insert into twiggy.dishes select v->>'id',v->>'restaurant_id',v from jsonb_array_elements($1::jsonb) v",
+        [JSON.stringify(ds)],
+      );
+    }
+    return {
+      rs: (
+        await q<{ info: Restaurant }>(
+          "select info from twiggy.restaurants order by id",
+        )
+      ).map((r) => r.info),
+      ds: (
+        await q<{ info: Dish }>("select info from twiggy.dishes order by id")
+      ).map((d) => d.info),
+    };
+  });
+  return { ...data, tx, close: () => (pg ? pg.end() : lite!.close()) };
+}
+const g = globalThis as typeof globalThis & {
+  twiggy?: ReturnType<typeof connect>;
+};
+export const db = () => (g.twiggy ??= connect());

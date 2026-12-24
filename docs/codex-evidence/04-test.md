@@ -1,0 +1,1 @@
+2026-12-24 • tsc --noEmit succeeded before test authoring. vitest run at 17:33 local passed 21/21 in 3.07s on Windows, Node 22.17.0, Vitest 4.1.12, embedded PostgreSQL. Includes data integrity, eight injected records, restrictions, high value, concurrent replay, cancellation and isolation. These are deterministic tests, not agent evals.
