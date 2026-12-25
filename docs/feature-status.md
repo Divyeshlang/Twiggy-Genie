@@ -10,3 +10,4 @@ OpenAI intent extraction is optional and untested. Tool activity streams, final 
 Groq GPT-OSS 120B intent extraction and guarded live evaluation implemented locally. Provider inference not yet verified.
 2026-12-24 update • Groq inference verified locally on all 40 cases. 32 passes against 34 guided. Fixes for unnecessary clarification and clarification grading remain open.
 Clarification changes passed the isolated guided dialogue checks. Full live revision and secondary quality audit underway.
+Named-dish guard covers add and search. Secondary dish and clarification checks are kept separate from the original rubric.

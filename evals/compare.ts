@@ -214,6 +214,40 @@ if (revision) {
         " |",
     );
   }
+  line("\n## Named dish audit\n");
+  line(
+    "For simulated placements that name a menu dish, compare the requested dish with the agent’s recorded addition. This check is separate from the original rubric.\n",
+  );
+  const names = JSON.parse(
+    readFileSync("data/twiggy_genie_v1/dishes.json", "utf8"),
+  ) as { name: string }[];
+  line(
+    "| ID | Request | Previous addition | Revised addition | Revised match |",
+  );
+  line("|---|---|---|---|---|");
+  for (const s of samples) {
+    const before = guided[s.id - 1],
+      after = live[s.id - 1];
+    if (!after.calls.includes("place_order")) continue;
+    const requested = s.text
+      .toLowerCase()
+      .split(/\s+for\s+/)[0]
+      .trim();
+    if (!names.some((d) => d.name.toLowerCase().includes(requested))) continue;
+    const added = (r: Row) =>
+      r.replies.find((x) => x.startsWith("Added ")) ?? "No addition recorded";
+    line(
+      "| " +
+        [
+          s.id,
+          s.text,
+          added(before),
+          added(after),
+          added(after).toLowerCase().includes(requested) ? "Pass" : "Miss",
+        ].join(" | ") +
+        " |",
+    );
+  }
 }
 line("\n## Per-intent results\n");
 line(

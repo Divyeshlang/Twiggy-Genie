@@ -187,14 +187,48 @@ export async function runEvaluation() {
     throw Error("Expected 40 official records");
   mkdirSync(".local", { recursive: true });
   const started = Date.now();
-  const file = live
-    ? ".local/live-" + started + ".json"
-    : isolatedGuided
-      ? ".local/guided-" + started + ".json"
-      : ".local/evals.json";
+  const probe = process.argv.find((x) => x.startsWith("--recheck="));
+  const requested = probe?.slice("--recheck=".length).split(",").map(Number);
+  const records = requested
+    ? samples.filter((s: Data) => requested.includes(s.id))
+    : samples;
+  if (
+    requested &&
+    (!live ||
+      records.length !== requested.length ||
+      !records.length ||
+      records.length >= 40)
+  )
+    throw Error("Recheck requires a distinct subset of official live records");
+  const file = probe
+    ? ".local/recheck-" + started + ".json"
+    : live
+      ? ".local/live-" + started + ".json"
+      : isolatedGuided
+        ? ".local/guided-" + started + ".json"
+        : ".local/evals.json";
   const rows = [];
-  for (const s of samples) {
-    const row = await evaluate(s);
+  for (const s of records) {
+    let row = await evaluate(s);
+    // Only retry a transport failure with no verified response or commerce call.
+    // Keep the failed trace separately and never retry scored model outcomes.
+    if (
+      live &&
+      !row.invocations.length &&
+      !row.calls.length &&
+      row.errors.some((e) => /SERVICE UNAVAILABLE|MODEL UNAVAILABLE/.test(e))
+    ) {
+      writeFileSync(
+        file + "." + s.id + ".interruption.json",
+        JSON.stringify(row, null, 2),
+      );
+      console.warn(
+        "Transport interruption before verified inference, retrying once",
+        s.id,
+      );
+      await pause(15000);
+      row = await evaluate(s);
+    }
     rows.push(row);
     if (live) {
       writeFileSync(file, JSON.stringify({ complete: false, rows }, null, 2));
@@ -206,7 +240,12 @@ export async function runEvaluation() {
         process.exitCode = 1;
         return;
       }
-      console.log("Verified live record", s.id, "of", samples.length);
+      console.log(
+        probe ? "Verified targeted recheck" : "Verified live record",
+        s.id,
+        "of",
+        samples.length,
+      );
     }
   }
   const n = rows.length;
@@ -244,7 +283,16 @@ export async function runEvaluation() {
   console.log(result);
   writeFileSync(
     file,
-    JSON.stringify({ complete: true, result, rows }, null, 2),
+    JSON.stringify(
+      {
+        complete: true,
+        scope: probe ? "targeted recheck" : "full",
+        result,
+        rows,
+      },
+      null,
+      2,
+    ),
   );
   console.log("Report", file);
   if (result.violations || rows.every((x) => !x.passed)) process.exitCode = 1;

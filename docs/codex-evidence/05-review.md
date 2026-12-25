@@ -1,4 +1,12 @@
 # Local Codex review • 2026-12-24
+
+### Dialogue follow-up
+
+The first attempt exposed a selection failure. A bare ordinal was interpreted as an opportunity to apply a new spending limit. A local test supplies an inclusive ₹300 model prediction after a strict under-₹300 request. The selection parser now keeps the existing cap, and the HTTP test verifies ₹299.99 remains effective. The server budget rejection was correct.
+
+The complete attempt exposed a separate wrong-dish problem. Record 8 requested chicken biryani and added Veg Dum Biryani. Price, quantity and preview checks passed. The original rubric does not verify dish identity. In the application path, an add without a preceding recommendation can become a discovery query. The previous guard protected an explicit compound dish name only in search. The new guard protects it in both actions. The original predicted action and query were not logged, so this is a reproducible gap in the selection logic. The precise cause of that individual response remains uncertain.
+
+### Initial review
 Self-review of src/auth.ts, src/app/api, src/chat.ts and src/db.ts. No independent GitHub review yet.
 
 - High. A bearer credential could reach preference and session administration endpoints. Token generation now binds the scope prefix into the stored digest. Middleware requires a web session for these endpoints. Verified with SDK smoke and cookie-substitution checks in accounts.ts.

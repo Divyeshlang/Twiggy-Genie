@@ -27,3 +27,4 @@ User requested a Groq run, comparison and failure investigation with no publicat
 
 ## Dialogue revision • 24 December 2026
 User requested clarification and multi-turn fixes, a live comparison against 80% and local evidence only. Starting commit 724d2c8. Updated agent and prompt, tested the guided fallback and added a distinct clarification audit. See stages 03 and 04 for the interrupted attempt and correction. No publication or deployment.
+2026-12-25 • Follow-up on commit daecc03. Archived the service interruption and recorded the dish selection issue and guard in 03-build, 04-test and 05-review. The fresh evaluation is independent of the interrupted attempts.

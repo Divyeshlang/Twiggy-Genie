@@ -1,6 +1,28 @@
 import { expect, it } from "vitest";
 import { resolveIntent } from "../src/chat";
 
+it.each(["search", "add"] as const)(
+  "preserves named dishes for %s even with a coarse model query",
+  (action) => {
+    for (const dish of [
+      "chicken biryani",
+      "egg fried rice",
+      "paneer biryani",
+      "prawn curry",
+    ]) {
+      const prediction = {
+        ...resolveIntent("food"),
+        action,
+        query: dish.split(" ").at(-1)!,
+      };
+      expect(resolveIntent(dish + " for two", prediction)).toMatchObject({
+        query: dish,
+        quantity: 2,
+      });
+    }
+  },
+);
+
 const vague = { ...resolveIntent("hello"), action: "clarify" as const };
 it.each([
   "jain food, gluten free",

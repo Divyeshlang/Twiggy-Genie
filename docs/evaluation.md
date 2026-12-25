@@ -1,6 +1,15 @@
 # Evaluation method
 
-## Live findings · 24 December 2026
+## Reproducing the clarification revision
+
+Use the same dataset and the existing scoring rules. The previous 80% run is preserved as groq.json. The attempt on daecc03 stopped at ID 28 after 27 verified cases. Its case 8 revealed a wrong-dish selection. The final evaluation starts at ID 1 with the additional named-dish correction. Never combine rows across runs.
+
+1. Run `pnpm run eval:live` on the intended revision with the ignored key configured. Each record receives a new identity and thread. Confirm that all 40 IDs are present.
+2. Run `node --import tsx evals/live.ts --check` for isolated guided HTTP conversations including pending edits, stale answers, quantities, meal constraints and checkout invalidation. The check disables both model providers.
+3. On the current tree, run `node --import tsx evals/compare.ts --revision` to read the saved comparison or pass a new report path after the flag. Results include the unchanged official-sample rubric and separate question relevance and named-dish checks. These additional checks are narrow heuristics. They are independent of model prompts.
+4. A specific live retest can be run with `pnpm run eval:live --recheck=8`. It writes a separate recheck file and cannot pass the comparison script’s 40-ID requirement.
+
+## Original live findings · 24 December 2026
 
 [Comparison](groq-comparison.md) · [Candidate audit](codex-evidence/test-results/catalogue-audit.json) · [Groq trace](codex-evidence/test-results/groq.json)
 

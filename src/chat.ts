@@ -152,10 +152,15 @@ export function resolveIntent(s: string, model?: Intent) {
     !/\b(add|remove|swap|change|quantity|replace|cancel)\b/.test(s)
   )
     i.action = "search";
-  if (i.action === "search") {
+  // An add without an existing suggestion also enters discovery. Preserve
+  // explicitly named dishes in both paths, even if a model returns a cuisine.
+  if (i.action === "search" || i.action === "add") {
     if (
       explicit.query &&
-      (!i.query || s.includes("from ") || explicit.query.includes(" "))
+      (!i.query ||
+        s.includes("from ") ||
+        (explicit.query.includes(" ") &&
+          !i.query.toLowerCase().includes(explicit.query)))
     )
       i.query = explicit.query;
     if (
@@ -178,7 +183,13 @@ function unique(
   query: string | null,
   position: number | null,
 ) {
-  if (position) return items[position - 1];
+  if (position) {
+    const candidate = items[position - 1];
+    return candidate &&
+      (!query || candidate.name.toLowerCase().includes(query.toLowerCase()))
+      ? candidate
+      : undefined;
+  }
   const matching = query
     ? items.filter((x) => x.name.toLowerCase().includes(query.toLowerCase()))
     : items;
