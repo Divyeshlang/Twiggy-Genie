@@ -3,3 +3,5 @@
 2026-12-25 • tests/inspector.mjs runs a local Inspector regression suite with two synthetic profiles. The --web option launches a fresh interactive profile. No CI changes.
 
 2026-12-25 • The local Inspector suite now checks all three discovery methods beyond tools/list and rejects portability warnings even when CLI exit status is zero.
+
+2026-12-25 • e46b757 adds release checks and a per-ID guided regression comparison to the workflow with full checkout history. Local checks passed. Remote CI remains pending.

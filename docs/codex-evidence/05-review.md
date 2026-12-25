@@ -20,3 +20,5 @@ Self-review of src/auth.ts, src/app/api, src/chat.ts and src/db.ts. No independe
 2026-12-25 • Revised run review confirmed recommendations for IDs 9 and 23 and a targeted question for 39. IDs 8, 22 and 36 all added Hyderabadi Chicken Biryani. Six catalogue misses remain. Review of saved traces found 19 additional restaurant searches across 40 records. Mean latency increased by 90.92 ms.
 
 2026-12-25 • The original execution check missed warnings and method-not-found responses. Added strict diagnostic and direct protocol assertions. Compared all 28 tool outcomes with the baseline. The first schema revision exposed nullable type warnings, corrected before the final run.
+
+2026-12-25 • Codex reviewed the two briefs against commit 51416f9. e46b757 corrected missing bootstrap files, stale profile selections, chat preview exposure, missed nut and egg exclusions and the local TLS launch configuration. See [remaining release gates](../pre-deployment.md).

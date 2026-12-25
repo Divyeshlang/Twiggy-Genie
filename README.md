@@ -1,6 +1,8 @@
 # Twiggy Genie
 
-A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. The default experience uses a limited guided parser. Optional Groq or OpenAI structured intent extraction requires configuration and has not been verified in this build.
+A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. The default experience uses a limited guided parser. Groq intent extraction passed local testing. The optional OpenAI adapter remains unverified.
+
+[Local release audit](docs/pre-deployment.md) · [Feature status](docs/feature-status.md) · [Codex challenge](docs/codex-challenge.md) · [Twiggy walkthrough](docs/twiggy-walkthrough.md)
 
 ![Desktop workspace](docs/codex-evidence/screenshots/1366.png)
 
@@ -52,7 +54,7 @@ The [Inspector verification](docs/codex-evidence/inspector.md) uses a separate t
 
 ~~~powershell
 $env:APP_ORIGIN='http://127.0.0.1:3200'
-.\node_modules\.bin\next.cmd start -H 127.0.0.1 -p 3200
+pnpm start -H 127.0.0.1 -p 3200
 ~~~
 
 In a second terminal install the isolated tools once, then run the CLI test and optionally launch the web interface.
@@ -89,7 +91,9 @@ pnpm test
 pnpm exec tsx tests/mcp-smoke.ts
 pnpm exec tsx tests/accounts.ts
 pnpm exec tsx tests/browser.ts
-pnpm run eval
+pnpm run eval:guided
+node tests/check-guided.mjs
+node --env-file-if-exists=.env.local tests/release.mjs
 ~~~
 
 The browser test requires installed Microsoft Edge. Vitest uses in-memory PostgreSQL. Other checks create simulated data on the running service. Do not point them at live customer traffic.
@@ -119,6 +123,12 @@ GPT-OSS 120B passed 32/40 (80%) under the same rubric. The matched guided contro
 GPT-OSS 120B passed **34/40 (85%)**, up five percentage points and level with the final guided control. Cases 9 and 23 now return Jain recommendations without gluten. All 32 previous passes held. The six remaining misses had no matching catalogue entry in the requested city. The run recorded five simulated checkouts and zero rubric violations. Mean latency rose from 784.85 to 875.77 ms, excluding pacing.
 
 [Per-case changes](docs/groq-revision.md) · [Revised Groq trace](docs/codex-evidence/test-results/groq-revised.json) · [Method and limitations](docs/evaluation.md)
+
+### Local pre-deployment audit · 25 December 2026
+
+The [fresh guided run](docs/codex-evidence/test-results/guided-audit.json) passed 34/40 with zero detected violations. Mean tool calls were 3.38 per case, mean latency 258.1 ms and P95 502 ms. No model calls or provider charges. The earlier complete Groq run averaged 3.375 calls with P95 of 1,607 ms and an estimated uncached cost of $0.01125. Actual charges are unknown. The audit repeated a live Groq cart edit and browser workflow, with the full live score retained from the earlier run.
+
+Run the release check after a production build in a full Git checkout. The start scripts use Node's system certificate store. The browser and account tests use synthetic requests and can invoke your configured provider. Use the isolated guided runner for offline checks. Follow the [release checklist](docs/pre-deployment.md) before any hosted release.
 
 ## Project records
 

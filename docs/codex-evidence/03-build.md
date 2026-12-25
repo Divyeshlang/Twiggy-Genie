@@ -8,3 +8,5 @@
 2026-12-25 • User asked to continue. Case 8 on daecc03 exposed loss of specificity in a recommendation. Extended the dish guard to add as well as search, and require compatible position/name references. Added tests/intent.test.ts coverage. Added named-dish checks in evals/compare.ts, a separate optional subset mode and a single transport retry in evals/run.ts for unavailable requests before verified usage or commerce calls. Scoring criteria unchanged.
 
 2026-12-25 • Reused catalogue schemas for MCP outputs, excluded restaurant descriptions and described cart, order and approval fields explicitly. Registered an authenticated ordering guide and cart review prompt. Rebuilt Next locally on port 3200.
+
+2026-12-25 • e46b757 updated Next tracing, startup, DB initialization, chat and API privacy, profile versions, tests and CI. See git show --stat e46b757.

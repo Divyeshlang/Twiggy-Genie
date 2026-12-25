@@ -1,4 +1,10 @@
 # Twiggy Genie • Codex evidence
+
+## Final local audit · 25 December 2026
+
+User request — audit both competitions, fix outstanding local issues and preserve the release hold. Implementation and checks in `e46b757` follow the Inspector regression work in `51416f9`. [Audit findings, commands and release gates](docs/pre-deployment.md) · [Build with Codex lifecycle](docs/codex-challenge.md) · [Twiggy requirements and demo](docs/twiggy-walkthrough.md).
+
+Local production build, TypeScript and 39 unit tests passed. [All 14 MCP tools](docs/codex-evidence/test-results/inspector-audit.json) passed on port 3200. The [guided audit](docs/codex-evidence/test-results/guided-audit.json) retained 34/40 and zero detected violations. The previous 40-case live Groq result remains separately dated. External eligibility, public repository, hosted checks, independent review and GitHub Actions execution remain unverified. No publishing or deployment performed.
 2026-12-24 • Local session. Prompt references are the Understand request, detailed Plan request and “APPROVED — START BUILDING.” Exact model identifier unavailable. Capabilities used include in-memory archive inspection, workspace editing and command execution.
 ## Foundation
 Started from empty ACCIO. Inspected workspace and installed tools with Get-ChildItem, Get-Command, node -v, pnpm --version and Get-Date. Checked variable names only. npm view next version needed network permission. pnpm install --ignore-scripts retried with NODE_USE_SYSTEM_CA=1 after certificate validation failed. git init -b main required .git permission. Used Expand-Archive and Get-FileHash on user ZIP. Source data remains ignored pending redistribution rights. Files in foundation commit include manifest, configuration and planning records. No public submission.

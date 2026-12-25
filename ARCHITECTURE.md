@@ -10,7 +10,7 @@ flowchart LR
   Service --> PG[(PostgreSQL)]
   Next --> Auth[Sessions and chat history]
   Auth --> PG
-  Next -->|optional structured intent| Provider[OpenAI]
+  Next -->|optional structured intent| Provider[Groq or OpenAI]
   Next -->|order events| Browser
 ~~~
 
@@ -23,6 +23,10 @@ This local release uses parameterized SQL instead of an ORM and a compact JSONB 
 Opaque credentials are stored as digests. Owner checks derive from the session, including order lookup and cancellation. Web and MCP credentials have different scopes. The browser and agent both call MCP over HTTP. Menu descriptions are preserved in storage and excluded from tool responses. The optional model extracts intent from messages. The server chooses allowed tools, validates inputs and renders facts from their results. The model cannot issue its own placement action.
 
 ## Commerce decisions
+
+The PostgreSQL bootstrap takes a transaction-scoped advisory lock before creating tables and seeding. Both server routes explicitly trace the migration and catalogue JSON. Failed initialization clears the cached connection promise. Managed PostgreSQL and concurrent hosted startup remain untested. The embedded fallback requires a single writer and persistent disk.
+
+Profile changes advance the cart version even when empty, invalidating old suggestions. Genie keeps the latest pending confirmation in its server-side conversation record, strips the ID from browser chat replies and excludes previews and pending choices from history responses. The next turn in that thread removes the previous preview. The MCP preview contract still returns a confirmation ID to its authenticated client. Abandoned threads require a retention policy.
 
 Official integer prices are maintained in rupees. Budget inputs allow paise precision. No extra charges. One restaurant per cart. No matching dish means no substitution. Veg excludes egg, Jain requires the explicit flag and veg, eggetarian permits veg and egg. Unsupported declared allergens block ordering. Listed allergens are incomplete evidence of food safety.
 

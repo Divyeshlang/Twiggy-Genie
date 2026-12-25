@@ -1,8 +1,11 @@
-Foundation underway. No release or verified competition score.
+# Feature status · 25 December 2026
+
+[Local audit](pre-deployment.md) completed on the production build. No public release or verified competition score.
 Embedded seed and commerce tested. Hosted database unverified.
 SDK HTTP smoke passed locally. OpenAI provider not yet tested.
 Local production UI passed guest checkout and separate account tests.
 ## Verified locally
+All 14 Inspector tools, 39 unit tests, stale profile and preview handling, two-step chat approval, checkout and cancellation, six browser sizes and five IST recommendation windows. The browser confirmed the SSE response opened. Full timed delivery was tested through the simulator's state function.
 Catalogue import, isolated auth and evaluation users, cart editing, preview, two-step high-value placement, replay rejection, owner isolation, lifecycle derivation, cancellation, remote-style HTTP SDK transport over loopback and guided ordering. See README for exact test scope.
 
 ## Partial or unverified

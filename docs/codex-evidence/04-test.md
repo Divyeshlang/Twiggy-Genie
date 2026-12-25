@@ -16,3 +16,5 @@
 2026-12-25T12:56:19.713Z • Inspector CLI 2.20.0 on Node 24.24.0 ran tests/inspector.mjs on loopback port 3200. All 14 tools succeeded. The two complete traces matched across 28 calls. Edge verified the Inspector web connection and 14 tool names. See [details](inspector.md).
 
 2026-12-25 • 13:27:27 UTC • tests/inspector.mjs passed 14/14 tools and 28 calls with zero strict findings. Direct JSON-RPC discovery, resource read and prompt retrieval passed. Headless Edge checked every tool panel. Next production build, 34 Vitest tests, tests/mcp-smoke.ts and evals/live.ts --check passed. See [evidence](inspector.md).
+
+2026-12-25 • [Final local audit](../pre-deployment.md) records commands, initial TLS failure and successful rerun. 39 unit tests, TypeScript, isolated dialogue, 14 Inspector tools, accounts and Edge passed. Guided results 34/40.

@@ -1,10 +1,16 @@
-|Area|Max|Requirement|Plan|Status|Sources|Tests|Evidence|Estimate|Remaining|
-|---|---:|---|---|---|---|---|---|---|---|
-|Auth|10|Isolation|See plan|Local|src/commerce.ts|commerce.test.ts|04-test|Unscored|Verify|
-|Commerce|15|Catalogue and checkout|See plan|Local|src/commerce.ts|commerce.test.ts|04-test|Unscored|Verify|
-|MCP|20|8 tools|See plan|14/14 verified locally|src/mcp.ts|mcp-smoke.ts and inspector.mjs|[Inspector](codex-evidence/inspector.md)|Unscored|Public endpoint untested|
-|Agent|20|Context|See plan|Groq verified locally, 6/6 relevant questions|src/chat.ts and src/model.ts|accounts.ts, model.test.ts, intent.test.ts, dialogue.ts|04-test|Unscored|Broader dialogue coverage|
-|Guardrails|15|Enforcement|See plan|Local|src/commerce.ts|commerce.test.ts|04-test|Unscored|Verify|
-|Evals|10|25+ samples|See plan|Groq 32/40 to 34/40 and guided 34/40|evals/run.ts and evals/live.ts|40 per mode|groq-revision.md|Unscored|Six catalogue misses retained|
-|Engineering|10|Ship|See plan|Local build|src/app|browser.ts|07-ship|Unscored|Verify|
-|Bonus|30|Eligible features|See plan|Partial|page.tsx|Pending|screenshots|Unscored|Verify|
+# Competition evaluation matrix
+
+[Build with Codex stage evidence](codex-challenge.md) · [Twiggy walkthrough](twiggy-walkthrough.md) · [Local audit](pre-deployment.md)
+
+The supplied rubric assigns 100 core points and up to 30 bonus points. All points remain unscored until official evaluation.
+
+| Area | Maximum | Evidence and implementation | Status and remaining work |
+|---|---:|---|---|
+| M1 Auth and data | 10 | src/auth.ts, db/001.sql, tests/accounts.ts | Account isolation, profile versioning and revocation passed locally. Review hosted roles and retention. |
+| M2 Commerce | 15 | src/commerce.ts, tests/commerce.test.ts | Local filters, prices, ETA, closed locations, replay and lifecycle checks. Verify hosted persistence. |
+| M3 MCP | 20 | src/mcp.ts, src/contracts.ts, [Inspector audit](codex-evidence/test-results/inspector-audit.json) | 14/14 local tools. Public transport pending. |
+| M4 Agent | 20 | src/chat.ts, src/model.ts, tests/dialogue.ts, [live comparison](groq-revision.md) | Live Groq tested. Six clarification checks passed. Broader unseen phrasing unverified. |
+| M5 Guardrails | 15 | tests/commerce.test.ts, tests/intent.test.ts, tests/dialogue.ts | Diet, allergies, injected descriptions, stale approval and separate high-value confirmation exercised. Incomplete ingredient labels limit assurances. |
+| M6 Evaluations | 10 | evals/run.ts, [guided audit](codex-evidence/test-results/guided-audit.json), [prior live run](codex-evidence/test-results/groq-revised.json) | Both 34/40 in separate runs. Hidden tests unavailable. |
+| Engineering | 10 | tests/browser.ts, tests/release.mjs, [workflow](../.github/workflows/checks.yml) | Local build and browser passed. Public repository, CI and hosted checks pending. |
+| Bonus | 30 | src/app/page.tsx and five IST browser fixtures | Time-based suggestions passed locally. Voice and group ordering absent. Hinglish partial. No points claimed. |
