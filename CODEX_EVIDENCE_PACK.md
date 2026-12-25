@@ -28,3 +28,9 @@ User requested a Groq run, comparison and failure investigation with no publicat
 ## Dialogue revision • 24 December 2026
 User requested clarification and multi-turn fixes, a live comparison against 80% and local evidence only. Starting commit 724d2c8. Updated agent and prompt, tested the guided fallback and added a distinct clarification audit. See stages 03 and 04 for the interrupted attempt and correction. No publication or deployment.
 2026-12-25 • Follow-up on commit daecc03. Archived the service interruption and recorded the dish selection issue and guard in 03-build, 04-test and 05-review. The fresh evaluation is independent of the interrupted attempts.
+
+## Completed live revision · 25 December 2026
+
+The agent at 5d396cd passed 34/40 against the original 32/40. IDs 9 and 23 improved with no regressions. The separate relevance check rose from 5/6 to 6/6 and all three named dishes matched. There were 45 verified Groq calls and five simulated checkouts. All six catalogue misses remain in the denominator. No public release or deployment.
+
+[Comparison and dialogue audit](docs/groq-revision.md) · [Full live trace](docs/codex-evidence/test-results/groq-revised.json) · [Final guided control](docs/codex-evidence/test-results/guided-dish-check.json) · [Test log](docs/codex-evidence/04-test.md)

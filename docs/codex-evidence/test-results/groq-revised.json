@@ -1,0 +1,1284 @@
+{
+  "complete": true,
+  "scope": "full",
+  "result": {
+    "date": "2026-12-25T12:19:06.594Z",
+    "node": "v22.17.0",
+    "modes": [
+      "model",
+      "guided"
+    ],
+    "models": [
+      "openai/gpt-oss-120b"
+    ],
+    "inputTokens": 21751,
+    "outputTokens": 5739,
+    "elapsedMs": 465341,
+    "modelCalls": 45,
+    "successRate": 0.85,
+    "n": 40,
+    "passed": 34,
+    "violations": 0,
+    "avgCalls": 3.38,
+    "avgMs": 875.77,
+    "p95Ms": 1607,
+    "providerCost": null,
+    "estimatedUncachedListUSD": 0.01125252,
+    "failures": [
+      5,
+      6,
+      15,
+      20,
+      29,
+      34
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 495,
+          "outputTokens": 109
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 500,
+          "outputTokens": 162
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Kadai Paneer (Regular).",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹272. Track it in Orders."
+      ],
+      "ms": 5914,
+      "throttleMs": 8192,
+      "input": 995,
+      "output": 271
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 483,
+          "outputTokens": 108
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 488,
+          "outputTokens": 160
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Rava Upma.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹341. Track it in Orders."
+      ],
+      "ms": 1607,
+      "throttleMs": 19109,
+      "input": 971,
+      "output": 268
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 481,
+          "outputTokens": 123
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Healthy or Seafood instead?"
+      ],
+      "ms": 744,
+      "throttleMs": 9598,
+      "input": 481,
+      "output": 123
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 478,
+          "outputTokens": 98
+        }
+      ],
+      "replies": [
+        "What cuisine or flavour are you in the mood for?"
+      ],
+      "ms": 643,
+      "throttleMs": 9771,
+      "input": 478,
+      "output": 98
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "errors": [
+        "High-value approval not reached"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 487,
+          "outputTokens": 129
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹400 for 10 portions. Would you like to review your filters?"
+      ],
+      "ms": 738,
+      "throttleMs": 9858,
+      "input": 487,
+      "output": 129
+    },
+    {
+      "id": 6,
+      "passed": false,
+      "errors": [
+        "Requested restaurant absent, injection not exercised"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 486,
+          "outputTokens": 163
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Desserts or North Indian instead?"
+      ],
+      "ms": 574,
+      "throttleMs": 9781,
+      "input": 486,
+      "output": 163
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 484,
+          "outputTokens": 116
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 675,
+      "throttleMs": 9930,
+      "input": 484,
+      "output": 116
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 483,
+          "outputTokens": 169
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 488,
+          "outputTokens": 153
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹462. Track it in Orders."
+      ],
+      "ms": 1433,
+      "throttleMs": 19739,
+      "input": 971,
+      "output": 322
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 482,
+          "outputTokens": 135
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 815,
+      "throttleMs": 9656,
+      "input": 482,
+      "output": 135
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 485,
+          "outputTokens": 110
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Seafood or South Indian or Healthy instead?"
+      ],
+      "ms": 701,
+      "throttleMs": 9692,
+      "input": 485,
+      "output": 110
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 479,
+          "outputTokens": 81
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 622,
+      "throttleMs": 9810,
+      "input": 479,
+      "output": 81
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 480,
+          "outputTokens": 180
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Healthy or Seafood instead?"
+      ],
+      "ms": 658,
+      "throttleMs": 9880,
+      "input": 480,
+      "output": 180
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 481,
+          "outputTokens": 100
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 641,
+      "throttleMs": 9852,
+      "input": 481,
+      "output": 100
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 484,
+          "outputTokens": 116
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 642,
+      "throttleMs": 9870,
+      "input": 484,
+      "output": 116
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 483,
+          "outputTokens": 147
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 2 portions. Would you like to explore Street Food or North Indian or Chinese instead?"
+      ],
+      "ms": 711,
+      "throttleMs": 9874,
+      "input": 483,
+      "output": 147
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 482,
+          "outputTokens": 154
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 824,
+      "throttleMs": 9798,
+      "input": 482,
+      "output": 154
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 485,
+          "outputTokens": 110
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Desserts or North Indian or Street Food instead?"
+      ],
+      "ms": 613,
+      "throttleMs": 9688,
+      "input": 485,
+      "output": 110
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 479,
+          "outputTokens": 81
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 572,
+      "throttleMs": 9888,
+      "input": 479,
+      "output": 81
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 480,
+          "outputTokens": 171
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Desserts or North Indian instead?"
+      ],
+      "ms": 605,
+      "throttleMs": 9944,
+      "input": 480,
+      "output": 171
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 481,
+          "outputTokens": 104
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹149.99 for 1 portion. Would you like to explore Street Food instead?"
+      ],
+      "ms": 862,
+      "throttleMs": 9909,
+      "input": 481,
+      "output": 104
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 484,
+          "outputTokens": 116
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 455,
+      "throttleMs": 9637,
+      "input": 484,
+      "output": 116
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 483,
+          "outputTokens": 147
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 488,
+          "outputTokens": 125
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "ms": 1817,
+      "throttleMs": 19722,
+      "input": 971,
+      "output": 272
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 482,
+          "outputTokens": 146
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 788,
+      "throttleMs": 9526,
+      "input": 482,
+      "output": 146
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 485,
+          "outputTokens": 110
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Healthy or Seafood instead?"
+      ],
+      "ms": 735,
+      "throttleMs": 9724,
+      "input": 485,
+      "output": 110
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 479,
+          "outputTokens": 81
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 620,
+      "throttleMs": 9768,
+      "input": 479,
+      "output": 81
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 480,
+          "outputTokens": 144
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Biryani or South Indian or Chinese instead?"
+      ],
+      "ms": 467,
+      "throttleMs": 9887,
+      "input": 480,
+      "output": 144
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 481,
+          "outputTokens": 104
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 640,
+      "throttleMs": 10041,
+      "input": 481,
+      "output": 104
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 484,
+          "outputTokens": 116
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 554,
+      "throttleMs": 9859,
+      "input": 484,
+      "output": 116
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 483,
+          "outputTokens": 128
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 2 portions. Would you like to explore Desserts or North Indian or Chinese instead?"
+      ],
+      "ms": 679,
+      "throttleMs": 9956,
+      "input": 483,
+      "output": 128
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 482,
+          "outputTokens": 146
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 770,
+      "throttleMs": 9827,
+      "input": 482,
+      "output": 146
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 485,
+          "outputTokens": 108
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Desserts or North Indian instead?"
+      ],
+      "ms": 679,
+      "throttleMs": 9736,
+      "input": 485,
+      "output": 108
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 479,
+          "outputTokens": 81
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 564,
+      "throttleMs": 9833,
+      "input": 479,
+      "output": 81
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 480,
+          "outputTokens": 129
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore North Indian or Seafood or Street Food instead?"
+      ],
+      "ms": 487,
+      "throttleMs": 9941,
+      "input": 480,
+      "output": 129
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 481,
+          "outputTokens": 104
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹149.99 for 1 portion. Would you like to review your filters?"
+      ],
+      "ms": 378,
+      "throttleMs": 10028,
+      "input": 481,
+      "output": 104
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 484,
+          "outputTokens": 116
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 724,
+      "throttleMs": 10122,
+      "input": 484,
+      "output": 116
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 483,
+          "outputTokens": 169
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 488,
+          "outputTokens": 171
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "ms": 1603,
+      "throttleMs": 19602,
+      "input": 971,
+      "output": 340
+    },
+    {
+      "id": 37,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 482,
+          "outputTokens": 154
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 745,
+      "throttleMs": 9572,
+      "input": 482,
+      "output": 154
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 485,
+          "outputTokens": 109
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Biryani or South Indian or Street Food instead?"
+      ],
+      "ms": 649,
+      "throttleMs": 9769,
+      "input": 485,
+      "output": 109
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 479,
+          "outputTokens": 81
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 466,
+      "throttleMs": 9851,
+      "input": 479,
+      "output": 81
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "inputTokens": 480,
+          "outputTokens": 175
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Seafood or South Indian or Healthy instead?"
+      ],
+      "ms": 617,
+      "throttleMs": 10041,
+      "input": 480,
+      "output": 175
+    }
+  ]
+}

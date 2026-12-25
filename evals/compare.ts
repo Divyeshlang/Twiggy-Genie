@@ -85,7 +85,7 @@ const live = read(
   process.argv[3] || dir + (revision ? "groq-revised.json" : "groq.json"),
   "live",
 );
-const control = revision ? read(dir + "guided-revised.json", "guided") : base;
+const control = revision ? read(dir + "guided-dish-check.json", "guided") : base;
 const ids = (rows: Row[]) => rows.map((r) => r.id).join(", ") || "None";
 const line = (s: string) => console.log(s);
 const duration = (rows: Row[]) => rows.map((r) => r.ms).sort((a, b) => a - b);

@@ -7,7 +7,8 @@ Catalogue import, isolated auth and evaluation users, cart editing, preview, two
 
 ## Partial or unverified
 OpenAI intent extraction is optional and untested. Tool activity streams, final text is sent as one reply. Live tracking uses SSE for the latest active order. Suggestions rank available cuisines by IST and a recent delivered cuisine. Full preference memory, complete Hinglish, group orders and voice are unverified or absent. No claimed bonuses. Managed auth, public hosting, Inspector, cloud isolation, CI and full accessibility review remain pending.
-Groq GPT-OSS 120B intent extraction and guarded live evaluation implemented locally. Provider inference not yet verified.
-2026-12-24 update • Groq inference verified locally on all 40 cases. 32 passes against 34 guided. Fixes for unnecessary clarification and clarification grading remain open.
-Clarification changes passed the isolated guided dialogue checks. Full live revision and secondary quality audit underway.
+
+## Live agent · 25 December 2026
+
+Groq GPT-OSS 120B passed 34/40 locally, up from 32/40. The revised guided control passed the same cases. Local HTTP tests cover pending edits, stale cart answers, dietary restrictions and checkout invalidation. See the [dialogue audit](groq-revision.md).
 Named-dish guard covers add and search. Secondary dish and clarification checks are kept separate from the original rubric.

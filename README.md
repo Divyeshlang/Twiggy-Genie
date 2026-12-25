@@ -86,11 +86,17 @@ The browser test requires installed Microsoft Edge. Vitest uses in-memory Postgr
 
 [Detailed baseline](docs/codex-evidence/test-results/guided.json) · [Evaluation methodology and failure investigation](docs/evaluation.md). No hidden tasks were run.
 
-### Live Groq evaluation · 24 December 2026
+### Original live Groq evaluation · 24 December 2026
 
 GPT-OSS 120B passed 32/40 (80%) under the same rubric. The matched guided control passed 34/40 (85%). Both had zero detected violations and five simulated checkouts. Groq used 111 MCP calls (2.775 per record), averaged 784.85 ms and reached 1,540 ms at P95, excluding pacing. The 45 verified model calls used 19,051 input and 6,466 output tokens. Uncached list-price estimate was $0.01088. Actual charges are unknown. Two extra failures came from asking unnecessary questions for actionable dietary requests.
 
 [Per-case comparison](docs/groq-comparison.md) · [Groq results](docs/codex-evidence/test-results/groq.json) · [Matched guided results](docs/codex-evidence/test-results/guided-matched.json)
+
+### Revised live Groq evaluation · 25 December 2026
+
+GPT-OSS 120B passed **34/40 (85%)**, up five percentage points and level with the final guided control. Cases 9 and 23 now return Jain recommendations without gluten. All 32 previous passes held. The six remaining misses had no matching catalogue entry in the requested city. The run recorded five simulated checkouts and zero rubric violations. Mean latency rose from 784.85 to 875.77 ms, excluding pacing.
+
+[Per-case changes](docs/groq-revision.md) · [Revised Groq trace](docs/codex-evidence/test-results/groq-revised.json) · [Method and limitations](docs/evaluation.md)
 
 ## Project records
 

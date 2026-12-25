@@ -7,3 +7,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-24 • User requested live benchmark and failure analysis after privately configuring Groq. GPT-OSS 120B extracted intents from 40 simulated requests and five selection follow-ups. Deterministic code controlled MCP and checkout. Codex ran a local control and audited records without publishing or deploying.
 2026-12-24 • Codex revised agent policy and built regression tests. Interrupted Groq attempt saved separately. Provider identity and aggregate token counts only in traces. No raw credentials.
 2026-12-25 • Codex continued the evaluation, diagnosed a wrong-dish selection and preserved the interrupted trace separately. The final benchmark uses one version from ID 1.
+
+2026-12-25 • Codex verified the completed Groq run against the 80% baseline and final guided control. The live agent passed 34/40. Saved the per-case comparison and kept the additional quality checks outside the scoring rubric. No publication or deployment.
