@@ -90,7 +90,7 @@ async function api(req: NextRequest) {
           );
           check(!Object.keys(row.cart.items).length, "CLEAR_CART_FIRST");
           await q(
-            "update twiggy.accounts set profile=$1,preview=null,cart=jsonb_set(jsonb_set(cart,'{limits}','{}'),'{version}',to_jsonb((cart->>'version')::int+1)) where id=$2",
+            "update twiggy.accounts set profile=$1::text::jsonb,preview=null,cart=jsonb_set(jsonb_set(cart,'{limits}','{}'),'{version}',to_jsonb((cart->>'version')::int+1)) where id=$2",
             [JSON.stringify(data), owner],
           );
         });

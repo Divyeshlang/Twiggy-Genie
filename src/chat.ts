@@ -576,7 +576,7 @@ export async function chat(token: string, owner: string, body: unknown) {
               [owner, thread],
             );
             await q(
-              "insert into twiggy.messages(owner,thread,body) values ($1,$2,$3)",
+              "insert into twiggy.messages(owner,thread,body) values ($1,$2,$3::text::jsonb)",
               [owner, thread, JSON.stringify(msg)],
             );
           });

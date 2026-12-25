@@ -97,7 +97,7 @@ export async function account(
     : null;
   return d.tx(async (q) => {
     const result = await q(
-      "insert into twiggy.accounts(id,email,password,profile,cart) values($1,$2,$3,$4,$5) on conflict do nothing returning id",
+      "insert into twiggy.accounts(id,email,password,profile,cart) values($1,$2,$3,$4::text::jsonb,$5::text::jsonb) on conflict do nothing returning id",
       [
         id,
         credentials?.email ?? null,

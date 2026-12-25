@@ -60,16 +60,18 @@ export function catalogue() {
   return { rs, ds };
 }
 export async function bootstrap(q: Query) {
+  // Query parameters are already JSON strings. Bind as text so postgres.js
+  // does not JSON-encode the serialized payload a second time.
   for (const sql of readFileSync("db/001.sql", "utf8").split(";"))
     if (sql.trim()) await q(sql);
   if (!(await q("select id from twiggy.restaurants limit 1")).length) {
     const { rs, ds } = catalogue();
     await q(
-      "insert into twiggy.restaurants select v->>'id',v from jsonb_array_elements($1::jsonb) v",
+      "insert into twiggy.restaurants select v->>'id',v from jsonb_array_elements($1::text::jsonb) v",
       [JSON.stringify(rs)],
     );
     await q(
-      "insert into twiggy.dishes select v->>'id',v->>'restaurant_id',v from jsonb_array_elements($1::jsonb) v",
+      "insert into twiggy.dishes select v->>'id',v->>'restaurant_id',v from jsonb_array_elements($1::text::jsonb) v",
       [JSON.stringify(ds)],
     );
   }

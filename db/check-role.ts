@@ -29,21 +29,21 @@ export async function checkRole(d: {
         budget: 500,
       };
       await q(
-        "insert into twiggy.accounts(id,profile,cart) values ($1,$2,$3)",
+        "insert into twiggy.accounts(id,profile,cart) values ($1,$2::text::jsonb,$3::text::jsonb)",
         [id, JSON.stringify(profile), JSON.stringify(fresh())],
       );
       const token = await issue(q, id);
       assert.equal(await identity(q, token), id);
-      await q("update twiggy.accounts set cart=$2 where id=$1", [
+      await q("update twiggy.accounts set cart=$2::text::jsonb where id=$1", [
         id,
         JSON.stringify({ ...fresh(), version: 1 }),
       ]);
       await q(
-        "insert into twiggy.messages(owner,thread,body) values ($1,$2,$3)",
+        "insert into twiggy.messages(owner,thread,body) values ($1,$2,$3::text::jsonb)",
         [id, randomUUID(), "{}"],
       );
       await q(
-        "insert into twiggy.orders(id,owner,confirmation,snapshot,placed) values ($1,$2,$3,$4,$5)",
+        "insert into twiggy.orders(id,owner,confirmation,snapshot,placed) values ($1,$2,$3,$4::text::jsonb,$5)",
         [randomUUID(), id, randomUUID(), "{}", Date.now()],
       );
       await q("delete from twiggy.tokens where owner=$1", [id]);

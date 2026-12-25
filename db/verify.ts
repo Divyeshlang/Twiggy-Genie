@@ -1,6 +1,7 @@
 import { checkRole } from "./check-role";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { db } from "../src/db";
+import { db, catalogue } from "../src/db";
+import assert from "node:assert/strict";
 import { supabaseTarget } from "../src/supabase";
 
 async function verify() {
@@ -13,6 +14,18 @@ async function verify() {
     throw Error("SUPABASE_NOT_CONFIGURED");
   const d = await db();
   try {
+    const expected = catalogue();
+    assert.deepEqual(d.rs, expected.rs);
+    assert.deepEqual(d.ds, expected.ds);
+    const tables = await d.tx((q) =>
+      q<{ name: string }>(
+        "select table_name as name from information_schema.tables where table_schema='twiggy' and table_type='BASE TABLE' order by table_name",
+      ),
+    );
+    assert.deepEqual(
+      tables.map((t) => t.name),
+      ["accounts", "dishes", "messages", "orders", "restaurants", "tokens"],
+    );
     await checkRole(d);
     const report = {
       completed: new Date().toISOString(),
@@ -21,6 +34,8 @@ async function verify() {
       tlsPeerVerified: true,
       restaurants: d.rs.length,
       dishes: d.ds.length,
+      catalogueMatches: true,
+      tables: tables.map((t) => t.name),
       restrictedRole: true,
       apiRolesExcluded: true,
       syntheticWritesRolledBack: true,

@@ -76,9 +76,23 @@ async function setup() {
   mkdirSync(".local", { recursive: true });
   if (!existsSync(pending)) {
     stage = "session pooler URI";
-    const target = await promptTarget();
+    const target = process.env.TWIGGY_POOLER_TEMPLATE
+      ? parseSetupUri(process.env.TWIGGY_POOLER_TEMPLATE)
+      : await promptTarget();
+    delete process.env.TWIGGY_POOLER_TEMPLATE;
+    console.log(
+      "Twiggy Genie | Private Supabase setup | Create schema, app role and seed catalogue",
+    );
+    writeFileSync(
+      ".local/supabase-status.json",
+      JSON.stringify({ configured: false, stage: "awaiting password" }),
+    );
     const adminPassword = await hidden("Enter the Supabase database password");
     if (!adminPassword) throw Error("EMPTY_PASSWORD");
+    writeFileSync(
+      ".local/supabase-status.json",
+      JSON.stringify({ configured: false, stage: "provisioning" }),
+    );
     const rolePassword = randomBytes(36).toString("base64url");
     const app = new URL(target);
     app.username = target.username.replace(/^postgres\./, "twiggy_app.");
@@ -101,7 +115,11 @@ async function setup() {
         stage = "dedicated schema and role checks";
         const q = ((sql: string, params: any[] = []) =>
           tx.unsafe(sql, params)) as Query;
-        await provision(q, rolePassword, bootstrap);
+        await provision(q, rolePassword, async (query) => {
+          stage = "catalogue and table creation";
+          await bootstrap(query);
+          stage = "runtime grants and restricted login";
+        });
         stage = "save pending app credential";
         writeFileSync(pending, app.href, { flag: "wx", mode: 0o600 });
       });
@@ -126,7 +144,17 @@ async function setup() {
     await app.end({ timeout: 3 });
   }
   stage = "local app configuration";
-  appendFileSync(env, "\nDATABASE_URL=" + raw + "\n", { mode: 0o600 });
+  const ca =
+    process.env.SUPABASE_CA_FILE === ".local/supabase-root-2021.crt" &&
+    !(
+      existsSync(env) &&
+      /^\s*SUPABASE_CA_FILE\s*=/m.test(readFileSync(env, "utf8"))
+    )
+      ? "SUPABASE_CA_FILE=.local/supabase-root-2021.crt\n"
+      : "";
+  appendFileSync(env, "\n" + ca + "DATABASE_URL=" + raw + "\n", {
+    mode: 0o600,
+  });
   unlinkSync(pending);
   console.log(
     "Connected with verified TLS. Saved the restricted app login locally. Run npm.cmd run db:verify.",

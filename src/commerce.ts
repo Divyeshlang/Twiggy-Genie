@@ -119,11 +119,10 @@ export async function run(
     const { profile: p, cart: c, preview } = state,
       now = clock();
     const save = (next: Preview | null = null) =>
-      q("update twiggy.accounts set cart=$1,preview=$2 where id=$3", [
-        JSON.stringify(c),
-        next ? JSON.stringify(next) : null,
-        user,
-      ]);
+      q(
+        "update twiggy.accounts set cart=$1::text::jsonb,preview=$2::text::jsonb where id=$3",
+        [JSON.stringify(c), next ? JSON.stringify(next) : null, user],
+      );
     const dish = (id: string) => {
       const d = ds.find((x) => x.id === id);
       check(d, "DISH_NOT_FOUND");
@@ -328,7 +327,7 @@ export async function run(
       }
       const order_id = randomUUID();
       await q(
-        "insert into twiggy.orders(id,owner,confirmation,snapshot,placed) values($1,$2,$3,$4,$5)",
+        "insert into twiggy.orders(id,owner,confirmation,snapshot,placed) values($1,$2,$3,$4::text::jsonb,$5)",
         [
           order_id,
           user,
