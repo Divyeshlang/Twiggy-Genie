@@ -99,7 +99,7 @@ export async function serve(req: Request) {
       headers: { "WWW-Authenticate": "Bearer" },
     });
   try {
-    await (await db()).tx((q) => identity(q, token));
+    await identity((await db()).query, token);
   } catch {
     return new Response(null, { status: 401 });
   }

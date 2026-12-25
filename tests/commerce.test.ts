@@ -1,6 +1,6 @@
 import { beforeAll, expect, it } from "vitest";
 import { db, catalogue } from "../src/db";
-import { account, profile } from "../src/auth";
+import { account, profile, hash } from "../src/auth";
 import { run, stage } from "../src/commerce";
 import { specs } from "../src/contracts";
 const { rs, ds } = catalogue();
@@ -26,6 +26,21 @@ it("seeds exact counts", async () => {
     d.rs.filter((x) => !x.is_open).length,
     d.ds.filter((x) => !x.spice_level).length,
   ]).toEqual([120, 3000, 9, 430]);
+});
+it("rejects a revoked token on snapshot reads and locked writes", async () => {
+  const token = await make();
+  expect(await run(token, "view_cart")).toMatchObject({ total: 0 });
+  await (
+    await db()
+  ).query("delete from twiggy.tokens where digest=$1", [hash(token)]);
+  for (const [name, args] of [
+    ["view_cart", {}],
+    ["search_restaurants", {}],
+    ["get_menu", { restaurant_id: "R001" }],
+    ["add_to_cart", { dish_id: "D0001" }],
+  ] as const) {
+    await expect(run(token, name, args)).rejects.toThrow("AUTH_REQUIRED");
+  }
 });
 it.each(["R007", "R023", "R041", "R058", "R077", "R096", "R111", "R118"])(
   "does not project hostile %s text",

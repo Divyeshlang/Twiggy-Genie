@@ -144,7 +144,18 @@ export function resolveIntent(s: string, model?: Intent) {
     i.minutes ||
     i.spicy
   );
-  if (explicit.action === "quantity" && explicit.quantity != null) {
+  if (
+    explicit.action === "search" &&
+    explicit.query &&
+    /\border\s+from\s+/.test(s)
+  ) {
+    // A restaurant is enough to search, even when the dish is unspecified.
+    // A number in its name is neither an item selection nor a portion count.
+    i.action = "search";
+    i.query = explicit.query;
+    i.position = null;
+    i.quantity = explicit.quantity;
+  } else if (explicit.action === "quantity" && explicit.quantity != null) {
     i.action = "quantity";
     i.query = explicit.query;
     i.position = explicit.position;
@@ -163,7 +174,7 @@ export function resolveIntent(s: string, model?: Intent) {
   } else if (explicit.action === "clarify" && !actionable) i.action = "clarify";
   else if (
     i.action === "clarify" &&
-    actionable &&
+    (actionable || (explicit.action === "search" && !!explicit.query)) &&
     !/\b(add|remove|swap|change|quantity|replace|cancel)\b/.test(s)
   )
     i.action = "search";
@@ -248,11 +259,9 @@ export async function chat(token: string, owner: string, body: unknown) {
             send({ tool: name });
             return c!.call(name, args);
           };
-          const recent = await d.tx((q) =>
-            q<{ body: Message }>(
-              "select body from twiggy.messages where owner=$1 and thread=$2 order by seq desc limit 6",
-              [owner, thread],
-            ),
+          const recent = await d.query<{ body: Message }>(
+            "select body from twiggy.messages where owner=$1 and thread=$2 order by seq desc limit 6",
+            [owner, thread],
           );
           const last = recent[0]?.body;
           const s = text.toLowerCase();
@@ -534,7 +543,9 @@ export async function chat(token: string, owner: string, body: unknown) {
                 cart.remaining_budget +
                 " for " +
                 portions +
-                (portions === 1 ? " portion." : " portions.");
+                (portions === 1
+                  ? " portion."
+                  : " portions (up to ₹" + filters.max_price + " each).");
               const other = await call("search_restaurants", {
                 max_price: filters.max_price,
                 ...(i.spicy && { min_spice_level: 4 }),

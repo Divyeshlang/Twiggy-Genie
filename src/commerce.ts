@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { db, type Dish, type Restaurant, cities } from "./db";
-import { hash, check, identity, allergies, type Profile } from "./auth";
+import { hash, check, allergies, type Profile } from "./auth";
 import { specs, type Tool } from "./contracts";
 
 const centers = [
@@ -109,14 +109,20 @@ export async function run(
 ) {
   check(Object.hasOwn(specs, name), "UNKNOWN_TOOL");
   const a = specs[name].parse(args) as Record<string, any>;
-  const { rs, ds, tx } = await db();
-  return tx(async (q) => {
-    const user = await identity(q, token);
-    const [state] = await q<State>(
-      "select profile,cart,preview from twiggy.accounts where id=$1 for update",
-      [user],
+  const { rs, ds, tx, query } = await db();
+  const snapshot =
+    name === "view_cart" ||
+    name === "search_restaurants" ||
+    name === "get_menu";
+  const execute: typeof tx = snapshot ? (fn) => fn(query) : tx;
+  return execute(async (q) => {
+    const [state] = await q<State & { id: string }>(
+      "select a.id,a.profile,a.cart,a.preview from twiggy.accounts a join twiggy.tokens t on t.owner=a.id where t.digest=$1 and t.expires>now()" +
+        (snapshot ? "" : " for update of a"),
+      [hash(token)],
     );
-    const { profile: p, cart: c, preview } = state,
+    check(state, "AUTH_REQUIRED");
+    const { id: user, profile: p, cart: c, preview } = state,
       now = clock();
     const save = (next: Preview | null = null) =>
       q(

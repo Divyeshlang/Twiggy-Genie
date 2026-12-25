@@ -4,6 +4,7 @@ import { groqModel } from "../src/model";
 
 // Read only the saved evaluation records. This analysis never invokes a model.
 type Row = {
+  verified?: { messages: number; orders: number };
   id: number;
   passed: boolean;
   violations: string[];
@@ -76,36 +77,84 @@ function read(path: string, kind: "live" | "guided" | "baseline") {
   }
   return rows;
 }
-const revision = process.argv[2] === "--revision";
+const hosted = process.argv[2] === "--supabase";
+const revision = hosted || process.argv[2] === "--revision";
 const base = read(dir + "guided.json", "baseline");
 const guided = revision
-  ? read(dir + "groq.json", "live")
+  ? read(dir + (hosted ? "groq-revised.json" : "groq.json"), "live")
   : read(process.argv[2] || dir + "guided-matched.json", "guided");
 const live = read(
-  process.argv[3] || dir + (revision ? "groq-revised.json" : "groq.json"),
+  process.argv[3] ||
+    dir +
+      (hosted
+        ? "groq-supabase.json"
+        : revision
+          ? "groq-revised.json"
+          : "groq.json"),
   "live",
 );
-const control = revision ? read(dir + "guided-dish-check.json", "guided") : base;
+const control = revision
+  ? read(
+      dir +
+        (hosted ? "guided-supabase-control.json" : "guided-dish-check.json"),
+      "guided",
+    )
+  : base;
+if (hosted) {
+  assert.equal(guided.filter((r) => r.passed).length, 34);
+  for (const row of live) {
+    assert.equal(row.verified?.messages, row.replies.length);
+    assert.equal(
+      row.verified?.orders,
+      row.replies.filter((s) => s.startsWith("Order placed")).length,
+    );
+  }
+}
 const ids = (rows: Row[]) => rows.map((r) => r.id).join(", ") || "None";
 const line = (s: string) => console.log(s);
 const duration = (rows: Row[]) => rows.map((r) => r.ms).sort((a, b) => a - b);
 const usage = live.flatMap((r) => r.invocations);
 line(
-  revision
-    ? "# Groq agent changes against the 80% baseline\n"
-    : "# Twiggy Genie benchmark comparison\n",
+  hosted
+    ? "# Live Groq and Supabase against the 85% baseline\n"
+    : revision
+      ? "# Groq agent changes against the 80% baseline\n"
+      : "# Twiggy Genie benchmark comparison\n",
 );
 line(
-  "All runs use the 40 official IDs. Times include local commerce requests and exclude deliberate rate-limit pauses.\n",
+  hosted
+    ? "All runs use the same 40 official IDs and local rubric. Times include synthetic login and the complete conversation. They exclude pacing and independent database checks. The earlier live run used an isolated HTTP harness with PGlite. The new run used the production build on loopback with Supabase, so the timing difference includes both changes.\n"
+    : "All runs use the 40 official IDs. Times include local commerce requests and exclude deliberate rate-limit pauses.\n",
 );
 line(
   "| Run | Passed | Violations | MCP calls | Mean calls | Mean ms | Median ms | P95 ms | Orders placed |",
 );
 line("|---|---:|---:|---:|---:|---:|---:|---:|---:|");
 for (const [name, rows] of [
-  [revision ? "Revised guided control" : "Archived guided", control],
-  [revision ? "Previous Groq" : "Matched guided", guided],
-  [revision ? "Revised Groq" : "Groq GPT-OSS 120B", live],
+  [
+    hosted
+      ? "Guided control · PGlite"
+      : revision
+        ? "Revised guided control"
+        : "Archived guided",
+    control,
+  ],
+  [
+    hosted
+      ? "Previous Groq · PGlite"
+      : revision
+        ? "Previous Groq"
+        : "Matched guided",
+    guided,
+  ],
+  [
+    hosted
+      ? "Groq · Supabase"
+      : revision
+        ? "Revised Groq"
+        : "Groq GPT-OSS 120B",
+    live,
+  ],
 ] as const) {
   const t = duration(rows),
     calls = rows.flatMap((r) => r.calls).length;
@@ -127,6 +176,15 @@ for (const [name, rows] of [
   );
 }
 line("\n## Verification\n");
+if (hosted) {
+  const count = live.filter((r) => r.passed).length;
+  line(
+    `- Passed ${count}/40 (${count * 2.5}%), a change of ${(count - 34) * 2.5} percentage points from 85%.`,
+  );
+  line(
+    `- Verified ${live.reduce((s, r) => s + r.verified!.messages, 0)} stored messages and ${live.reduce((s, r) => s + r.verified!.orders, 0)} simulated orders across 40 authenticated threads. Preview and confirmation use deterministic server logic.`,
+  );
+}
 line(
   "- Guided outcomes changed since the archive — " +
     ids(

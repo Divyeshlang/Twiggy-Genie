@@ -1,6 +1,32 @@
 import { expect, it } from "vitest";
 import { resolveIntent } from "../src/chat";
 
+it("searches a named restaurant when the model asks for a cuisine", () => {
+  const prediction = {
+    ...resolveIntent("something nice"),
+    quantity: 7,
+    position: 7,
+  };
+  expect(
+    resolveIntent(
+      "order from garden cafe 7, whatever they recommend",
+      prediction,
+    ),
+  ).toMatchObject({
+    action: "search",
+    query: "garden cafe 7",
+    quantity: null,
+    position: null,
+  });
+  expect(
+    resolveIntent("chicken biryani for two", resolveIntent("something nice")),
+  ).toMatchObject({
+    action: "search",
+    query: "chicken biryani",
+    quantity: 2,
+  });
+});
+
 it.each(["search", "add"] as const)(
   "preserves named dishes for %s even with a coarse model query",
   (action) => {

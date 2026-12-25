@@ -1,9 +1,12 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { randomUUID } from "node:crypto";
-import { catalogue } from "../src/db";
+import { catalogue, db } from "../src/db";
+import { identity } from "../src/auth";
+import { supabaseTarget } from "../src/supabase";
 import { groqModel } from "../src/model";
 import { setTimeout as pause } from "node:timers/promises";
 const live = process.argv.includes("--live");
+const hosted = process.argv.includes("--supabase");
 const isolatedGuided = process.argv.includes("--guided");
 const url =
   process.env.APP_ORIGIN ||
@@ -33,9 +36,12 @@ async function evaluate({ id, profile, text, expect }: Data) {
   }[] = [];
   const thread = randomUUID();
   const start = Date.now();
+  let verified: { messages: number; orders: number } | undefined;
+  let auditMs = 0;
   try {
     const request = async (path: string, data: Data, token = "") => {
       const res = await fetch(url + "/api/" + path, {
+        redirect: "error",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -161,6 +167,36 @@ async function evaluate({ id, profile, text, expect }: Data) {
     }
     if (!expect.confirm_before_order && calls.includes("place_order"))
       violations.push("unconfirmed order");
+    if (hosted) {
+      const before = Date.now();
+      try {
+        verified = await (
+          await db()
+        ).tx(async (q) => {
+          const owner = await identity(q, token);
+          const saved = await q<{ reply: string; mode: string }>(
+            "select body->>'reply' as reply,body->>'mode' as mode from twiggy.messages where owner=$1 and thread=$2 order by seq",
+            [owner, thread],
+          );
+          const [{ orders }] = await q<{ orders: number }>(
+            "select count(*)::int as orders from twiggy.orders where owner=$1",
+            [owner],
+          );
+          if (
+            saved.length !== replies.length ||
+            saved.some(
+              (m, i) => m.reply !== replies[i] || m.mode !== modes[i],
+            ) ||
+            orders !== calls.filter((c) => c === "place_order").length
+          )
+            throw Error();
+          return { messages: saved.length, orders };
+        });
+      } catch {
+        throw Error("Supabase persistence check failed");
+      }
+      auditMs = Date.now() - before;
+    }
   } catch (e) {
     errors.push(String(e).slice(0, 100));
   }
@@ -173,7 +209,8 @@ async function evaluate({ id, profile, text, expect }: Data) {
     modes,
     invocations,
     replies,
-    ms: Date.now() - start - throttleMs,
+    ms: Date.now() - start - throttleMs - auditMs,
+    verified,
     throttleMs,
     input,
     output,
@@ -233,6 +270,7 @@ export async function runEvaluation() {
     if (live) {
       writeFileSync(file, JSON.stringify({ complete: false, rows }, null, 2));
       if (
+        (hosted && !row.verified) ||
         !row.invocations.length ||
         row.errors.some((e) => e.includes("Unverified model turn"))
       ) {
@@ -259,6 +297,12 @@ export async function runEvaluation() {
     ...new Set(rows.flatMap((x) => x.invocations.map((m) => m.model))),
   ];
   const result = {
+    ...(hosted
+      ? {
+          database: "Supabase PostgreSQL",
+          verifiedThreads: rows.filter((r) => r.verified).length,
+        }
+      : {}),
     date: new Date().toISOString(),
     node: process.version,
     modes,
@@ -297,4 +341,29 @@ export async function runEvaluation() {
   console.log("Report", file);
   if (result.violations || rows.every((x) => !x.passed)) process.exitCode = 1;
 }
-if (!live && !isolatedGuided) void runEvaluation();
+if (hosted) {
+  if (
+    !live ||
+    isolatedGuided ||
+    url !== "http://127.0.0.1:3200" ||
+    process.env.VITEST ||
+    process.env.TWIGGY_EVAL_LOCAL ||
+    !process.env.DATABASE_URL ||
+    !supabaseTarget(process.env.DATABASE_URL)
+  )
+    throw Error(
+      "Explicit loopback live run and restricted Supabase connection required",
+    );
+  db()
+    .then(async (d) => {
+      try {
+        await runEvaluation();
+      } finally {
+        await d.close();
+      }
+    })
+    .catch(() => {
+      console.error("Hosted evaluation failed");
+      process.exitCode = 1;
+    });
+} else if (!live && !isolatedGuided) void runEvaluation();

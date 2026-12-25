@@ -71,7 +71,7 @@ async function api(req: NextRequest) {
     )
       return json({ code: "WEB_SESSION_REQUIRED" }, 403);
     const d = await db(),
-      owner = await d.tx((q) => identity(q, token));
+      owner = await identity(d.query, token);
     if (post && path === "logout") {
       await d.tx((q) =>
         q("delete from twiggy.tokens where digest=$1", [hash(token)]),

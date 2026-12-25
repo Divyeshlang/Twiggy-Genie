@@ -129,7 +129,13 @@ async function connect() {
     await close();
     throw error;
   });
-  return { ...data, tx, close };
+  // A single statement already gets a consistent PostgreSQL snapshot. Keep
+  // multi-statement writes in tx so their row locks span validation and save.
+  const query: Query = pg
+    ? (((sql: string, params: any[] = []) => pg.unsafe(sql, params)) as Query)
+    : async <T>(sql: string, params: any[] = []) =>
+        (await lite!.query<T>(sql, params)).rows;
+  return { ...data, tx, query, close };
 }
 const g = globalThis as typeof globalThis & {
   twiggy?: ReturnType<typeof connect>;
