@@ -1,5 +1,11 @@
 # MCP Inspector verification · 25 December 2026
 
+## Protocol verification · 13:33 UTC
+
+The [latest run](test-results/inspector-handshake.json) negotiated MCP 2025-11-25 and verified the server advertised tools, resources and prompts. The initialized notification returned HTTP 202. The test compared every input and output schema from the direct tools/list response with Inspector's strict CLI results. All 14 pairs matched, with zero warnings or errors. Direct list, resource read and prompt retrieval checks passed.
+
+In a fresh Edge session, all four list requests showed OK. All 14 tool panels opened without warnings. The Prompts and Resources tabs displayed review-cart and ordering-guide. The 28 CLI calls matched the prior run, including nine expected rejections. The simulated order was cancelled and the cart finished empty. No server changes were needed for this run.
+
 ## Repeat verification · 13:31 UTC
 
 The [fresh report](test-results/inspector-recheck.json) on commit `da1de27` matched the 13:27 UTC report in every field except completion time. Inspector 2.20.0 found no schema warnings or errors. All 14 tools succeeded on port 3200 across 28 calls, including nine expected rejections. The simulated order ended cancelled and the cart was empty.

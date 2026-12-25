@@ -37,6 +37,8 @@ The agent at 5d396cd passed 34/40 against the original 32/40. IDs 9 and 23 impro
 
 ## Local MCP Inspector · 25 December 2026
 
+The [13:33 UTC protocol check](docs/codex-evidence/test-results/inspector-handshake.json) confirmed that Twiggy Genie advertised tools, resources and prompts on port 3200. All 14 input and output schema pairs matched Inspector's results. All 28 tool calls produced the expected outcomes, with zero schema findings.
+
 The [13:31 UTC repeat run](docs/codex-evidence/test-results/inspector-recheck.json) on `da1de27` confirmed zero schema findings, successful discovery and 14/14 tools on port 3200. [Fresh web checks and screenshots](docs/codex-evidence/inspector.md#repeat-verification--1331-utc).
 
 **Updated after discovery review.** The [before report](docs/codex-evidence/test-results/inspector-before.json) recorded 23 schema warnings and three unsupported list methods. The [retest](docs/codex-evidence/test-results/inspector-fixed.json) recorded zero schema findings, successful discovery and all 14 tools passing on port 3200. See [updated screenshots and verification](docs/codex-evidence/inspector.md).

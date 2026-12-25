@@ -70,6 +70,32 @@ if (process.argv.includes("--web")) {
   }
   const uri = "twiggy://guide/ordering";
   const prompt = "review-cart";
+  const init = await rpc("initialize", {
+    protocolVersion: "2025-11-25",
+    clientInfo: { name: "twiggy-inspector-check", version: "1.0.0" },
+    capabilities: {},
+  });
+  assert.equal(init.serverInfo.name, "twiggy-genie");
+  const capabilities = Object.keys(init.capabilities).sort();
+  for (const key of ["tools", "resources", "prompts"]) {
+    assert.ok(capabilities.includes(key), "Missing MCP capability " + key);
+  }
+  const initialized = await fetch(origin + "/mcp", {
+    method: "POST",
+    redirect: "error",
+    headers: {
+      Authorization: "Bearer " + owner,
+      Accept: "application/json, text/event-stream",
+      "Content-Type": "application/json",
+      "MCP-Protocol-Version": init.protocolVersion,
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      method: "notifications/initialized",
+    }),
+  });
+  assert.equal(initialized.status, 202);
+  const directTools = (await rpc("tools/list")).tools;
   assert.ok((await rpc("resources/list")).resources.some((r) => r.uri === uri));
   assert.deepEqual(
     (await rpc("resources/templates/list")).resourceTemplates,
@@ -141,6 +167,13 @@ if (process.argv.includes("--web")) {
   assert.ok(inspect("resources/list").resources.some((r) => r.uri === uri));
   assert.ok(inspect("prompts/list").prompts.some((p) => p.name === prompt));
   const tools = inspect("tools/list").tools;
+  // Verify the schemas received by Inspector against the server's wire response.
+  for (const tool of tools) {
+    const direct = directTools.find((t) => t.name === tool.name);
+    assert.deepEqual(tool.inputSchema, direct?.inputSchema, tool.name);
+    assert.deepEqual(tool.outputSchema, direct?.outputSchema, tool.name);
+  }
+  assert.equal(directTools.length, tools.length);
   console.log("Discovery, resource read, prompt get and strict schemas passed");
   const discovered = tools.map((t) => t.name).sort();
   assert.equal(discovered.length, 14);
@@ -263,6 +296,12 @@ if (process.argv.includes("--web")) {
     transport: "Streamable HTTP",
     unauthenticated,
     methods,
+    handshake: {
+      protocol: init.protocolVersion,
+      capabilities,
+      initialized: initialized.status,
+      matchingToolSchemas: tools.length,
+    },
     inspectorDiscovery: { uri, prompt, strict: true, schemaFindings: [] },
     discovered,
     successfulTools: successful.size,
