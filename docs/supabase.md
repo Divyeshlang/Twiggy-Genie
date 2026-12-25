@@ -4,6 +4,24 @@ Use a dedicated, empty Supabase project. This procedure creates a database role,
 
 ## First connection
 
+### Read-only test before setup
+
+For a password-only check, pass the Session pooler template in the temporary process environment variable `TWIGGY_POOLER_TEMPLATE`. Use the placeholder in the URI. Never include a real password in the template. Launch `node --use-system-ca --import tsx db/test-connection.ts` in a private interactive terminal. Enter the password at the hidden prompt. The script verifies the server certificate and runs a read-only transaction to check the database name, transaction mode and a constant query. It closes the connection and records only a sanitized result in `.local/supabase-connection.json`. A waiting or connecting status is incomplete.
+
+This check does not initialize the schema, seed data, create a login or change the app connection. Those operations require the separate provisioning step below.
+
+The Windows test used Supabase's [public root certificate](https://supabase-downloads.s3.amazonaws.com/prod/ssl/prod-ca-2021.crt) in the Git-ignored file `.local/supabase-root-2021.crt`. For this machine, set `$env:SUPABASE_CA_FILE='.local/supabase-root-2021.crt'` in the terminal running the check. The driver verifies the certificate chain and the pooler hostname. No system trust settings are changed. When using another project or after certificate rotation, get the current certificate from that project's database settings.
+
+### Provisioning
+
+For a local format check only, run `node --import tsx db/setup.ts --check-uri`. Paste the Session pooler URI with the literal `[YOUR-DATABASE-PASSWORD]` placeholder. The hidden prompt accepts encoded brackets and quoted URI templates. It never requests the actual password, connects to the database or saves configuration in this mode. A successful format check does not verify credentials or connectivity.
+
+If PowerShell cannot find pnpm, the existing installation also supports `npm.cmd run db:setup` and `npm.cmd run db:verify`. Use only one setup window at a time. If npm is missing from PATH, use the installed Node executable directly from the project directory.
+
+~~~powershell
+& 'C:\Program Files\nodejs\node.exe' --use-system-ca --env-file-if-exists=.env.local --import tsx db/setup.ts
+~~~
+
 1. In the [Supabase dashboard](https://supabase.com/dashboard) open the intended project and select **Connect**. Choose **Session pooler** and **URI**. Check that the hostname ends in `.pooler.supabase.com` and the port is 5432. Leave the password placeholder unchanged. The [Supabase connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres) explains pooler modes and certificate verification.
 2. Use the open setup window or run `pnpm db:setup` once from the project directory in a private terminal. Paste the URI into the first hidden prompt. Enter the database password at the second prompt. Press Enter after each entry. Never paste either value into a shell command, chat, logs or a screenshot.
 3. The helper validates the session endpoint, verifies TLS, checks for existing Twiggy objects and creates a restricted login with a generated password. The administrator password stays in memory. A pending credential is temporarily stored in the ignored .local directory. After the restricted connection reads both expected counts, the helper appends DATABASE_URL to the ignored .env.local and removes the pending file. Protect both files as local plaintext secrets.

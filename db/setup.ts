@@ -8,11 +8,10 @@ import {
   mkdirSync,
   unlinkSync,
 } from "node:fs";
-import { createInterface } from "node:readline/promises";
-import { Writable } from "node:stream";
+import { hiddenLine } from "./hidden";
 import postgres from "postgres";
 import { bootstrap, type Query } from "../src/db";
-import { secureOptions, supabaseTarget } from "../src/supabase";
+import { parseSetupUri, secureOptions, supabaseTarget } from "../src/supabase";
 import { provision } from "./provision";
 
 const pending = ".local/supabase.pending";
@@ -20,25 +19,52 @@ const env = ".env.local";
 let stage = "local checks";
 async function hidden(label: string) {
   if (!process.stdin.isTTY) throw Error("TERMINAL_REQUIRED");
-  const rl = createInterface({
-    input: process.stdin,
-    terminal: true,
-    output: new Writable({
-      write(_chunk, _encoding, done) {
-        done();
-      },
-    }),
-  });
-  rl.on("SIGINT", () => process.exit(1));
-  process.stdout.write(label + " (input hidden, press Enter): ");
-  try {
-    return await rl.question("");
-  } finally {
-    rl.close();
-    process.stdout.write("\n");
+  return hiddenLine(process.stdin, process.stdout, label);
+}
+async function promptTarget() {
+  const messages: Record<string, string> = {
+    EMPTY_PASTE: "No text received. Try Ctrl+Shift+V or right-click to paste.",
+    INVALID_DATABASE_URL:
+      "Copy the complete single-line URI starting with postgresql://.",
+    INVALID_POOLER_HOST:
+      "Choose Session pooler with a hostname ending in .pooler.supabase.com.",
+    INVALID_POOLER_PORT: "Choose Session pooler on port 5432.",
+    INVALID_POOLER_USER:
+      "Copy the full postgres.<project reference> username from Connect.",
+    INVALID_DATABASE_PATH:
+      "Check the part after port 5432. Use /postgres with no extra text. Copy just the URI.",
+    UNSUPPORTED_FRAGMENT:
+      "The paste contains a # fragment. Copy just the URI with the placeholder.",
+    UNSUPPORTED_OPTIONS:
+      "Copy the plain URI without extra connection parameters.",
+    MISSING_PLACEHOLDER:
+      "Leave [YOUR-DATABASE-PASSWORD] in the URI. Do not enter a real password here.",
+  };
+  while (true) {
+    const input = await hidden(
+      "Paste the Session pooler URI with [YOUR-DATABASE-PASSWORD]",
+    );
+    try {
+      return parseSetupUri(input);
+    } catch (error) {
+      const key = error instanceof Error ? error.message : "";
+      console.error(messages[key] ?? "Check the URI format.");
+    }
   }
 }
 async function setup() {
+  if (process.argv.includes("--check-uri")) {
+    console.log(
+      "Twiggy Genie | Local URI validation only. No database or file changes. Ctrl+C to exit.",
+    );
+    await promptTarget();
+    console.log(
+      "URI accepted. No password needed. No connection made. This window will close automatically.",
+    );
+    // Windows console input can keep the validation-only process alive.
+    setTimeout(() => process.exit(0), 8000);
+    return;
+  }
   for (const path of [env, pending])
     execFileSync("git", ["check-ignore", "-q", path], { stdio: "ignore" });
   if (
@@ -50,10 +76,7 @@ async function setup() {
   mkdirSync(".local", { recursive: true });
   if (!existsSync(pending)) {
     stage = "session pooler URI";
-    const raw = (
-      await hidden("Paste the Session pooler URI with its password placeholder")
-    ).trim();
-    const target = supabaseTarget(raw, true)!;
+    const target = await promptTarget();
     const adminPassword = await hidden("Enter the Supabase database password");
     if (!adminPassword) throw Error("EMPTY_PASSWORD");
     const rolePassword = randomBytes(36).toString("base64url");
@@ -106,11 +129,12 @@ async function setup() {
   appendFileSync(env, "\nDATABASE_URL=" + raw + "\n", { mode: 0o600 });
   unlinkSync(pending);
   console.log(
-    "Connected with verified TLS. Saved the restricted app login locally. Run pnpm db:verify.",
+    "Connected with verified TLS. Saved the restricted app login locally. Run npm.cmd run db:verify.",
   );
 }
 setup()
   .then(() => {
+    if (process.argv.includes("--check-uri")) return;
     writeFileSync(
       ".local/supabase-status.json",
       JSON.stringify({ configured: true }),
@@ -131,7 +155,7 @@ setup()
         safeCode +
         "). Do not share credentials.",
     );
-    if (existsSync(".local"))
+    if (!process.argv.includes("--check-uri") && existsSync(".local"))
       writeFileSync(
         ".local/supabase-status.json",
         JSON.stringify({ configured: false, stage, code: safeCode }),

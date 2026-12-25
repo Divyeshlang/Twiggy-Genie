@@ -12,3 +12,5 @@
 2026-12-25 • e46b757 updated Next tracing, startup, DB initialization, chat and API privacy, profile versions, tests and CI. See git show --stat e46b757.
 
 2026-12-25 • Added db/setup.ts, db/provision.ts, db/runtime.sql, src/supabase.ts, db/check-role.ts and db/verify.ts. Shared the catalogue bootstrap in src/db.ts. Added setup and verification commands and a private input guide.
+
+2026-12-25 • Added a password-only read-only test in db/test-connection.ts and shared hidden input in db/hidden.ts. Updated src/supabase.ts, db/setup.ts, tests/supabase.test.ts and docs/supabase.md for URI normalization and terminal behavior.

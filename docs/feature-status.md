@@ -1,9 +1,9 @@
 # Feature status · 25 December 2026
 
-[Supabase setup](supabase.md) and restricted role verification prepared. Local tests passed. The hosted connection requires private input and a separate successful verification.
+[Supabase read-only login](codex-evidence/test-results/supabase-connection.json) verified on 25 December 2026. [Provisioning](supabase.md), restricted-role verification and hosted application tests remain pending. The local app still uses PGlite.
 
 [Local audit](pre-deployment.md) completed on the production build. No public release or verified competition score.
-Embedded seed and commerce tested. Hosted database unverified.
+Embedded seed and commerce tested. Hosted schema and persistence unverified.
 SDK HTTP smoke passed locally. OpenAI provider not yet tested.
 Local production UI passed guest checkout and separate account tests.
 ## Verified locally

@@ -15,3 +15,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-25 • User requested the final dual-competition local audit. Codex reviewed the supplied criteria, corrected packaging, chat and API handling, and extended regression checks in e46b757. Synthetic requests used the configured Groq integration. The 40-case repeat was guided. No publication or deployment.
 
 2026-12-25 • Codex prepared local Supabase provisioning and verification for the existing test project. A hidden terminal collects input. Local SQL tests passed and hosted verification is pending.
+
+2026-12-25 • Codex ran the requested password-only Supabase login test and recorded a sanitized result. The user supplied private input directly to the local process. No password, project identifier or URI was included in the evidence.

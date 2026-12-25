@@ -1,5 +1,9 @@
 # Twiggy Genie • Codex evidence
 
+## Supabase read-only connection · 25 December 2026
+
+[Verified result](docs/codex-evidence/test-results/supabase-connection.json) at 18:17:03 UTC. The prefilled session pooler on port 5432 accepted the login with certificate and hostname verification. A read-only transaction confirmed the expected database, read-only mode and SELECT 1. The initial trust-chain error and correction are in the [test log](docs/codex-evidence/04-test.md). The test did not create tables, seed data, create users, change the app connection or deploy anything. Application-role verification and hosted commerce tests remain separate.
+
 ## Supabase PostgreSQL preparation · 25 December 2026
 
 User requested private setup for an existing dedicated test project, testing and local evidence only. [Setup and recovery](docs/supabase.md) · [Local permissions checks](docs/codex-evidence/test-results/supabase-local.json). TypeScript, 41 Vitest tests and isolated HTTP dialogue checks passed. PGlite exercised schema creation, role grants, repeat protection and transaction rollback. The hosted verifier rejected missing configuration. Live Supabase login, application restart and hosted integration are pending private input. No hosted success claimed.

@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-25T18:17:03.736Z",
+  "status": "passed",
+  "provider": "Supabase PostgreSQL",
+  "mode": "session pooler",
+  "port": 5432,
+  "tlsPeerVerified": true,
+  "authenticated": true,
+  "readOnly": true,
+  "selectOne": true
+}

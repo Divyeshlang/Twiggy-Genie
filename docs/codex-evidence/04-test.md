@@ -20,3 +20,6 @@
 2026-12-25 • [Final local audit](../pre-deployment.md) records commands, initial TLS failure and successful rerun. 39 unit tests, TypeScript, isolated dialogue, 14 Inspector tools, accounts and Edge passed. Guided results 34/40.
 
 2026-12-25 • tsc --noEmit, vitest run (41/41) and node --import tsx evals/live.ts --check passed. tests/supabase.test.ts used PGlite for role creation, 3,000 dishes, rollback, permission denials and repeat setup refusal. pnpm db:verify returned SUPABASE_NOT_CONFIGURED with no URL. No remote test recorded.
+2026-12-25 • Supabase input regression checks passed with 44/44 Vitest tests and tsc --noEmit. Coverage includes literal and encoded placeholders, whitespace, trailing slashes, hidden paste handling and rejection of unexpected paths and hosts. These local checks do not establish hosted login.
+
+2026-12-25 • 18:17:03 UTC • node --use-system-ca --import tsx db/test-connection.ts passed using a prefilled session pooler template and a hidden password prompt. The first TLS attempt returned SELF_SIGNED_CERT_IN_CHAIN. A separate password-free handshake verified TLS 1.3 using the Supabase Root 2021 CA. The retry authenticated, verified the database and read-only mode, and returned 1. See [sanitized evidence](test-results/supabase-connection.json). No application configuration changes.
