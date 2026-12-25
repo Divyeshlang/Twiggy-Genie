@@ -42,7 +42,27 @@ $body=@{ diet='veg'; allergens=@('peanut'); city='Bengaluru'; budget=500 } | Con
 $session=Invoke-RestMethod -Method Post -Uri "$root/api/eval/token" -ContentType 'application/json' -Body $body
 ~~~
 
-Connect an SDK client or MCP Inspector with Streamable HTTP at `http://127.0.0.1:3100/mcp`. Supply Authorization with the Bearer scheme and the value of `$session.token`. Do not record the token in screenshots or command history. For a browser-based Inspector, use its server proxy to avoid an untrusted browser origin. The SDK smoke test ran against the local production server. Inspector and public access remain pending.
+Connect an SDK client with Streamable HTTP at `http://127.0.0.1:3100/mcp` for the example above. Supply Authorization with the Bearer scheme and the value of `$session.token`. Do not record the token in screenshots or command history.
+
+### Local MCP Inspector on port 3200
+
+The [Inspector verification](docs/codex-evidence/inspector.md) uses a separate test profile on each launch. If Twiggy Genie is already running on port 3200, skip the first block. Use one Next process per embedded database.
+
+~~~powershell
+$env:APP_ORIGIN='http://127.0.0.1:3200'
+.\node_modules\.bin\next.cmd start -H 127.0.0.1 -p 3200
+~~~
+
+In a second terminal install the isolated tools once, then run the CLI test and optionally launch the web interface.
+
+~~~powershell
+npm.cmd install --prefix .local/inspector --no-audit --no-fund @modelcontextprotocol/inspector@2.20.0 node@24.24.0
+.\.local\inspector\node_modules\node\bin\node.exe tests/inspector.mjs
+$env:MCP_STORAGE_DIR="$PWD\.local\inspector-storage"
+.\.local\inspector\node_modules\node\bin\node.exe tests/inspector.mjs --web
+~~~
+
+Open the local Inspector URL, switch on the connection beside 127.0.0.1:3200 and select Tools. Keep the launch URL and session private. Stop Inspector with Ctrl+C. The web session has a fresh evaluation account, separate from your browser cart. Each CLI run creates and cancels a simulated order and writes a summary under .local.
 
 | Mandatory tool | Input essentials |
 |---|---|

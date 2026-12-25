@@ -34,3 +34,7 @@ User requested clarification and multi-turn fixes, a live comparison against 80%
 The agent at 5d396cd passed 34/40 against the original 32/40. IDs 9 and 23 improved with no regressions. The separate relevance check rose from 5/6 to 6/6 and all three named dishes matched. There were 45 verified Groq calls and five simulated checkouts. All six catalogue misses remain in the denominator. No public release or deployment.
 
 [Comparison and dialogue audit](docs/groq-revision.md) · [Full live trace](docs/codex-evidence/test-results/groq-revised.json) · [Final guided control](docs/codex-evidence/test-results/guided-dish-check.json) · [Test log](docs/codex-evidence/04-test.md)
+
+## Local MCP Inspector · 25 December 2026
+
+[Inspector evidence and screenshots](docs/codex-evidence/inspector.md) · [Sanitized trace](docs/codex-evidence/test-results/inspector.json). All 14 tools passed on port 3200. The 28 calls included nine expected rejections. No publication or deployment.

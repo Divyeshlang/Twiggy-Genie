@@ -1,0 +1,171 @@
+{
+  "completed": "2026-12-25T12:56:19.713Z",
+  "inspector": "2.20.0",
+  "node": "v24.24.0",
+  "endpoint": "http://127.0.0.1:3200/mcp",
+  "transport": "Streamable HTTP",
+  "unauthenticated": 401,
+  "discovered": [
+    "add_to_cart",
+    "cancel_order",
+    "clear_cart",
+    "get_menu",
+    "list_orders",
+    "place_order",
+    "preview_order",
+    "remove_cart_item",
+    "replace_cart_item",
+    "search_restaurants",
+    "set_cart_constraints",
+    "track_order",
+    "update_cart_item",
+    "view_cart"
+  ],
+  "successfulTools": 14,
+  "menuSize": 25,
+  "previewTotal": 343,
+  "finalOrder": "CANCELLED",
+  "finalCartTotal": 0,
+  "calls": [
+    {
+      "tool": "search_restaurants",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "get_menu",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "view_cart",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "set_cart_constraints",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "add_to_cart",
+      "account": "owner",
+      "outcome": "DIET_CONFLICT"
+    },
+    {
+      "tool": "add_to_cart",
+      "account": "owner",
+      "outcome": "ALLERGEN_CONFLICT"
+    },
+    {
+      "tool": "add_to_cart",
+      "account": "owner",
+      "outcome": "BUDGET_EXCEEDED"
+    },
+    {
+      "tool": "add_to_cart",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "view_cart",
+      "account": "other",
+      "outcome": "success"
+    },
+    {
+      "tool": "update_cart_item",
+      "account": "owner",
+      "outcome": "STALE_CART"
+    },
+    {
+      "tool": "preview_order",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "update_cart_item",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "place_order",
+      "account": "owner",
+      "outcome": "CONFIRMATION_INVALIDATED"
+    },
+    {
+      "tool": "replace_cart_item",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "remove_cart_item",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "add_to_cart",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "clear_cart",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "preview_order",
+      "account": "owner",
+      "outcome": "EMPTY_CART"
+    },
+    {
+      "tool": "add_to_cart",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "preview_order",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "place_order",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "track_order",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "place_order",
+      "account": "owner",
+      "outcome": "CONFIRMATION_INVALIDATED"
+    },
+    {
+      "tool": "track_order",
+      "account": "other",
+      "outcome": "RESOURCE_NOT_FOUND"
+    },
+    {
+      "tool": "cancel_order",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "cancel_order",
+      "account": "owner",
+      "outcome": "INVALID_ORDER_TRANSITION"
+    },
+    {
+      "tool": "list_orders",
+      "account": "owner",
+      "outcome": "success"
+    },
+    {
+      "tool": "view_cart",
+      "account": "owner",
+      "outcome": "success"
+    }
+  ]
+}

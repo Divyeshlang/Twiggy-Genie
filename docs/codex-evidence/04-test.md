@@ -12,3 +12,5 @@
 2026-12-25 • TypeScript passed with `tsc --noEmit`. All 34 Vitest tests passed and `node --import tsx evals/live.ts --check` passed isolated guided HTTP dialogue checks. Repeated `node --import tsx evals/catalogue-audit.ts` and compared the output with test-results/catalogue-audit.json. Counts matched for all 16 cases. The SHA-256 of intents.json still matches the original run.
 
 2026-12-25 12:19:06 UTC • node --use-system-ca --env-file-if-exists=.env.local --import tsx evals/live.ts --live exited 0 on agent 5d396cd. Saved test-results/groq-revised.json. Verified all IDs and usage with node --import tsx evals/compare.ts --revision using guided-dish-check.json as control. Groq passed 34/40, up from 32/40 with zero detected violations and five simulated orders. The 45 verified invocations used 21,751 input and 5,739 output tokens. No partial rows included.
+
+2026-12-25T12:56:19.713Z • Inspector CLI 2.20.0 on Node 24.24.0 ran tests/inspector.mjs on loopback port 3200. All 14 tools succeeded. The two complete traces matched across 28 calls. Edge verified the Inspector web connection and 14 tool names. See [details](inspector.md).

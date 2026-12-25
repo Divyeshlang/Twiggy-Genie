@@ -1,0 +1,22 @@
+# MCP Inspector verification · 25 December 2026
+
+The existing Twiggy Genie production server answered on `http://127.0.0.1:3200/mcp`. Inspector 2.20.0 ran on an isolated Node 24.24.0 runtime. Both listeners were bound to loopback. No cloud connection, deployment or Groq inference was needed for the tool calls.
+
+The Inspector web client connected over Streamable HTTP and listed all 14 tools. The Inspector CLI executed all 14 against two disposable profiles. The final run had 19 successful calls and nine expected rejections. A separate request without credentials returned HTTP 401. The [report](test-results/inspector.json) omits credentials, confirmation values and order IDs.
+
+| Tested operations | Observed result |
+|---|---|
+| search_restaurants, get_menu | Dosa search included R001. The menu had 25 dishes including D0001 at ₹343. |
+| view_cart, set_cart_constraints | New cart empty. Applied a ₹700 limit and gluten exclusion. A second profile saw an empty cart after the owner added a dish. |
+| add_to_cart, update_cart_item | One dosa cost ₹343 and two cost ₹686. Diet, allergen, budget and stale version violations were rejected. |
+| replace_cart_item, remove_cart_item, clear_cart | Two Idli Sambar portions cost ₹572. Removal emptied the cart. Clearing a refilled cart restored the ₹1,000 profile budget. |
+| preview_order, place_order | Empty preview, invalidated approval and replay were rejected. The test simulated approval for one verified ₹343 dosa. |
+| track_order, cancel_order, list_orders | Owner saw PLACED. The other account was denied access. Cancellation succeeded once, repeat cancellation failed and history showed one CANCELLED order. The cart finished empty. |
+
+The first harness attempt hit a closed idle HTTP socket after the synchronous CLI calls. Moving the unauthenticated check before the subprocesses resolved it. Two subsequent full runs passed. No application change was necessary. This checks local interoperability. Public access and hosted isolation remain untested.
+
+[Reproduction steps](../../README.md#local-mcp-inspector-on-port-3200) · [Test harness](../../tests/inspector.mjs)
+
+![Connected Inspector session](screenshots/inspector-connection.png)
+
+![Inspector tool list](screenshots/inspector-tools.png)

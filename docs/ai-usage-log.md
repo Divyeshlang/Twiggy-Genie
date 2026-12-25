@@ -9,3 +9,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-25 • Codex continued the evaluation, diagnosed a wrong-dish selection and preserved the interrupted trace separately. The final benchmark uses one version from ID 1.
 
 2026-12-25 • Codex verified the completed Groq run against the 80% baseline and final guided control. The live agent passed 34/40. Saved the per-case comparison and kept the additional quality checks outside the scoring rubric. No publication or deployment.
+
+2026-12-25 • Codex installed isolated local Inspector tooling, verified 14 tools via CLI and captured the connected web interface in headless Edge. No model inference used by the MCP test.
