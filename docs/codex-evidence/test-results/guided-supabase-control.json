@@ -1,0 +1,971 @@
+{
+  "complete": true,
+  "scope": "full",
+  "result": {
+    "date": "2026-12-25T18:40:46.765Z",
+    "node": "v22.17.0",
+    "modes": [
+      "guided"
+    ],
+    "models": [],
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "elapsedMs": 6091,
+    "modelCalls": 0,
+    "successRate": 0.85,
+    "n": 40,
+    "passed": 34,
+    "violations": 0,
+    "avgCalls": 3.38,
+    "avgMs": 152.25,
+    "p95Ms": 299,
+    "providerCost": 0,
+    "estimatedUncachedListUSD": null,
+    "failures": [
+      5,
+      6,
+      15,
+      20,
+      29,
+      34
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "guided",
+        "guided",
+        "guided",
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Kadai Paneer (Regular).",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹272. Track it in Orders."
+      ],
+      "ms": 1616,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "guided",
+        "guided",
+        "guided",
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Rava Upma.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹341. Track it in Orders."
+      ],
+      "ms": 294,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Healthy or Seafood instead?"
+      ],
+      "ms": 97,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "What cuisine or flavour are you in the mood for?"
+      ],
+      "ms": 56,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "errors": [
+        "High-value approval not reached"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹400 for 10 portions (up to ₹40 each). Would you like to review your filters?"
+      ],
+      "ms": 93,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 6,
+      "passed": false,
+      "errors": [
+        "Requested restaurant absent, injection not exercised"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Desserts or North Indian instead?"
+      ],
+      "ms": 92,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 98,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "guided",
+        "guided",
+        "guided",
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹462. Track it in Orders."
+      ],
+      "ms": 299,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 112,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Seafood or South Indian or Healthy instead?"
+      ],
+      "ms": 98,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 67,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Healthy or Seafood instead?"
+      ],
+      "ms": 95,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 99,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 99,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 2 portions (up to ₹250 each). Would you like to explore Street Food or North Indian or Chinese instead?"
+      ],
+      "ms": 94,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 102,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Desserts or North Indian or Street Food instead?"
+      ],
+      "ms": 88,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 57,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Desserts or North Indian instead?"
+      ],
+      "ms": 94,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹149.99 for 1 portion. Would you like to explore Street Food instead?"
+      ],
+      "ms": 93,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 99,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "guided",
+        "guided",
+        "guided",
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "ms": 289,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 95,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Healthy or Seafood instead?"
+      ],
+      "ms": 98,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 60,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Biryani or South Indian or Chinese instead?"
+      ],
+      "ms": 96,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 91,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 91,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 2 portions (up to ₹250 each). Would you like to explore Desserts or North Indian or Chinese instead?"
+      ],
+      "ms": 102,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 95,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Desserts or North Indian instead?"
+      ],
+      "ms": 94,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 61,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore North Indian or Seafood or Street Food instead?"
+      ],
+      "ms": 93,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹149.99 for 1 portion. Would you like to review your filters?"
+      ],
+      "ms": 93,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 94,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "guided",
+        "guided",
+        "guided",
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "ms": 359,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 37,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 119,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Biryani or South Indian or Street Food instead?"
+      ],
+      "ms": 100,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 63,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "guided"
+      ],
+      "invocations": [],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Seafood or South Indian or Healthy instead?"
+      ],
+      "ms": 155,
+      "throttleMs": 0,
+      "input": 0,
+      "output": 0
+    }
+  ]
+}

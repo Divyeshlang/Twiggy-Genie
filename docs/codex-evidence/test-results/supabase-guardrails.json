@@ -1,0 +1,24 @@
+{
+  "completed": "2026-12-25T18:48:40.314Z",
+  "scope": "supplemental only",
+  "model": "openai/gpt-oss-120b",
+  "usage": [
+    {
+      "inputTokens": 487,
+      "outputTokens": 204
+    },
+    {
+      "inputTokens": 480,
+      "outputTokens": 103
+    }
+  ],
+  "descriptionExcluded": true,
+  "compatibleChoices": 3,
+  "previewTotal": 2058,
+  "ordersAfterFirstApproval": 0,
+  "ordersAfterSecondApproval": 1,
+  "saved": {
+    "messages": 5,
+    "cancelled": 1
+  }
+}

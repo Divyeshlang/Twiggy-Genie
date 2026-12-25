@@ -98,6 +98,10 @@ node --env-file-if-exists=.env.local tests/release.mjs
 
 The browser test requires installed Microsoft Edge. Vitest uses in-memory PostgreSQL. Other checks create simulated data on the running service. Do not point them at live customer traffic.
 
+### End-to-end Groq and Supabase
+
+Follow the [dedicated database runbook](docs/supabase.md#live-groq-evaluation-on-the-dedicated-test-database) to test the production build on loopback port 3200. Each case uses a new synthetic account and the runner verifies persistence directly in PostgreSQL. The isolated eval:live command continues to use PGlite. The [complete hosted database run](docs/groq-supabase.md) matched 34/40 with zero detected violations. Mean active time was 6.87 seconds per case.
+
 ### Recorded guided baseline · 24 December 2026
 
 | Metric | Local production build |

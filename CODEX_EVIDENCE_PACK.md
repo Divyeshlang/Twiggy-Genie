@@ -1,5 +1,13 @@
 # Twiggy Genie • Codex evidence
 
+## Live Groq and Supabase · 25 December 2026 UTC · d4c49e7
+
+The requested [40-intent comparison](docs/groq-supabase.md) matched the previous **34/40 (85%)**. No case changed verdict. Zero rubric violations were detected. The [full report](docs/codex-evidence/test-results/groq-supabase.json) records 45 verified Groq GPT-OSS 120B calls, 135 MCP calls, 55 messages and five simulated orders across 40 independently checked Supabase threads. The production build ran on loopback port 3200. No publish or deployment.
+
+- [Build changes](docs/codex-evidence/03-build.md) fixed a named restaurant clarification and reduced database round trips. The incomplete pilot is separate from the score.
+- [Tests](docs/codex-evidence/04-test.md) include all 14 Inspector tools, 46 local tests and [supplemental live checks](docs/codex-evidence/test-results/supabase-guardrails.json) for isolated restaurant descriptions and a ₹2,058 checkout.
+- [Review](docs/codex-evidence/05-review.md) explains six unresolved catalogue gaps and timing limits. Mean active time was 6.87 seconds per case and P95 was 17.43 seconds, including multi-turn checkouts.
+
 ## Supabase integration · 25 December 2026 UTC · b312a97
 
 The user authorized schema creation, official seed data, secure local integration and persistence and MCP testing. The app and Inspector stayed local. No publishing or deployment.

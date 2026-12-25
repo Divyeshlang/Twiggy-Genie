@@ -7,7 +7,7 @@ Embedded seed and commerce tested. Hosted schema and persistence unverified.
 SDK HTTP smoke passed locally. OpenAI provider not yet tested.
 Local production UI passed guest checkout and separate account tests.
 ## Verified locally
-All 14 Inspector tools, 44 local tests, stale profile and preview handling, two-step chat approval, checkout and cancellation, six browser sizes and five IST recommendation windows. The browser confirmed the SSE response opened. Full timed delivery was tested through the simulator's state function.
+All 14 Inspector tools, 46 local tests, stale profile and preview handling, two-step chat approval, checkout and cancellation, six browser sizes and five IST recommendation windows. The browser confirmed the SSE response opened. Full timed delivery was tested through the simulator's state function.
 Catalogue import, isolated auth and evaluation users, cart editing, preview, two-step high-value placement, replay rejection, owner isolation, lifecycle derivation, cancellation, remote-style HTTP SDK transport over loopback and guided ordering. See README for exact test scope.
 
 ## Partial or unverified
@@ -15,7 +15,7 @@ OpenAI intent extraction is optional and untested. Tool activity streams, final 
 
 ## Live agent · 25 December 2026
 
-Groq GPT-OSS 120B passed 34/40 locally, up from 32/40. The revised guided control passed the same cases. Local HTTP tests cover pending edits, stale cart answers, dietary restrictions and checkout invalidation. See the [dialogue audit](groq-revision.md).
+The [live Groq and Supabase run](groq-supabase.md) matched the 34/40 baseline with zero detected violations. Supabase persisted 55 messages and five simulated orders. The revised guided control passed the same cases. Local HTTP tests cover pending edits, stale cart answers, dietary restrictions and checkout invalidation. See the [dialogue audit](groq-revision.md).
 Named-dish guard covers add and search. Secondary dish and clarification checks are kept separate from the original rubric.
 
 [MCP Inspector](codex-evidence/inspector.md) verified all 14 tools locally on port 3200.

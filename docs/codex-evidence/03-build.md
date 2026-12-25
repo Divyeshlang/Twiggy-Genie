@@ -20,3 +20,9 @@
 Following the login check in 6e4aae2, the user requested private schema creation, official data, persistence and all 14 tools. db/setup.ts supports a prefilled template, hidden password and sanitized status. db/provision.ts, db/001.sql and db/runtime.sql created the schema, six tables and restricted runtime access in one transaction. The pending credential was removed after the restricted login succeeded.
 
 The first attempt stopped with SQLSTATE 22023. The retry bound serialized values as text before casting to JSONB in src/db.ts, src/auth.ts, src/chat.ts, src/commerce.ts, the catch-all API route and db/check-role.ts. db/verify.ts now compares complete catalogue contents and table names. tests/supabase-persistence.ts exercises real restarts.
+
+## Live Groq with Supabase · 25 December 2026 UTC
+
+The user requested a complete rerun against the 85% baseline, fixes and local evidence without publishing. The existing live harness sets TWIGGY_EVAL_LOCAL and therefore always uses PGlite. evals/run.ts adds an explicit Supabase path through the local production server and verifies each thread via a second database connection. evals/compare.ts checks model identity, usage, preview order and stored message and order counts. The scoring conditions are unchanged.
+
+The [11-case pilot](test-results/groq-supabase-pilot.json) stopped after a named restaurant triggered a generic clarification. src/chat.ts now searches an explicit restaurant, preserves named food when the model unnecessarily asks a question and shows a per-portion limit for multi-portion misses. src/db.ts, src/commerce.ts, src/mcp.ts, src/chat.ts and the API route reduce network round trips for single-statement reads. Token expiry and ownership are checked on each tool call. Writes retain transactions and account locks. Regression checks are in tests/intent.test.ts and tests/commerce.test.ts. tests/supabase-guardrails.ts covers two additional scenarios separately.

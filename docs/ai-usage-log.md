@@ -19,3 +19,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-25 • Codex ran the requested password-only Supabase login test and recorded a sanitized result. The user supplied private input directly to the local process. No password, project identifier or URI was included in the evidence.
 
 2026-12-25 UTC • The user requested the remaining Supabase setup, seed, persistence and MCP verification without publishing. Codex implemented b312a97, diagnosed SQLSTATE 22023, provisioned the dedicated database using a privately entered administrator password, verified the runtime role and ran the restart and Inspector tests. All orders were simulated. No public release.
+
+2026-12-25 UTC • User requested live Groq with Supabase against 85%, fixes and local evidence. Codex implemented d4c49e7, stopped an 11-case pilot for fixes, reran all 40 official IDs and verified 45 calls to openai/gpt-oss-120b through Groq. The revised build matched 34/40. Two additional model calls checked separate fixtures. No publishing or deployment.

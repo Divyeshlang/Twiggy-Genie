@@ -52,3 +52,17 @@ If PowerShell cannot find pnpm, the existing installation also supports `npm.cmd
 - To return to PGlite, securely retain the app credential outside Git, remove the DATABASE_URL entry from the local environment, and restart Next. This leaves hosted data intact.
 
 The runtime login can read the catalogue and manage application records within its grants. The server enforces ownership. Do not expose the twiggy schema through the Data API. Review [PostgreSQL roles](https://supabase.com/docs/guides/database/postgres/roles), retention and backups before any public use.
+
+## Live Groq evaluation on the dedicated test database
+
+Use the restricted login, verified CA and server-side Groq key already configured locally. Build and start the app as above. Run the following in a second PowerShell session from the project root. These commands send test prompts to Groq and commit synthetic data to the dedicated project. They can consume provider quota. The first command sets the local app address.
+
+~~~powershell
+$env:APP_ORIGIN='http://127.0.0.1:3200'
+node --use-system-ca --env-file-if-exists=.env.local --import tsx evals/run.ts --live --supabase
+node --use-system-ca --env-file-if-exists=.env.local --import tsx tests/supabase-guardrails.ts
+~~~
+
+Keep the server running throughout. The full runner checks saved replies, modes and order counts using a separate connection. It writes an incomplete checkpoint after each case under .local and marks the report complete only at the end. The supplemental tests use a different account. Preserve the baseline when reviewing a new run.
+
+Run `node --import tsx evals/compare.ts --supabase` for the archived comparison. Append the new report path to compare a fresh full run with the same archived controls. The ordinary eval:live command runs against isolated PGlite.
