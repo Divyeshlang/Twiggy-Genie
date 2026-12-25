@@ -1,5 +1,11 @@
 # MCP Inspector verification · 25 December 2026
 
+## Repeat verification · 13:31 UTC
+
+The [fresh report](test-results/inspector-recheck.json) on commit `da1de27` matched the 13:27 UTC report in every field except completion time. Inspector 2.20.0 found no schema warnings or errors. All 14 tools succeeded on port 3200 across 28 calls, including nine expected rejections. The simulated order ended cancelled and the cart was empty.
+
+In a fresh Edge session, all four list requests returned OK. Each of the 14 tool panels opened without a portability warning. [Discovery screenshot](screenshots/inspector-discovery-recheck.png) · [Tool panel screenshot](screenshots/inspector-schemas-recheck.png)
+
 ## Schema and discovery retest · 13:27 UTC
 
 Inspector 2.20.0 reported **zero warnings and zero errors** on the rebuilt local server at `http://127.0.0.1:3200/mcp`. [Before](test-results/inspector-before.json) and [after](test-results/inspector-fixed.json) preserve the diagnostic results. All 28 tool outcomes matched the earlier run, including 19 successful calls covering 14 distinct tools and nine expected rejections.

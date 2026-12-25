@@ -37,6 +37,8 @@ The agent at 5d396cd passed 34/40 against the original 32/40. IDs 9 and 23 impro
 
 ## Local MCP Inspector · 25 December 2026
 
+The [13:31 UTC repeat run](docs/codex-evidence/test-results/inspector-recheck.json) on `da1de27` confirmed zero schema findings, successful discovery and 14/14 tools on port 3200. [Fresh web checks and screenshots](docs/codex-evidence/inspector.md#repeat-verification--1331-utc).
+
 **Updated after discovery review.** The [before report](docs/codex-evidence/test-results/inspector-before.json) recorded 23 schema warnings and three unsupported list methods. The [retest](docs/codex-evidence/test-results/inspector-fixed.json) recorded zero schema findings, successful discovery and all 14 tools passing on port 3200. See [updated screenshots and verification](docs/codex-evidence/inspector.md).
 
 [Inspector evidence and screenshots](docs/codex-evidence/inspector.md) · [Sanitized trace](docs/codex-evidence/test-results/inspector.json). All 14 tools passed on port 3200. The 28 calls included nine expected rejections. No publication or deployment.
