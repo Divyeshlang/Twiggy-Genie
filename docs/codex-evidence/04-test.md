@@ -18,3 +18,5 @@
 2026-12-25 • 13:27:27 UTC • tests/inspector.mjs passed 14/14 tools and 28 calls with zero strict findings. Direct JSON-RPC discovery, resource read and prompt retrieval passed. Headless Edge checked every tool panel. Next production build, 34 Vitest tests, tests/mcp-smoke.ts and evals/live.ts --check passed. See [evidence](inspector.md).
 
 2026-12-25 • [Final local audit](../pre-deployment.md) records commands, initial TLS failure and successful rerun. 39 unit tests, TypeScript, isolated dialogue, 14 Inspector tools, accounts and Edge passed. Guided results 34/40.
+
+2026-12-25 • tsc --noEmit, vitest run (41/41) and node --import tsx evals/live.ts --check passed. tests/supabase.test.ts used PGlite for role creation, 3,000 dishes, rollback, permission denials and repeat setup refusal. pnpm db:verify returned SUPABASE_NOT_CONFIGURED with no URL. No remote test recorded.

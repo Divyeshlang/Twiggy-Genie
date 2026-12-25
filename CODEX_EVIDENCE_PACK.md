@@ -1,5 +1,9 @@
 # Twiggy Genie • Codex evidence
 
+## Supabase PostgreSQL preparation · 25 December 2026
+
+User requested private setup for an existing dedicated test project, testing and local evidence only. [Setup and recovery](docs/supabase.md) · [Local permissions checks](docs/codex-evidence/test-results/supabase-local.json). TypeScript, 41 Vitest tests and isolated HTTP dialogue checks passed. PGlite exercised schema creation, role grants, repeat protection and transaction rollback. The hosted verifier rejected missing configuration. Live Supabase login, application restart and hosted integration are pending private input. No hosted success claimed.
+
 ## Final local audit · 25 December 2026
 
 User request — audit both competitions, fix outstanding local issues and preserve the release hold. Implementation and checks in `e46b757` follow the Inspector regression work in `51416f9`. [Audit findings, commands and release gates](docs/pre-deployment.md) · [Build with Codex lifecycle](docs/codex-challenge.md) · [Twiggy requirements and demo](docs/twiggy-walkthrough.md).

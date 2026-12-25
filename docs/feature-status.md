@@ -1,5 +1,7 @@
 # Feature status · 25 December 2026
 
+[Supabase setup](supabase.md) and restricted role verification prepared. Local tests passed. The hosted connection requires private input and a separate successful verification.
+
 [Local audit](pre-deployment.md) completed on the production build. No public release or verified competition score.
 Embedded seed and commerce tested. Hosted database unverified.
 SDK HTTP smoke passed locally. OpenAI provider not yet tested.

@@ -1,0 +1,17 @@
+{
+  "started": "2026-12-25T13:52:28.583Z",
+  "engine": "PGlite",
+  "hosted": false,
+  "passed": 41,
+  "failed": 0,
+  "checks": [
+    {
+      "test": "validates session mode and binds TLS to the named pooler",
+      "result": "passed"
+    },
+    {
+      "test": "provisions once, restricts the runtime role and blocks API roles",
+      "result": "passed"
+    }
+  ]
+}

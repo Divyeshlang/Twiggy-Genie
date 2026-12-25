@@ -16,6 +16,8 @@ flowchart LR
 
 ## Storage and trust boundaries
 
+The Supabase session pooler path separates one-time initialization from application startup. The setup script uses the administrator credential in memory to provision only a new Twiggy schema and role. The runtime connects over verified TLS as twiggy_app with prepared statements disabled, reads the existing catalogue, and performs no DDL. The grants in db/runtime.sql exclude direct schema usage by anon and authenticated. This is service-level access. Per-account checks remain in the application. Generic PostgreSQL and local PGlite use the original bootstrap path.
+
 The initial migration in db/001.sql uses a private schema. Restaurants and dishes preserve original IDs with a menu foreign key. Accounts store one profile, one current cart and one pending preview as JSONB. Tokens reference account owners by UUID. Messages reference owner and thread. Each order has an immutable item and delivery snapshot, owner, unique confirmation digest, placement timestamp and cancellation flag. Order state derives from elapsed time and ETA. Catalogue data is cached on connection. Restart after catalogue updates.
 
 This local release uses parameterized SQL instead of an ORM and a compact JSONB account aggregate instead of the planned separate address, cart, preview and event tables. Row locks serialize mutations and simplify atomic preview invalidation. The trade-offs are contention per account and no historical cart revisions. Database RLS and managed identity are outstanding. Use an isolated database role with no public API access.

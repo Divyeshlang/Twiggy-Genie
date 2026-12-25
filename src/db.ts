@@ -1,6 +1,7 @@
 import { readFileSync, mkdirSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import postgres from "postgres";
+import { supabaseTarget, secureOptions } from "./supabase";
 import { z } from "zod";
 export const cities = [
   "Bengaluru",
@@ -58,12 +59,30 @@ export function catalogue() {
       throw Error("Dish integrity");
   return { rs, ds };
 }
+export async function bootstrap(q: Query) {
+  for (const sql of readFileSync("db/001.sql", "utf8").split(";"))
+    if (sql.trim()) await q(sql);
+  if (!(await q("select id from twiggy.restaurants limit 1")).length) {
+    const { rs, ds } = catalogue();
+    await q(
+      "insert into twiggy.restaurants select v->>'id',v from jsonb_array_elements($1::jsonb) v",
+      [JSON.stringify(rs)],
+    );
+    await q(
+      "insert into twiggy.dishes select v->>'id',v->>'restaurant_id',v from jsonb_array_elements($1::jsonb) v",
+      [JSON.stringify(ds)],
+    );
+  }
+}
 async function connect() {
   const isolated = process.env.TWIGGY_EVAL_LOCAL === "1";
   const url =
     process.env.VITEST || isolated ? undefined : process.env.DATABASE_URL;
   if (!url) mkdirSync(".local", { recursive: true });
-  const pg = url ? postgres(url, { prepare: false, max: 4 }) : null;
+  const hosted = url && supabaseTarget(url);
+  const pg = url
+    ? postgres(url, hosted ? secureOptions(hosted) : { prepare: false, max: 4 })
+    : null;
   const lite = pg
     ? null
     : new PGlite(
@@ -81,20 +100,15 @@ async function connect() {
   const close = () => (pg ? pg.end() : lite!.close());
   const data = await tx(async (q) => {
     // Serialize schema creation and seeding across simultaneous PostgreSQL cold starts.
-    if (pg)
-      await q("select pg_advisory_xact_lock(hashtext('twiggy.bootstrap'))");
-    for (const sql of readFileSync("db/001.sql", "utf8").split(";"))
-      if (sql.trim()) await q(sql);
-    if (!(await q("select id from twiggy.restaurants limit 1")).length) {
-      const { rs, ds } = catalogue();
-      await q(
-        "insert into twiggy.restaurants select v->>'id',v from jsonb_array_elements($1::jsonb) v",
-        [JSON.stringify(rs)],
+    if (!hosted) {
+      if (pg)
+        await q("select pg_advisory_xact_lock(hashtext('twiggy.bootstrap'))");
+      await bootstrap(q);
+    } else {
+      const [role] = await q<{ ok: boolean }>(
+        "select current_user = 'twiggy_app' as ok",
       );
-      await q(
-        "insert into twiggy.dishes select v->>'id',v->>'restaurant_id',v from jsonb_array_elements($1::jsonb) v",
-        [JSON.stringify(ds)],
-      );
+      if (!role.ok) throw Error("APP_ROLE_REQUIRED");
     }
     const loaded = {
       rs: (

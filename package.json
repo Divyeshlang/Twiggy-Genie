@@ -3,6 +3,8 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
+    "db:setup": "node --use-system-ca --env-file-if-exists=.env.local --import tsx db/setup.ts",
+    "db:verify": "node --use-system-ca --env-file-if-exists=.env.local --import tsx db/verify.ts",
     "dev": "node --use-system-ca ./node_modules/next/dist/bin/next dev --webpack",
     "build": "next build --webpack",
     "start": "node --use-system-ca ./node_modules/next/dist/bin/next start",

@@ -10,3 +10,5 @@
 2026-12-25 • Reused catalogue schemas for MCP outputs, excluded restaurant descriptions and described cart, order and approval fields explicitly. Registered an authenticated ordering guide and cart review prompt. Rebuilt Next locally on port 3200.
 
 2026-12-25 • e46b757 updated Next tracing, startup, DB initialization, chat and API privacy, profile versions, tests and CI. See git show --stat e46b757.
+
+2026-12-25 • Added db/setup.ts, db/provision.ts, db/runtime.sql, src/supabase.ts, db/check-role.ts and db/verify.ts. Shared the catalogue bootstrap in src/db.ts. Added setup and verification commands and a private input guide.

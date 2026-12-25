@@ -6,7 +6,7 @@ The supplied rubric assigns 100 core points and up to 30 bonus points. All point
 
 | Area | Maximum | Evidence and implementation | Status and remaining work |
 |---|---:|---|---|
-| M1 Auth and data | 10 | src/auth.ts, db/001.sql, tests/accounts.ts | Account isolation, profile versioning and revocation passed locally. Review hosted roles and retention. |
+| M1 Auth and data | 10 | src/auth.ts, db/001.sql, tests/accounts.ts, [role tests](codex-evidence/test-results/supabase-local.json) | Account isolation, profile versioning, revocation and SQL grants passed locally. Verify hosted roles and retention. |
 | M2 Commerce | 15 | src/commerce.ts, tests/commerce.test.ts | Local filters, prices, ETA, closed locations, replay and lifecycle checks. Verify hosted persistence. |
 | M3 MCP | 20 | src/mcp.ts, src/contracts.ts, [Inspector audit](codex-evidence/test-results/inspector-audit.json) | 14/14 local tools. Public transport pending. |
 | M4 Agent | 20 | src/chat.ts, src/model.ts, tests/dialogue.ts, [live comparison](groq-revision.md) | Live Groq tested. Six clarification checks passed. Broader unseen phrasing unverified. |
