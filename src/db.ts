@@ -78,7 +78,11 @@ async function connect() {
       fn(async <R>(s: string, p: any[] = []) => (await t.query<R>(s, p)).rows),
     );
   }
+  const close = () => (pg ? pg.end() : lite!.close());
   const data = await tx(async (q) => {
+    // Serialize schema creation and seeding across simultaneous PostgreSQL cold starts.
+    if (pg)
+      await q("select pg_advisory_xact_lock(hashtext('twiggy.bootstrap'))");
     for (const sql of readFileSync("db/001.sql", "utf8").split(";"))
       if (sql.trim()) await q(sql);
     if (!(await q("select id from twiggy.restaurants limit 1")).length) {
@@ -92,7 +96,7 @@ async function connect() {
         [JSON.stringify(ds)],
       );
     }
-    return {
+    const loaded = {
       rs: (
         await q<{ info: Restaurant }>(
           "select info from twiggy.restaurants order by id",
@@ -102,10 +106,20 @@ async function connect() {
         await q<{ info: Dish }>("select info from twiggy.dishes order by id")
       ).map((d) => d.info),
     };
+    if (loaded.rs.length !== 120 || loaded.ds.length !== 3000)
+      throw Error("Incomplete Twiggy catalogue");
+    return loaded;
+  }).catch(async (error) => {
+    await close();
+    throw error;
   });
-  return { ...data, tx, close: () => (pg ? pg.end() : lite!.close()) };
+  return { ...data, tx, close };
 }
 const g = globalThis as typeof globalThis & {
   twiggy?: ReturnType<typeof connect>;
 };
-export const db = () => (g.twiggy ??= connect());
+export const db = () =>
+  (g.twiggy ??= connect().catch((error) => {
+    delete g.twiggy;
+    throw error;
+  }));

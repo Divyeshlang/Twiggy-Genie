@@ -107,6 +107,25 @@ export async function checkDialogue(origin: string) {
     assert.equal(final.budget, 299.99);
     assert.ok(final.total > 0 && final.total < 300);
     assert.deepEqual(final.constraints.allergens, ["peanut"]);
+    await clear();
+    await ask("vegetarian lunch without nuts");
+    assert.deepEqual((await cart()).constraints.allergens.sort(), [
+      "peanut",
+      "tree_nut",
+    ]);
+    await assert.rejects(add("D0003"), /ALLERGEN_CONFLICT/);
+    await clear();
+    await c.call("add_to_cart", { dish_id: "D0001", quantity: 6 });
+    const review = await ask("preview order");
+    assert.equal(review.preview.total, 2058);
+    assert.ok(!("confirmation_id" in review.preview));
+    const again = await ask("yes");
+    assert.equal(again.preview.again, true);
+    assert.equal((await c.call("list_orders")).orders.length, 0);
+    assert.match((await ask("confirm again")).reply, /Order placed/);
+    const orders = (await c.call("list_orders")).orders;
+    assert.equal(orders.length, 1);
+    await c.call("cancel_order", { order_id: orders[0].order_id });
     console.log(
       "Multi-turn HTTP checks passed: quantity, ordinal and named replies, constraints, stale cart, approval invalidation, suggestions and dietary discovery.",
     );

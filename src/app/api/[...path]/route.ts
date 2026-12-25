@@ -35,6 +35,8 @@ async function api(req: NextRequest) {
     const raw = method === "GET" ? "" : await req.text();
     if (raw.length > 20000) return json({ code: "INPUT_TOO_LARGE" }, 413);
     const body = raw ? JSON.parse(raw) : {};
+    if (!body || typeof body !== "object" || Array.isArray(body))
+      return json({ code: "INVALID_INPUT" }, 400);
     if (post && ["eval/token", "signup", "login", "guest"].includes(path)) {
       const key = String(Math.floor(Date.now() / 60000));
       if (!limits.has(key)) limits.clear();
@@ -88,7 +90,7 @@ async function api(req: NextRequest) {
           );
           check(!Object.keys(row.cart.items).length, "CLEAR_CART_FIRST");
           await q(
-            "update twiggy.accounts set profile=$1,preview=null,cart=jsonb_set(cart,'{limits}','{}') where id=$2",
+            "update twiggy.accounts set profile=$1,preview=null,cart=jsonb_set(jsonb_set(cart,'{limits}','{}'),'{version}',to_jsonb((cart->>'version')::int+1)) where id=$2",
             [JSON.stringify(data), owner],
           );
         });
@@ -121,7 +123,7 @@ async function api(req: NextRequest) {
       return json(
         await d.tx((q) =>
           q(
-            "select thread,body from twiggy.messages where owner=$1 order by seq desc limit 100",
+            "select thread,body - 'preview' - 'pending' as body from twiggy.messages where owner=$1 order by seq desc limit 100",
             [owner],
           ),
         ),

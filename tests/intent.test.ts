@@ -25,6 +25,19 @@ it.each(["search", "add"] as const)(
 
 const vague = { ...resolveIntent("hello"), action: "clarify" as const };
 it.each([
+  ["no nuts", "nuts"],
+  ["nut-free food", "nuts"],
+  ["without eggs", "egg"],
+  ["no tree-nuts", "tree_nut"],
+])("preserves explicit exclusion in %s", (text, allergen) => {
+  expect(resolveIntent(text, vague).allergens).toContain(allergen);
+});
+it("distinguishes ordered eggs from an egg exclusion", () => {
+  expect(resolveIntent("egg fried rice without peanuts").allergens).toEqual([
+    "peanut",
+  ]);
+});
+it.each([
   "jain food, gluten free",
   "vegetarian lunch",
   "under ₹400",

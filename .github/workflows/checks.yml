@@ -11,6 +11,8 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,9 +29,12 @@ jobs:
       - run: pnpm test
       - run: node --import tsx evals/live.ts --check
       - run: pnpm build
+      - run: node tests/release.mjs
       - name: Local transport and guided regression
         run: |
           pnpm start -H 127.0.0.1 -p 3100 &
           curl --retry 10 --retry-delay 2 --retry-connrefused --fail "$APP_ORIGIN/api/ready"
           pnpm exec tsx tests/mcp-smoke.ts
-          pnpm run eval
+          pnpm exec tsx tests/accounts.ts
+          pnpm run eval:guided
+          node tests/check-guided.mjs

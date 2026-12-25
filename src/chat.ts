@@ -79,12 +79,27 @@ function parse(s: string): Intent {
       "almond",
       "wheat",
       "egg",
-    ].filter(
-      (x) =>
-        s.includes(x) &&
-        /allerg|without|free|no |avoid|nahi/.test(s) &&
-        (x !== "egg" || /no eggs?|egg.free|allergic to egg/.test(s)),
-    ),
+    ]
+      .filter(
+        (x) =>
+          s.includes(x) &&
+          /allerg|without|free|no |avoid|nahi/.test(s) &&
+          (x !== "egg" ||
+            /\b(?:without|no|avoid|allergic to)\s+eggs?\b|\beggs?[ -](?:free|allergy)\b/.test(
+              s,
+            )),
+      )
+      .concat(
+        /\b(?:no|without|avoid|allergic to)\s+(?:any\s+)?nuts?\b|\bnuts?[ -](?:free|allergy)\b/.test(
+          s.replace(/\btree[ -]nuts?\b/g, "tree_nut"),
+        )
+          ? ["nuts"]
+          : [],
+        /\btree[-_]nuts?\b/.test(s) &&
+          /allerg|without|free|no |avoid|nahi/.test(s)
+          ? ["tree_nut"]
+          : [],
+      ),
     budget: limit
       ? Number(limit[2]) - (/under|below/.test(limit[1]) ? 0.01 : 0)
       : Number(s.match(/₹?\s*(\d+)\s*(?:rupaye\s*)?ke andar/)?.[1]) || null,
@@ -554,12 +569,19 @@ export async function chat(token: string, owner: string, body: unknown) {
               ". Check your cart before trying again.";
             delete msg.preview;
           }
-          await d.tx((q) =>
-            q(
+          await d.tx(async (q) => {
+            // Only the most recent turn can authorize a chat checkout.
+            await q(
+              "update twiggy.messages set body=body - 'preview' where owner=$1 and thread=$2 and body ? 'preview'",
+              [owner, thread],
+            );
+            await q(
               "insert into twiggy.messages(owner,thread,body) values ($1,$2,$3)",
               [owner, thread, JSON.stringify(msg)],
-            ),
-          );
+            );
+          });
+          // The browser approves via chat. Only MCP preview_order needs the ID.
+          if (msg.preview) delete msg.preview.confirmation_id;
           send({ message: msg });
         } catch (e) {
           send({ error: safe(e) });
