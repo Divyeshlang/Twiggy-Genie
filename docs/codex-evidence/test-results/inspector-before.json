@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-25T13:25:02.159Z",
+  "version": "2.20.0",
+  "origin": "http://127.0.0.1:3200",
+  "findings": [
+    {
+      "toolName": "search_restaurants",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.restaurants.items.additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "get_menu",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.restaurant.additionalProperties"
+        },
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.dishes.items.additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "add_to_cart",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.items.items.additionalProperties"
+        },
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "view_cart",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.items.items.additionalProperties"
+        },
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "update_cart_item",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.items.items.additionalProperties"
+        },
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "remove_cart_item",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.items.items.additionalProperties"
+        },
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "replace_cart_item",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.items.items.additionalProperties"
+        },
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "clear_cart",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.items.items.additionalProperties"
+        },
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "set_cart_constraints",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.items.items.additionalProperties"
+        },
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "preview_order",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.items.items.additionalProperties"
+        },
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "place_order",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "track_order",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "cancel_order",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "toolName": "list_orders",
+      "issues": [
+        {
+          "rule": "untyped-schema",
+          "severity": "warning",
+          "schema": "outputSchema",
+          "path": "properties.orders.items.additionalProperties"
+        }
+      ]
+    }
+  ],
+  "errors": {
+    "resources/list": -32601,
+    "prompts/list": -32601,
+    "resources/templates/list": -32601
+  }
+}

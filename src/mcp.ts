@@ -3,54 +3,77 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { z } from "zod";
-import { db } from "./db";
-import { identity } from "./auth";
+import { db, dish as menuDish, restaurant } from "./db";
+import { identity, diet } from "./auth";
 import { run } from "./commerce";
 import { specs, names, type Tool } from "./contracts";
-const dish = z.looseObject({
-  id: z.string(),
-  name: z.string(),
-  price: z.number(),
-  allergens: z.array(z.string()),
+const summary = restaurant.omit({ description: true }).strict();
+// Nonempty codes keep the null branch explicit in the SDK's draft-07 schema.
+const conflictCode = z.union([z.string().min(1), z.null()]);
+const dish = menuDish.strict().extend({
   compatible: z.boolean(),
   eta_minutes: z.number(),
+  reason: conflictCode,
 });
-const cart = z.looseObject({
-  items: z.array(dish.extend({ quantity: z.number() })),
+const cart = z.strictObject({
+  items: z.array(
+    dish.extend({
+      quantity: z.number(),
+      cart_item_id: z.string(),
+      line_total: z.number(),
+    }),
+  ),
+  restaurant: summary.nullable(),
   cart_version: z.number(),
   total: z.number(),
+  subtotal: z.number(),
   budget: z.number(),
+  remaining_budget: z.number(),
+  eta_minutes: z.number(),
+  constraints: z.strictObject({
+    diet: diet.optional(),
+    budget: z.number().optional(),
+    allergens: z.array(z.string()).optional(),
+    max_eta_minutes: z.number().optional(),
+  }),
+  error: conflictCode,
+  checkout_eligible: z.boolean(),
 });
-const order = z.looseObject({
+const placed = cart.extend({
   order_id: z.string(),
+  placed_at: z.string(),
   status: z.string(),
-  total: z.number(),
+});
+const order = placed.extend({
+  delivery_address: z.string(),
+  can_cancel: z.boolean(),
 });
 const outputs: Partial<Record<Tool, z.ZodObject<any>>> = {
   search_restaurants: z.object({
     restaurants: z.array(
-      z.looseObject({
-        id: z.string(),
-        name: z.string(),
+      summary.extend({
+        distance_km: z.number(),
+        matching_count: z.number(),
+        min_price: z.number(),
         eta_minutes: z.number(),
-        rating: z.number(),
       }),
     ),
     count: z.number(),
   }),
   get_menu: z.object({
-    restaurant: z.looseObject({ id: z.string() }),
+    restaurant: summary,
     dishes: z.array(dish),
   }),
   preview_order: cart.extend({
+    delivery_address: z.string(),
     confirmation_id: z.string(),
     expires_at: z.string(),
     requires_additional_confirmation: z.boolean(),
   }),
-  place_order: z.looseObject({
+  // A high-value first approval returns only the challenge and total.
+  place_order: placed.partial().extend({
     total: z.number(),
-    order_id: z.string().optional(),
-    status: z.string().optional(),
+    code: z.literal("ADDITIONAL_CONFIRMATION_REQUIRED").optional(),
     requires_additional_confirmation: z.boolean().optional(),
   }),
   list_orders: z.object({ orders: z.array(order) }),
@@ -81,6 +104,34 @@ export async function serve(req: Request) {
     return new Response(null, { status: 401 });
   }
   const server = new McpServer(info);
+  const guide =
+    "Use search_restaurants and get_menu to find compatible dishes. Respect dietary limits and budget. Show the full preview_order result before requesting explicit approval. Only then call place_order. Ask again if additional confirmation is required. Orders are simulated.";
+  server.registerResource(
+    "ordering-guide",
+    "twiggy://guide/ordering",
+    {
+      mimeType: "text/plain",
+      description: "How to review and approve a simulated order.",
+    },
+    (uri) => ({
+      contents: [{ uri: uri.href, mimeType: "text/plain", text: guide }],
+    }),
+  );
+  server.registerPrompt(
+    "review-cart",
+    { description: "Review the current cart without placing an order." },
+    () => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: "Use view_cart to summarize my items, total and remaining budget. Flag any conflicts. Do not change my cart or place an order.",
+          },
+        },
+      ],
+    }),
+  );
   for (const name of names) {
     const description =
       (

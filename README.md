@@ -46,6 +46,8 @@ Connect an SDK client with Streamable HTTP at `http://127.0.0.1:3100/mcp` for th
 
 ### Local MCP Inspector on port 3200
 
+The authenticated server exposes 14 tools, the static resource `twiggy://guide/ordering` and the `review-cart` prompt. Reconnect after rebuilding to refresh the advertised capabilities. The CLI suite also checks strict schema findings, discovery, resource reads and prompt retrieval.
+
 The [Inspector verification](docs/codex-evidence/inspector.md) uses a separate test profile on each launch. If Twiggy Genie is already running on port 3200, skip the first block. Use one Next process per embedded database.
 
 ~~~powershell

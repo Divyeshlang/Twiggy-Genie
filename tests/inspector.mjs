@@ -48,17 +48,53 @@ if (process.argv.includes("--web")) {
   ];
   await import(launcher);
 } else {
+  const methods = {};
+  // Inspector can return an empty list for unsupported methods. Check the
+  // authenticated JSON-RPC responses as well as the CLI discovery results.
+  async function rpc(method, params = {}) {
+    const response = await fetch(origin + "/mcp", {
+      method: "POST",
+      redirect: "error",
+      headers: {
+        Authorization: "Bearer " + owner,
+        Accept: "application/json, text/event-stream",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    });
+    assert.equal(response.status, 200, method);
+    const body = await response.json();
+    assert.ok(body.id === 1 && body.result && !body.error, method);
+    methods[method] = "success";
+    return body.result;
+  }
+  const uri = "twiggy://guide/ordering";
+  const prompt = "review-cart";
+  assert.ok((await rpc("resources/list")).resources.some((r) => r.uri === uri));
+  assert.deepEqual(
+    (await rpc("resources/templates/list")).resourceTemplates,
+    [],
+  );
+  assert.ok((await rpc("prompts/list")).prompts.some((p) => p.name === prompt));
+  assert.match(
+    (await rpc("resources/read", { uri })).contents[0].text,
+    /preview_order/,
+  );
+  assert.match(
+    (await rpc("prompts/get", { name: prompt })).messages[0].content.text,
+    /view_cart/,
+  );
   function inspect(name, args = {}, token = owner) {
-    const flags = name
-      ? [
+    const flags = name.includes("/")
+      ? ["--method", name, ...(name === "tools/list" ? ["--strict"] : [])]
+      : [
           "--method",
           "tools/call",
           "--tool-name",
           name,
           "--tool-args-json",
           JSON.stringify(args),
-        ]
-      : ["--method", "tools/list"];
+        ];
     const child = spawnSync(
       process.execPath,
       ["--input-type=module", "-e", entry],
@@ -93,12 +129,19 @@ if (process.argv.includes("--web")) {
     }
     assert.ok(out.result, "No Inspector result for " + (name || "list"));
     assert.equal(child.status, out.result.isError ? 5 : 0, name);
+    if (name === "tools/list") {
+      assert.deepEqual(out.schemaFindings ?? [], []);
+      assert.doesNotMatch(child.stderr, /Warning: tool|Error: tool/i);
+    }
     return out.result;
   }
   const other = await account();
   assert.notEqual(owner, other);
   const rows = [];
-  const tools = inspect().tools;
+  assert.ok(inspect("resources/list").resources.some((r) => r.uri === uri));
+  assert.ok(inspect("prompts/list").prompts.some((p) => p.name === prompt));
+  const tools = inspect("tools/list").tools;
+  console.log("Discovery, resource read, prompt get and strict schemas passed");
   const discovered = tools.map((t) => t.name).sort();
   assert.equal(discovered.length, 14);
   assert.ok(tools.every((t) => t.inputSchema && t.outputSchema));
@@ -219,6 +262,8 @@ if (process.argv.includes("--web")) {
     endpoint: origin + "/mcp",
     transport: "Streamable HTTP",
     unauthenticated,
+    methods,
+    inspectorDiscovery: { uri, prompt, strict: true, schemaFindings: [] },
     discovered,
     successfulTools: successful.size,
     menuSize: menu.dishes.length,

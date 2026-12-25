@@ -1,5 +1,29 @@
 # MCP Inspector verification · 25 December 2026
 
+## Schema and discovery retest · 13:27 UTC
+
+Inspector 2.20.0 reported **zero warnings and zero errors** on the rebuilt local server at `http://127.0.0.1:3200/mcp`. [Before](test-results/inspector-before.json) and [after](test-results/inspector-fixed.json) preserve the diagnostic results. All 28 tool outcomes matched the earlier run, including 19 successful calls covering 14 distinct tools and nine expected rejections.
+
+| Check | Before | After |
+|---|---|---|
+| Strict tool schema inspection | 23 untyped output warnings across 14 tools | No findings |
+| resources/list | Method not found | ordering-guide |
+| prompts/list | Method not found | review-cart |
+| resources/templates/list | Method not found | Valid empty list |
+| resources/read and prompts/get | Unavailable | Guide text and review instructions retrieved |
+
+The first test checked tool execution but missed portability warnings and optional discovery. Inspector CLI could return empty lists even when direct JSON-RPC responses contained error -32601. The revised test checks authenticated responses directly, verifies the guide and prompt contents, and checks strict CLI findings independently of the exit code.
+
+The server now describes the returned fields explicitly. A first pass exposed additional nullable type warnings. Explicit branches for nonempty conflict codes and null resolved them. The ordering guide is static and the cart review prompt only returns instructions. Neither endpoint changes cart state.
+
+Headless Edge verified the four successful list messages and opened each of the 14 tool panels. Reconnect an existing Inspector session to refresh the capabilities and distinguish new requests from old messages.
+
+![Successful list requests](screenshots/inspector-discovery-fixed.png)
+
+![Updated add_to_cart panel and tools](screenshots/inspector-schemas-fixed.png)
+
+## Original local tool test
+
 The existing Twiggy Genie production server answered on `http://127.0.0.1:3200/mcp`. Inspector 2.20.0 ran on an isolated Node 24.24.0 runtime. Both listeners were bound to loopback. No cloud connection, deployment or Groq inference was needed for the tool calls.
 
 The Inspector web client connected over Streamable HTTP and listed all 14 tools. The Inspector CLI executed all 14 against two disposable profiles. The final run had 19 successful calls and nine expected rejections. A separate request without credentials returned HTTP 401. The [report](test-results/inspector.json) omits credentials, confirmation values and order IDs.
