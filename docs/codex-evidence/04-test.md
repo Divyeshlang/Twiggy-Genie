@@ -23,3 +23,18 @@
 2026-12-25 • Supabase input regression checks passed with 44/44 Vitest tests and tsc --noEmit. Coverage includes literal and encoded placeholders, whitespace, trailing slashes, hidden paste handling and rejection of unexpected paths and hosts. These local checks do not establish hosted login.
 
 2026-12-25 • 18:17:03 UTC • node --use-system-ca --import tsx db/test-connection.ts passed using a prefilled session pooler template and a hidden password prompt. The first TLS attempt returned SELF_SIGNED_CERT_IN_CHAIN. A separate password-free handshake verified TLS 1.3 using the Supabase Root 2021 CA. The retry authenticated, verified the database and read-only mode, and returned 1. See [sanitized evidence](test-results/supabase-connection.json). No application configuration changes.
+
+## Hosted database and local Next · 25 December 2026 UTC · b312a97
+
+The official ZIP SHA-256 was C05D33D4D9099778D618B759B38C6C995690047E83B50CB12BA56AD35CE5C68F. Both local catalogue JSON files matched the archive. After the 22023 correction, 44 local tests passed.
+
+| Time UTC | Command or check | Observed result |
+|---|---|---|
+| 18:22:32 | npm.cmd run db:verify | [Six tables](test-results/supabase-verified.json), 120 restaurants and 3,000 dishes. Full catalogue equality, role checks and transaction rollback passed. |
+| Before restart test | next.cmd build --webpack | Compilation, TypeScript and route generation passed. Next ignored an unrelated parent lockfile. |
+| 18:23:43 | [Restart procedure](../supabase.md) | [Two processes on port 3210](test-results/supabase-persistence.json). A separate database lookup verified the token. The next process recovered two D0005 items worth ₹572, the same cart version and the cancelled ₹343 order. Final cart empty. |
+| 18:26:41 | .local/inspector/node_modules/node/bin/node.exe tests/inspector.mjs | [Inspector results](test-results/supabase-inspector.json) on loopback port 3200. All fields except completion time matched the earlier Inspector audit. |
+
+The [discovery screen](screenshots/inspector-supabase-discovery.png) showed successful resource, template, prompt and tool lists. All 14 forms opened without schema warnings in Edge. See the [cart form](screenshots/inspector-supabase-schemas.png). Nine expected rejections covered diet, allergen, budget, stale cart, changed and reused confirmations, empty checkout, cross-account tracking and repeat cancellation.
+
+The pre-commit release check (node --env-file-if-exists=.env.local tests/release.mjs) found zero credential matches across 133 scanned inputs and verified all three bootstrap files for each route. Both listeners were bound to 127.0.0.1 on ports 3200 and 6274.

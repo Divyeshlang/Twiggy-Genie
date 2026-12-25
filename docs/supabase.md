@@ -1,5 +1,19 @@
 # Supabase PostgreSQL for local testing
 
+## Verified test setup · 25 December 2026 UTC
+
+This project is already provisioned. Skip setup on this machine. Run `npm.cmd run db:verify` to check the existing connection, catalogue and grants. The private schema contains restaurants, dishes, accounts, tokens, messages and orders. The server uses the restricted login and a verified session pooler connection on port 5432. Keep the generated credential and CA path in the ignored local environment. Use a fresh browser session and a new MCP token because PGlite accounts and tokens stay in the old database.
+
+To repeat the restart test after building, leave loopback port 3210 free and run the following from the project root.
+
+~~~powershell
+node --use-system-ca --env-file-if-exists=.env.local --import tsx tests/supabase-persistence.ts
+~~~
+
+The test runs two successive Next processes. It leaves a synthetic account with a cleared cart and a cancelled simulated order in the dedicated test database. The [verification](codex-evidence/test-results/supabase-verified.json) uses rollback for its writes. The [restart test](codex-evidence/test-results/supabase-persistence.json) deliberately commits writes to test durability.
+
+## Setting up a new project
+
 Use a dedicated, empty Supabase project. This procedure creates a database role, six tables, indexes and the supplied catalogue in the private twiggy schema. The web server stays on loopback. The procedure leaves local accounts and order history in PGlite. Use disposable test accounts in the new database.
 
 ## First connection

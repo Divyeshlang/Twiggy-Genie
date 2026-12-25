@@ -24,3 +24,7 @@ Self-review of src/auth.ts, src/app/api, src/chat.ts and src/db.ts. No independe
 2026-12-25 • Codex reviewed the two briefs against commit 51416f9. e46b757 corrected missing bootstrap files, stale profile selections, chat preview exposure, missed nut and egg exclusions and the local TLS launch configuration. See [remaining release gates](../pre-deployment.md).
 
 2026-12-25 • Supabase setup validates the shared session hostname, rejects connection options and refuses to replace a Twiggy schema or role. Port 5432, hostname verification and a separate application credential were selected. Avoid recording connection details. Actual cloud grants and TLS remain to be checked.
+
+## Database review · 25 December 2026 UTC · b312a97
+
+The runtime role lacks schema creation rights. The anon and authenticated roles lack schema usage. Ownership checks remain in the application. The Inspector test rejected tracking from a second account. Synthetic records remain in the test project. The app and Inspector stayed on loopback. PGlite records were left in place. Backup restoration, retention, production load and public HTTPS transport remain untested.

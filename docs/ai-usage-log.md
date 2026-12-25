@@ -17,3 +17,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-25 • Codex prepared local Supabase provisioning and verification for the existing test project. A hidden terminal collects input. Local SQL tests passed and hosted verification is pending.
 
 2026-12-25 • Codex ran the requested password-only Supabase login test and recorded a sanitized result. The user supplied private input directly to the local process. No password, project identifier or URI was included in the evidence.
+
+2026-12-25 UTC • The user requested the remaining Supabase setup, seed, persistence and MCP verification without publishing. Codex implemented b312a97, diagnosed SQLSTATE 22023, provisioned the dedicated database using a privately entered administrator password, verified the runtime role and ran the restart and Inspector tests. All orders were simulated. No public release.

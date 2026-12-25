@@ -14,3 +14,9 @@
 2026-12-25 • Added db/setup.ts, db/provision.ts, db/runtime.sql, src/supabase.ts, db/check-role.ts and db/verify.ts. Shared the catalogue bootstrap in src/db.ts. Added setup and verification commands and a private input guide.
 
 2026-12-25 • Added a password-only read-only test in db/test-connection.ts and shared hidden input in db/hidden.ts. Updated src/supabase.ts, db/setup.ts, tests/supabase.test.ts and docs/supabase.md for URI normalization and terminal behavior.
+
+## Supabase integration · 25 December 2026 UTC · b312a97
+
+Following the login check in 6e4aae2, the user requested private schema creation, official data, persistence and all 14 tools. db/setup.ts supports a prefilled template, hidden password and sanitized status. db/provision.ts, db/001.sql and db/runtime.sql created the schema, six tables and restricted runtime access in one transaction. The pending credential was removed after the restricted login succeeded.
+
+The first attempt stopped with SQLSTATE 22023. The retry bound serialized values as text before casting to JSONB in src/db.ts, src/auth.ts, src/chat.ts, src/commerce.ts, the catch-all API route and db/check-role.ts. db/verify.ts now compares complete catalogue contents and table names. tests/supabase-persistence.ts exercises real restarts.

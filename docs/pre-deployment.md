@@ -1,5 +1,9 @@
 # Twiggy Genie pre-deployment audit
 
+**Database follow-up · b312a97 · 25 December 2026 UTC**
+
+The local production build uses [Supabase PostgreSQL](supabase.md) through a restricted role over verified TLS. All six tables and the full official catalogue matched. The restart test recovered the token, cart and order. Inspector passed 14/14 tools with 19 successful calls and 9 expected rejections. The audit below describes the earlier PGlite build. Public release remains on hold.
+
 25 December 2026 · Local production build · Implementation `e46b757`
 
 **Decision — local demonstration ready. Public release on hold.** This assessment uses the two supplied briefs. Competition dates, eligibility and cross-entry rules could not be independently verified. No repository was published and no hosted infrastructure was configured.

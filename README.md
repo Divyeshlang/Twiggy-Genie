@@ -24,7 +24,7 @@ This workspace already has the data. Skip extraction if data/twiggy_genie_v1 is 
 
 Use the guest session for an isolated test login, or create a disposable account through Guest profile. No shared passwords. Guest sessions last one day. A registered account has a separate cart. Set delivery coordinates, diet, allergens and budget in Preferences with an empty cart. Try “Vegetarian lunch”, choose Add, then Review order. All orders are simulated. Missing allergen labels do not establish safety.
 
-See [.env.example](.env.example). APP_ORIGIN must be the exact trusted origin, with no trailing slash. Without DATABASE_URL a local PGlite database is created under .local. To use a dedicated Supabase test project, follow the [private PostgreSQL setup](docs/supabase.md) and run `pnpm db:verify` before restarting Next. Current sign-in uses scrypt and HTTP-only session cookies. No Supabase Auth keys are needed.
+See [.env.example](.env.example). APP_ORIGIN must be the exact trusted origin, with no trailing slash. Without DATABASE_URL a local PGlite database is created under .local. For an existing Supabase setup, skip provisioning and check the connection with `npm.cmd run db:verify`. To use a new dedicated Supabase test project, follow the [private PostgreSQL setup](docs/supabase.md) and run `pnpm db:verify` before restarting Next. Current sign-in uses scrypt and HTTP-only session cookies. No Supabase Auth keys are needed.
 
 ## Live intent extraction
 

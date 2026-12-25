@@ -1,0 +1,14 @@
+{
+  "completed": "2026-12-25T18:23:43.111Z",
+  "provider": "Supabase PostgreSQL",
+  "appProcesses": 2,
+  "port": 3210,
+  "authenticatedAfterRestart": true,
+  "independentDatabaseLookup": true,
+  "cartVersionMatched": true,
+  "quantity": 2,
+  "cartTotal": 572,
+  "orderTotal": 343,
+  "orderStatus": "CANCELLED",
+  "finalCartTotal": 0
+}
