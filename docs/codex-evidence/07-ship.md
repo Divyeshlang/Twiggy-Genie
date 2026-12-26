@@ -34,3 +34,9 @@ The hosted tests used authenticated HTTP requests via vercel curl. The full 40-i
 [Private UI update](https://twiggy-genie-k4eo79uzw-divyesh-workspace.vercel.app) · [Vercel build](https://vercel.com/divyesh-workspace/twiggy-genie/C7oJ7StTTcG8eNy1835wcXeiYG72) · [Benchmark deployment](https://twiggy-genie-g32pp7260-divyesh-workspace.vercel.app)
 
 Tokyo build ready. Signed-out requests for /, /api/ready and /mcp redirected to Vercel authentication. Authenticated readiness returned 120 restaurants. UI changes cover food image loading, duplicate chat text and the quota fallback. The evaluation stays on its original URL for consistency. No production promotion.
+
+## Corrected protected build | 26 December 2026 | f83be05
+
+[Private preview](https://twiggy-genie-umwimzo2r-divyesh-workspace.vercel.app) · [Build](https://vercel.com/divyesh-workspace/twiggy-genie/GXsaKjTN3x73PLkRwgZvsP8K5595) · [Edge results](test-results/group-preview-browser.json)
+
+An intermediate deployment timed out at mobile recovery. The staging copy lacked the latest layout.tsx and page.tsx. After synchronizing both, a full src comparison returned no differences. The replacement build reached READY in Tokyo. Vercel sign-in protected /, /api/ready and /mcp. Authenticated readiness returned 120 restaurants. The browser test replayed the rate limit, then used real menu, checkout, order stream and cancellation endpoints. All six viewport checks passed. Production unchanged.

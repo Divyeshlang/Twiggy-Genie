@@ -75,3 +75,7 @@ The benchmark stays on the original authenticated preview. The local reference a
 [Desktop menu flow](test-results/preview-browser.json) · [Mobile recovery](test-results/preview-recovery-browser.json) · [390 px](screenshots/preview-390.png) · [1366 px](screenshots/preview-1366.png) · [Quota message](screenshots/recovery-message.png)
 
 Edge passed six widths from 390 to 1920 px with no horizontal overflow, page errors or initial axe findings. Five simulated meal windows produced four distinct rankings. The live browser recommendation hit the quota. On the corrected build the mobile test replayed the quota response and checked for a single user bubble. Browse menus, confirmed simulated checkout, opening the event stream and cancellation used real preview endpoints. Stream checks covered HTTP status and content type only. Local checks passed 48 tests and TypeScript. Scan found zero credential matches.
+
+## Group orders and restaurant fallback | 26 December 2026 | f83be05
+
+npm test passed 52 tests across 6 files. npm run check passed. The new tests use in-memory PostgreSQL with the MCP client replaced by a local commerce adapter. They check that a per-person answer cannot raise the budget, that a smaller quantity needs approval, and that alternatives respect peanut exclusions. R007 exercises a real hostile description separately from the absent requested venue. No official scores were changed. The live run stopped after case 7 with a generic hosted error and resumed from its checkpoint. The original cause was not logged.

@@ -27,3 +27,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-26 • User authorized private Vercel deployment, sensitive Preview credentials and an empty 404-only initialization in Production. Codex staged the deployment, adapted internal MCP transport and verified protected HTTP routes in c9224a2. One live Groq search used openai/gpt-oss-120b. The synthetic order was cancelled.
 
 2026-12-26 | 9c06946 | Codex added protected browser tests and checkpointed evaluation, removed a duplicate pending message and added menu access after quota limits. Groq openai/gpt-oss-120b completed the first five cases before the daily limit interrupted case 6. No substitute model. [Progress](preview-comparison.md).
+
+2026-12-26 | f83be05 | After approval to address intents 5 and 6, Codex changed src/chat.ts and added tests/recovery.test.ts. The isolated tests use guided parsing and real local commerce via a test adapter. No live model calls in those tests. The unchanged GPT-OSS 120B benchmark resumed at case 8 after a hosted failure.

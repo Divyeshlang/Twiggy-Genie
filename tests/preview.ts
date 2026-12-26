@@ -6,7 +6,7 @@ export const previewOrigin =
   "https://twiggy-genie-g32pp7260-divyesh-workspace.vercel.app";
 
 export const recoveryOrigin =
-  "https://twiggy-genie-f8ap28gp2-divyesh-workspace.vercel.app";
+  "https://twiggy-genie-umwimzo2r-divyesh-workspace.vercel.app";
 export async function previewSession(recovery = false) {
   const url = recovery ? recoveryOrigin : previewOrigin;
   const anonymous = await fetch(url + "/api/health", {

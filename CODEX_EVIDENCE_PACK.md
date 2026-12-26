@@ -1,5 +1,11 @@
 # Twiggy Genie • Codex evidence
 
+## Group orders and restaurant fallback | 26 December 2026 | f83be05
+
+[Protected build](https://twiggy-genie-umwimzo2r-divyesh-workspace.vercel.app) · [Regression tests](tests/recovery.test.ts) · [Original benchmark](docs/preview-comparison.md)
+
+The updated agent clarifies group budgets and asks before switching restaurants. Four new isolated tests passed. The official scores still belong to the original deployment. The new behavior does not establish a pass for IDs 5 or 6.
+
 ## Private preview testing | 26 December 2026 | 9c06946
 
 [Corrected private app](https://twiggy-genie-k4eo79uzw-divyesh-workspace.vercel.app) · [Matched benchmark](docs/preview-comparison.md) · [Browser evidence](docs/codex-evidence/04-test.md) · [Mobile recovery](docs/codex-evidence/screenshots/recovery-message.png)
