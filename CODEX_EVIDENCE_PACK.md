@@ -1,5 +1,11 @@
 # Twiggy Genie • Codex evidence
 
+## Protected Vercel preview · 26 December 2026 · c9224a2
+
+[Private Vercel preview](https://twiggy-genie-g32pp7260-divyesh-workspace.vercel.app) · [Deployment details](https://vercel.com/divyesh-workspace/twiggy-genie/3HG19z1CEazFDw86sYp6gzbqNho7)
+
+The user approved private Preview hosting and separate Preview secrets. Production contains only the approved empty 404 placeholder. The [ship record](docs/codex-evidence/07-ship.md) covers anonymous access checks, authenticated homepage and Supabase readiness, 14-tool discovery, one live Groq search and a confirmed then cancelled simulated checkout. No public Twiggy app or Git publication. The 40-case score below was measured locally.
+
 ## Supabase latency · 26 December 2026 UTC · 0dacb02
 
 [All 40 official intents](docs/supabase-latency.md) ran faster with live Groq and Supabase. The local rubric stayed at **34/40 (85%)**, with zero detected violations and no changed verdicts. Mean active time fell **44.0%**, from 6.87 to 3.85 seconds per case. Median time fell from 5.63 to 3.09 seconds. P95 fell from 17.43 to 10.17 seconds. These times include account creation and full conversations.

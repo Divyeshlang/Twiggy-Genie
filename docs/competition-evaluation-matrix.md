@@ -1,5 +1,7 @@
 # Competition evaluation matrix
 
+The [private preview](codex-evidence/07-ship.md) passed authenticated HTTP smoke tests. Public judge access and a hosted full benchmark remain unverified.
+
 [Build with Codex stage evidence](codex-challenge.md) · [Twiggy walkthrough](twiggy-walkthrough.md) · [Local audit](pre-deployment.md)
 
 The supplied rubric assigns 100 core points and up to 30 bonus points. All points remain unscored until official evaluation.

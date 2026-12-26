@@ -1,3 +1,30 @@
 2026-12-24 • Next 16.5.3 local production build compiled, type-checked and generated four static pages. Dynamic /api/[...path] and /mcp routes. Started on http://127.0.0.1:3100. See README for reproduction. Public release, hosting logs and an external incognito check are pending.
 
 2026-12-25 • Local production build ready on 127.0.0.1:3200. API and MCP manifests include SQL and both seed files. No published release, hosted database or external verification.
+
+## Protected Vercel preview · 26 December 2026 · c9224a2
+
+[Private Vercel preview](https://twiggy-genie-g32pp7260-divyesh-workspace.vercel.app) · [Deployment details](https://vercel.com/divyesh-workspace/twiggy-genie/3HG19z1CEazFDw86sYp6gzbqNho7)
+
+The user requested deployment, selected Vercel with private access, approved the restricted database URL and Groq key for Preview only, then authorized a separate empty 404 placeholder. The private Vercel project runs Next.js with Node 22 in hnd1. The CLI reported READY. Vercel confirmed both variables are sensitive and scoped only to Preview.
+
+### Procedure and corrections
+
+- Installed Vercel CLI 69.10.0 under the ignored local tools directory using the Windows trust store after a registry certificate error. The user completed sign-in privately. The project creation API rejected nodeVersion, so the runtime was set after project creation.
+- Run node scripts/stage-deployment.mjs to assemble a fresh source directory. It copies only the listed app files, configuration, lockfile, illustration and validated public CA. Hosted builds read the seeded Supabase project directly and refuse a local fallback. Neither the source dataset nor the local environment is needed in the upload. Build and upload from separate clean staging directories. The initial manifest check caught a working-directory-dependent CA lookup. The corrected build resolves the CA relative to the configuration module and included it in both route traces.
+- Link only the staged directory with vercel link. Exclude any CLI-generated local environment file. Automatic review blocked the initial credential transfer. Following specific authorization, the CLI accepted the two secrets via stdin. The source bundle contains neither secret.
+- The CLI refused an initial Preview deployment. With separate approval, an isolated prebuilt directory containing only a 404 route and empty page was deployed using vercel deploy --prebuilt --prod --skip-domain. Its authenticated response was 404. Never run that command on the app. The app used vercel deploy --environment preview from the linked clean stage. No custom domain or production promotion.
+- For the hosted build the SDK sends internal Streamable HTTP requests to the authenticated MCP handler in the same process. External clients use /mcp through Vercel Authentication. The application forwards no Vercel sign-in cookies. The Vercel CLI rejected curl --config, so tests passed synthetic guest authorization headers via stdin instead.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| Anonymous GET /, /api/ready and /mcp | All returned 302 to vercel.com/sso-api |
+| Authenticated GET / and /api/ready | 200 with Twiggy Genie title and 120 restaurants |
+| MCP initialize and tools/list | 14 discovered, repeated with a new synthetic profile |
+| Live chat | Groq openai/gpt-oss-120b returned three choices through set_cart_constraints, search_restaurants and get_menu |
+| Simulated order | ₹343 preview with no exposed confirmation ID. Zero orders before approval, one afterward. Cancellation succeeded and final cart was empty. |
+| Local regression | npm.cmd run check and npm.cmd test passed, 46 tests. The staged Next build passed. |
+
+The hosted tests used authenticated HTTP requests via vercel curl. The full 40-intent and 14-tool execution reports describe the earlier local build. No hosted browser interaction, concurrency test or public judge access was verified. Synthetic records remain in the test project.

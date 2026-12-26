@@ -41,3 +41,7 @@ Only the latest preview can be consumed. The account lock, fingerprint of cart a
 Creating an account and issuing its token use one data-modifying common table expression. A duplicate account yields no token. Chat retrieves the authenticated owner and that owner's recent messages for the requested thread in one query. A left join preserves a valid session with no history. MCP initialization can run alongside intent extraction. Removing previous previews and inserting a new message share one atomic statement.
 
 The stateless MCP endpoint obtains a fresh account snapshot for each HTTP POST. A single cart view, restaurant search or menu request can use that snapshot. No snapshot is shared across requests. A mutation rechecks the token while locking the account row inside a transaction. Account credentials, messages and cart contents are never cached across requests.
+
+## Private Vercel preview
+
+The staged build requires the restricted Supabase connection and packages only its public CA. In the hosted build the MCP client dispatches authenticated HTTP requests to the same handler inside the function. This avoids forwarding an outer Vercel session or storing a protection exception in Twiggy. The local build continues to use loopback HTTP. See the [ship record](docs/codex-evidence/07-ship.md).

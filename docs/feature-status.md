@@ -1,5 +1,7 @@
 # Feature status · 26 December 2026
 
+[Private Vercel preview](codex-evidence/07-ship.md) verified on 26 December 2026. Signed-out visitors reach Vercel sign-in. Live Groq, Supabase, MCP discovery and a simulated checkout passed on Preview. Public release remains pending.
+
 The local production build uses [Supabase PostgreSQL](supabase.md) through a restricted role over verified TLS. All six tables and the full official catalogue matched. The restart test recovered the token, cart and order. Inspector passed 14/14 tools with 19 successful calls and 9 expected rejections.
 
 [Local audit](pre-deployment.md) completed on the production build. No public release or verified competition score.

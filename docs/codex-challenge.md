@@ -10,7 +10,7 @@ Twiggy Genie connects a browser agent and an independent MCP client to one trans
 | Test | [Test record](codex-evidence/04-test.md) and [Inspector](codex-evidence/inspector.md) | Local results available |
 | Review | [Review findings](codex-evidence/05-review.md) | Codex self-review only |
 | Document | [README](../README.md), [AGENTS](../AGENTS.md), [AI usage](ai-usage-log.md) | Local instructions and attribution |
-| Ship | [Local build](codex-evidence/07-ship.md) | Public URL, deploy logs and public verification outstanding |
+| Ship | [Protected preview and deploy logs](codex-evidence/07-ship.md) | Private HTTP checks passed. Public URL and verification outstanding |
 | Automate | [Checks workflow](../.github/workflows/checks.yml) | Authored and locally exercised. Hosted execution outstanding. |
 
 Local Git history spans 24 and 25 December 2026. This establishes two distinct dates of work. The five-day development target remains incomplete. Preserve actual dates and make future commits only for substantive work. No Git remote was configured at audit time.

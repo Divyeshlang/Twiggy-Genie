@@ -138,4 +138,4 @@ Run the release check after a production build in a full Git checkout. The start
 
 [Architecture](ARCHITECTURE.md) · [AI usage](docs/ai-usage-log.md) · [Evidence pack](CODEX_EVIDENCE_PACK.md) · [Competition matrix](docs/competition-evaluation-matrix.md) · [Development plan](docs/development-plan.md)
 
-Food images are generated cuisine illustrations. The official catalogue supplies all menu prices, IDs and metadata. No public repository or deployment has been created.
+Food images are generated cuisine illustrations. The official catalogue supplies all menu prices, IDs and metadata. The [protected Vercel preview](docs/codex-evidence/07-ship.md) requires Vercel sign-in. Production serves an empty 404 placeholder.
