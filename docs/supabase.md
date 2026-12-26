@@ -66,3 +66,7 @@ node --use-system-ca --env-file-if-exists=.env.local --import tsx tests/supabase
 Keep the server running throughout. The full runner checks saved replies, modes and order counts using a separate connection. It writes an incomplete checkpoint after each case under .local and marks the report complete only at the end. The supplemental tests use a different account. Preserve the baseline when reviewing a new run.
 
 Run `node --import tsx evals/compare.ts --supabase` for the archived comparison. Append the new report path to compare a fresh full run with the same archived controls. The ordinary eval:live command runs against isolated PGlite.
+
+## Reproducing the latency comparison
+
+Run the full live command above against a freshly started production build on port 3200. Keep other database tests idle until the report is complete. Compare the stored runs with `node --import tsx evals/compare.ts --latency` or append the path to a new completed report. The baseline is groq-supabase.json. The optimized report includes accountMs and turnsMs for each intent. The first account request includes server initialization. The runner excludes deliberate provider pacing and its independent database verification from active case times. These are end-to-end measurements on a single machine and connection.

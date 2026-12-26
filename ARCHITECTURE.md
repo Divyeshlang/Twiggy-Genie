@@ -35,3 +35,9 @@ Official integer prices are maintained in rupees. Budget inputs allow paise prec
 Travel minutes are the ceiling of Haversine distance in km times 60 divided by 25. Preparation is the maximum of item preparation times. City centres are documented in src/commerce.ts for evaluation users without coordinates. is_open is authoritative. Orders progress at 5%, 20%, 70% and 100% of ETA. Cancellation is permitted before PREPARING. SSE publishes changes for the selected live order.
 
 Only the latest preview can be consumed. The account lock, fingerprint of cart and profile, one-use digest, expiration and unique order constraint prevent replay. Above ₹2,000 a separate pending approval stage is required. An independent MCP client can simulate human approval, so external consent cannot be attested by this protocol alone.
+
+## Supabase request costs
+
+Creating an account and issuing its token use one data-modifying common table expression. A duplicate account yields no token. Chat retrieves the authenticated owner and that owner's recent messages for the requested thread in one query. A left join preserves a valid session with no history. MCP initialization can run alongside intent extraction. Removing previous previews and inserting a new message share one atomic statement.
+
+The stateless MCP endpoint obtains a fresh account snapshot for each HTTP POST. A single cart view, restaurant search or menu request can use that snapshot. No snapshot is shared across requests. A mutation rechecks the token while locking the account row inside a transaction. Account credentials, messages and cart contents are never cached across requests.

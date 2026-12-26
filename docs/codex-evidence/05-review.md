@@ -41,3 +41,9 @@ The [catalogue audit](test-results/catalogue-audit.json) reproduced zero city ca
 | 20 and 34 | Mumbai and Hyderabad have no restaurants in the Desserts category. The agent kept the price and allergy rules. |
 
 The supplemental scenarios exercise the missing safeguards separately. The official inputs and scoring were preserved. The live run took 493.31 seconds including pacing and verification. Mean active time per case was 6,873.73 ms against 875.77 ms previously. Network delays, harness differences and overlapping Inspector checks prevent attributing the full difference to one factor. Actual provider charges are unknown. Synthetic data remains in the dedicated database. Hidden evaluation, public transport and production capacity remain unverified.
+
+## Latency review · 26 December 2026 UTC · 0dacb02
+
+The comparison uses the previous live Supabase run from d4c49e7. All 40 outcomes held. The mean for 35 single-turn cases dropped from 5.28 to 2.71 seconds. Five multi-turn cases averaged 11.82 seconds, down from 18.02. The first account request included a cold start and took 6.09 seconds. Later accounts averaged 284 ms. Across 55 individual chat requests the median was 2.56 seconds and P95 was 3.04 seconds.
+
+Cases 5, 12, 15 and 26 switched between viewing the cart and setting constraints before searching. Restricting the comparison to the other 36 IDs with matching tool sequences, the arithmetic mean fell from 7,002.56 to 3,981.11 ms (43.1%). These two runs include provider and network variability. Inspector overlapped part of the baseline only. This comparison does not establish production capacity or isolate a database-only effect. The six catalogue gaps remain unchanged. No cloud configuration changed. The test project retains synthetic records.

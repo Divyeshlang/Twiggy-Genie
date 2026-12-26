@@ -100,7 +100,7 @@ The browser test requires installed Microsoft Edge. Vitest uses in-memory Postgr
 
 ### End-to-end Groq and Supabase
 
-Follow the [dedicated database runbook](docs/supabase.md#live-groq-evaluation-on-the-dedicated-test-database) to test the production build on loopback port 3200. Each case uses a new synthetic account and the runner verifies persistence directly in PostgreSQL. The isolated eval:live command continues to use PGlite. The [complete hosted database run](docs/groq-supabase.md) matched 34/40 with zero detected violations. Mean active time was 6.87 seconds per case.
+Follow the [dedicated database runbook](docs/supabase.md#live-groq-evaluation-on-the-dedicated-test-database) to test the production build on loopback port 3200. Each case uses a new synthetic account and the runner verifies persistence directly in PostgreSQL. The isolated eval:live command continues to use PGlite. The [optimized Groq and Supabase run](docs/supabase-latency.md) matched the [previous 34/40 result](docs/groq-supabase.md) with zero detected violations. Mean active time fell from 6.87 to 3.85 seconds per case.
 
 ### Recorded guided baseline · 24 December 2026
 

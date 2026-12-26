@@ -26,3 +26,12 @@ The first attempt stopped with SQLSTATE 22023. The retry bound serialized values
 The user requested a complete rerun against the 85% baseline, fixes and local evidence without publishing. The existing live harness sets TWIGGY_EVAL_LOCAL and therefore always uses PGlite. evals/run.ts adds an explicit Supabase path through the local production server and verifies each thread via a second database connection. evals/compare.ts checks model identity, usage, preview order and stored message and order counts. The scoring conditions are unchanged.
 
 The [11-case pilot](test-results/groq-supabase-pilot.json) stopped after a named restaurant triggered a generic clarification. src/chat.ts now searches an explicit restaurant, preserves named food when the model unnecessarily asks a question and shows a per-portion limit for multi-portion misses. src/db.ts, src/commerce.ts, src/mcp.ts, src/chat.ts and the API route reduce network round trips for single-statement reads. Token expiry and ownership are checked on each tool call. Writes retain transactions and account locks. Regression checks are in tests/intent.test.ts and tests/commerce.test.ts. tests/supabase-guardrails.ts covers two additional scenarios separately.
+
+## Supabase latency · 26 December 2026 UTC · 0dacb02
+
+The user requested lower database latency, another 40 live Groq cases and an updated comparison with 85% while keeping the app local. Read-only SELECT 1 on the existing session pooler took 130, 132, 127, 127 and 130 ms. The same query in an explicit transaction took 386, 385, 382, 387 and 382 ms. These five samples per path measure round-trip overhead on the test machine.
+
+- src/auth.ts and the API route combine signup and token issuance and avoid redundant transaction commands for standalone statements.
+- src/chat.ts reads the owner and thread history together, starts MCP setup alongside inference and commits preview invalidation and the new message in one statement.
+- src/commerce.ts and src/mcp.ts share the authenticated read result within one HTTP request. Mutations retain the locked database check. No database schema, Supabase setting, connection limit, model, input or grading rule changed.
+- evals/run.ts adds account and turn timing fields. evals/compare.ts accepts --latency to compare matched IDs and verify persistence. tests/accounts.ts, tests/commerce.test.ts and tests/dialogue.ts exercise duplicate signup, invalid or revoked credentials and shared thread UUIDs.

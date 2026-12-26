@@ -1,5 +1,13 @@
 # Twiggy Genie • Codex evidence
 
+## Supabase latency · 26 December 2026 UTC · 0dacb02
+
+[All 40 official intents](docs/supabase-latency.md) ran faster with live Groq and Supabase. The local rubric stayed at **34/40 (85%)**, with zero detected violations and no changed verdicts. Mean active time fell **44.0%**, from 6.87 to 3.85 seconds per case. Median time fell from 5.63 to 3.09 seconds. P95 fell from 17.43 to 10.17 seconds. These times include account creation and full conversations.
+
+The [optimized report](docs/codex-evidence/test-results/groq-latency.json) and [previous report](docs/codex-evidence/test-results/groq-supabase.json) each recorded 45 verified Groq calls, 135 MCP calls, 55 persisted messages and five simulated orders. Cases 5, 6, 15, 20, 29 and 34 still lacked the requested catalogue matches. The official records and grading rules stayed intact.
+
+[Implementation](docs/codex-evidence/03-build.md) · [Verification](docs/codex-evidence/04-test.md) · [Measurement limits](docs/codex-evidence/05-review.md) · [Rerun instructions](docs/supabase.md#reproducing-the-latency-comparison). The application stayed local. Nothing was published or deployed.
+
 ## Live Groq and Supabase · 25 December 2026 UTC · d4c49e7
 
 The requested [40-intent comparison](docs/groq-supabase.md) matched the previous **34/40 (85%)**. No case changed verdict. Zero rubric violations were detected. The [full report](docs/codex-evidence/test-results/groq-supabase.json) records 45 verified Groq GPT-OSS 120B calls, 135 MCP calls, 55 messages and five simulated orders across 40 independently checked Supabase threads. The production build ran on loopback port 3200. No publish or deployment.

@@ -1,9 +1,9 @@
-# Feature status · 25 December 2026
+# Feature status · 26 December 2026
 
 The local production build uses [Supabase PostgreSQL](supabase.md) through a restricted role over verified TLS. All six tables and the full official catalogue matched. The restart test recovered the token, cart and order. Inspector passed 14/14 tools with 19 successful calls and 9 expected rejections.
 
 [Local audit](pre-deployment.md) completed on the production build. No public release or verified competition score.
-Embedded seed and commerce tested. Hosted schema and persistence unverified.
+The hosted schema and [restart persistence](codex-evidence/test-results/supabase-persistence.json) passed verification.
 SDK HTTP smoke passed locally. OpenAI provider not yet tested.
 Local production UI passed guest checkout and separate account tests.
 ## Verified locally
@@ -13,9 +13,9 @@ Catalogue import, isolated auth and evaluation users, cart editing, preview, two
 ## Partial or unverified
 OpenAI intent extraction is optional and untested. Tool activity streams, final text is sent as one reply. Live tracking uses SSE for the latest active order. Suggestions rank available cuisines by IST and a recent delivered cuisine. Full preference memory, complete Hinglish, group orders and voice are unverified or absent. No claimed bonuses. Managed auth, public hosting, cloud isolation, CI and full accessibility review remain pending.
 
-## Live agent · 25 December 2026
+## Live agent · 26 December 2026
 
-The [live Groq and Supabase run](groq-supabase.md) matched the 34/40 baseline with zero detected violations. Supabase persisted 55 messages and five simulated orders. The revised guided control passed the same cases. Local HTTP tests cover pending edits, stale cart answers, dietary restrictions and checkout invalidation. See the [dialogue audit](groq-revision.md).
+The [optimized Groq and Supabase run](supabase-latency.md) cut observed mean active time by 44% and matched the 34/40 baseline with zero detected violations. Supabase persisted 55 messages and five simulated orders. The revised guided control passed the same cases. Local HTTP tests cover pending edits, stale cart answers, dietary restrictions and checkout invalidation. See the [dialogue audit](groq-revision.md).
 Named-dish guard covers add and search. Secondary dish and clarification checks are kept separate from the original rubric.
 
 [MCP Inspector](codex-evidence/inspector.md) verified all 14 tools locally on port 3200.
