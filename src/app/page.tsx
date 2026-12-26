@@ -293,6 +293,9 @@ export default function Home() {
           if (x.error) throw Error(x.error);
           if (x.tool || x.activity) activity(x.tool || x.activity);
           if (x.message) {
+            // Replace the pending bubble as soon as the reply arrives, even
+            // while the cart and orders are still refreshing.
+            wait("");
             history((old) => [...old, { thread, body: x.message }]);
             if (x.message.preview) review(x.message.preview);
           }
@@ -545,7 +548,24 @@ export default function Home() {
                 <div className="turn" key={i}>
                   <div className="bubble">{m.text}</div>
                   <Logo />
-                  <p>{m.reply}</p>
+                  {m.mode === "model_error" &&
+                  m.reply.includes("MODEL RATE LIMITED") ? (
+                    <>
+                      <p role="status">
+                        Genie has reached its AI request limit. Your cart is
+                        unchanged. You can still browse menus and check out.
+                      </p>
+                      <button
+                        className="outline"
+                        disabled={busy}
+                        onClick={() => discover()}
+                      >
+                        Browse menus <ArrowRight />
+                      </button>
+                    </>
+                  ) : (
+                    <p>{m.reply}</p>
+                  )}
                   {m.choices?.map(choice)}
                   {m.traces?.length > 0 && (
                     <details>

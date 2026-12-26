@@ -6,6 +6,9 @@ export const metadata = {
 export default function Root({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" as="image" href="/food.png" />
+      </head>
       <body>{children}</body>
     </html>
   );

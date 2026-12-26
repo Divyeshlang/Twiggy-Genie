@@ -1,20 +1,64 @@
 import { chromium } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
+import { previewOrigin, previewSession, recoveryOrigin } from "./preview";
+import { writeFileSync } from "node:fs";
+const preview = process.argv.includes("--preview");
+const browse = process.argv.includes("--browse");
+const recovery = preview && process.argv.includes("--recovery");
+let stage = "launch";
 async function run() {
   const browser = await chromium.launch({ channel: "msedge", headless: true });
   try {
-    const page = await (await browser.newContext()).newPage();
+    const context = await browser.newContext();
+    const url = recovery
+      ? recoveryOrigin
+      : preview
+        ? previewOrigin
+        : process.env.APP_ORIGIN || "http://127.0.0.1:3100";
+    if (preview) {
+      stage = "protected session";
+      await context.addCookies([
+        {
+          name: "_vercel_jwt",
+          value: await previewSession(recovery),
+          url,
+          secure: true,
+          httpOnly: true,
+          sameSite: "Lax",
+        },
+      ]);
+    }
+    const page = await context.newPage();
     let pageErrors = 0;
     page.on("pageerror", () => pageErrors++);
     page.setDefaultTimeout(15000);
-    const url = process.env.APP_ORIGIN || "http://127.0.0.1:3100";
-    await page.goto(url, { timeout: 60000 });
+    stage = "guest startup";
+    if (preview)
+      page.on("response", (r) => {
+        const u = new URL(r.url());
+        if (u.origin === url && r.status() >= 400)
+          console.log(
+            "HTTP",
+            r.status(),
+            u.pathname.split("/").slice(0, 3).join("/"),
+          );
+      });
+    const home = await page.goto(url, { timeout: 60000 });
+    assert.ok(home?.ok() && new URL(page.url()).origin === url);
     const button = (name: string) =>
       page.getByRole("button", { name, exact: true }).first();
     await page.waitForFunction(() =>
       document.querySelector(".chips button:not(:disabled)"),
     );
+    stage = "food images";
+    await page.evaluate(async () => {
+      const image = new Image();
+      image.src = "/food.png";
+      await image.decode();
+      await document.fonts.ready;
+    });
+    const widths: number[] = [];
     for (const [width, height] of [
       [390, 844],
       [430, 932],
@@ -23,6 +67,7 @@ async function run() {
       [1920, 1080],
       [1440, 900],
     ]) {
+      stage = "viewport " + width;
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(220);
       assert.ok(
@@ -30,8 +75,16 @@ async function run() {
           () => document.documentElement.scrollWidth <= window.innerWidth,
         ),
       );
-      await page.screenshot({ path: ".local/" + width + ".png" });
+      widths.push(width);
+      await page.screenshot({
+        path:
+          ".local/" +
+          (recovery ? "recovery-" : preview ? "preview-" : "") +
+          width +
+          ".png",
+      });
     }
+    stage = "axe";
     const a = await new AxeBuilder({ page }).analyze();
     console.log(
       "Axe initial screen",
@@ -42,9 +95,67 @@ async function run() {
       0,
       "Initial screen accessibility violations",
     );
-    await button("Vegetarian lunch").click();
+    let provider: string | undefined, model: string | undefined;
+    if (recovery) {
+      stage = "mobile quota recovery";
+      await page.setViewportSize({ width: 390, height: 844 });
+      // Replay only the provider failure. All subsequent requests use the
+      // actual protected service, including the checkout and order stream.
+      await page.route(
+        url + "/api/chat",
+        async (route) => {
+          assert.equal(route.request().postDataJSON().text, "Vegetarian lunch");
+          await route.fulfill({
+            status: 200,
+            contentType: "application/x-ndjson",
+            body:
+              JSON.stringify({
+                message: {
+                  mode: "model_error",
+                  text: "Vegetarian lunch",
+                  traces: [],
+                  reply:
+                    "I couldn’t complete that request. MODEL RATE LIMITED. Check your cart before trying again.",
+                },
+              }) + "\n",
+          });
+        },
+        { times: 1 },
+      );
+      await button("Vegetarian lunch").click();
+      await page.getByText(/Your cart is unchanged/).waitFor();
+      assert.equal(await page.locator(".bubble").count(), 1);
+      await button("Browse menus").click({ trial: true });
+      await page.screenshot({ path: ".local/recovery-message.png" });
+      await button("Browse menus").click();
+      await page.locator(".place").first().click();
+    } else if (browse) {
+      stage = "menu discovery";
+      await page.locator(".tiles button").first().click();
+      await page.locator(".place").first().click();
+    } else {
+      stage = "live recommendations";
+      const chat = page.waitForResponse(
+        (r) => r.url() === url + "/api/chat" && r.status() === 200,
+      );
+      await button("Vegetarian lunch").click();
+      const reply = JSON.parse(
+        (await (await chat).text()).trim().split("\n").at(-1)!,
+      ).message;
+      if (preview)
+        assert.ok(
+          reply.provider === "groq" &&
+            reply.usage.inputTokens > 0 &&
+            reply.choices.length,
+        );
+      provider = reply.provider;
+      model = reply.model;
+    }
+    stage = "add and review";
     await button("Add").click();
+    if (recovery) await button("Open cart").click();
     await button("Review order").click();
+    stage = "approve and track";
     const stream = page.waitForResponse(
       (r) => r.url().endsWith("/events") && r.status() === 200,
     );
@@ -54,6 +165,8 @@ async function run() {
       (await stream).headers()["content-type"],
       /text\/event-stream/,
     );
+    stage = "cancel";
+    if (recovery) await button("Open navigation").click();
     await button("Orders").click();
     await button("Cancel order").click();
     await page.getByText("CANCELLED", { exact: true }).waitFor();
@@ -68,6 +181,7 @@ async function run() {
       ["20", "Dinner"],
       ["02", "Late-night"],
     ]) {
+      stage = label;
       await page.clock.setFixedTime(
         new Date("2026-12-25T" + hour + ":00:00+05:30"),
       );
@@ -86,6 +200,35 @@ async function run() {
     }
     assert.ok(ranked.size > 1);
     assert.equal(pageErrors, 0);
+    if (preview)
+      writeFileSync(
+        recovery
+          ? ".local/recovery-browser.json"
+          : ".local/preview-browser.json",
+        JSON.stringify(
+          {
+            completed: new Date().toISOString(),
+            previewOrigin: url,
+            browser: browser.version(),
+            widths,
+            pageErrors,
+            initialAxeFindings: a.violations.length,
+            source: recovery
+              ? "replayed rate limit then live menu"
+              : browse
+                ? "menu"
+                : "chat",
+            provider,
+            model,
+            checkout: true,
+            orderStreamOpened: true,
+            cancelled: true,
+            distinctTimeRankings: ranked.size,
+          },
+          null,
+          2,
+        ) + "\n",
+      );
     console.log(
       "Six viewport overflow checks and checkout through cancellation passed",
     );
@@ -94,6 +237,10 @@ async function run() {
   }
 }
 run().catch((e) => {
-  console.error(e.message.slice(0, 650));
+  console.error(
+    preview
+      ? "Browser check failed at " + stage + " (" + e.name + ")"
+      : e.message.slice(0, 650),
+  );
   process.exitCode = 1;
 });

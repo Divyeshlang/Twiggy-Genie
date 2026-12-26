@@ -5,13 +5,31 @@ import { identity } from "../src/auth";
 import { supabaseTarget } from "../src/supabase";
 import { groqModel } from "../src/model";
 import { setTimeout as pause } from "node:timers/promises";
+import { previewOrigin, previewSession } from "../tests/preview";
+import {
+  intervalMs,
+  progressFile,
+  reportProgress,
+  saveJson,
+  validateRows,
+} from "./preview-progress";
+const preview = process.argv.includes("--preview");
+const resume = process.argv.includes("--resume-preview");
+if (
+  resume &&
+  (!preview || process.argv.some((x) => x.startsWith("--recheck=")))
+)
+  throw Error("Preview resume requires a full preview run");
+let previewCookie = "";
 const live = process.argv.includes("--live");
 const hosted = process.argv.includes("--supabase");
 const isolatedGuided = process.argv.includes("--guided");
 const url =
   process.env.APP_ORIGIN ||
   (live ? "http://127.0.0.1:3101" : "http://127.0.0.1:3100");
-if (live && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url))
+if (preview && (!live || !hosted || url !== previewOrigin))
+  throw Error("Expected the pinned HTTPS preview, --live and --supabase");
+if (!preview && live && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url))
   throw Error("Live evaluation requires a loopback Genie server");
 let nextRequest = 0;
 const samples = JSON.parse(
@@ -46,6 +64,10 @@ async function evaluate({ id, profile, text, expect }: Data) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...(preview && {
+            Cookie: "_vercel_jwt=" + previewCookie,
+            Origin: previewOrigin,
+          }),
           ...(token ? { Authorization: "Bearer " + token } : {}),
         },
         body: JSON.stringify(data),
@@ -228,7 +250,18 @@ export async function runEvaluation() {
   )
     throw Error("Expected 40 official records");
   mkdirSync(".local", { recursive: true });
-  const started = Date.now();
+  const checkpoint = resume
+    ? JSON.parse(readFileSync(progressFile, "utf8"))
+    : null;
+  if (
+    resume &&
+    (checkpoint.complete ||
+      checkpoint.previewOrigin !== previewOrigin ||
+      !Number.isSafeInteger(checkpoint.creditAt) ||
+      !Number.isSafeInteger(checkpoint.started))
+  )
+    throw Error("Invalid or completed checkpoint");
+  const started = checkpoint?.started ?? Date.now();
   const probe = process.argv.find((x) => x.startsWith("--recheck="));
   const requested = probe?.slice("--recheck=".length).split(",").map(Number);
   const records = requested
@@ -242,16 +275,64 @@ export async function runEvaluation() {
       records.length >= 40)
   )
     throw Error("Recheck requires a distinct subset of official live records");
-  const file = probe
-    ? ".local/recheck-" + started + ".json"
-    : live
-      ? ".local/live-" + started + ".json"
-      : isolatedGuided
-        ? ".local/guided-" + started + ".json"
-        : ".local/evals.json";
-  const rows = [];
-  for (const s of records) {
+  const file = resume
+    ? progressFile
+    : probe
+      ? ".local/recheck-" + started + ".json"
+      : live
+        ? ".local/live-" + started + ".json"
+        : isolatedGuided
+          ? ".local/guided-" + started + ".json"
+          : ".local/evals.json";
+  const rows: Awaited<ReturnType<typeof evaluate>>[] = checkpoint?.rows ?? [];
+  if (resume) validateRows(rows);
+  let creditAt: number = checkpoint?.creditAt ?? 0;
+  let interruptions: number = checkpoint?.interruptions ?? 0;
+  const persist = () => {
+    const updated = new Date().toISOString();
+    saveJson(file, {
+      complete: false,
+      started,
+      updated,
+      previewOrigin,
+      creditAt,
+      interruptions,
+      rows,
+    });
+    reportProgress(rows, updated, interruptions);
+  };
+  if (resume) persist();
+  for (const s of records.slice(rows.length)) {
+    const waitForQuota = async () => {
+      // Reserve two calls before starting any potential checkout. A wait
+      // between turns could expire an approval or disrupt a conversation.
+      const due =
+        creditAt + intervalMs * (s.expect.confirm_before_order ? 2 : 1);
+      console.log(
+        "Waiting for case",
+        s.id,
+        "until",
+        new Date(due).toISOString(),
+      );
+      await pause(Math.max(0, due - Date.now()));
+      previewCookie = await previewSession();
+    };
+    if (resume) await waitForQuota();
     let row = await evaluate(s);
+    while (
+      resume &&
+      !row.calls.length &&
+      !row.invocations.length &&
+      row.errors.some((e) => e.includes("MODEL RATE LIMITED")) &&
+      interruptions < 50
+    ) {
+      saveJson(".local/preview-interruption-" + Date.now() + ".json", row);
+      creditAt = Date.now();
+      interruptions++;
+      persist();
+      await waitForQuota();
+      row = await evaluate(s);
+    }
     // Only retry a transport failure with no verified response or commerce call.
     // Keep the failed trace separately and never retry scored model outcomes.
     if (
@@ -271,9 +352,22 @@ export async function runEvaluation() {
       await pause(15000);
       row = await evaluate(s);
     }
+    if (resume) {
+      if (
+        !row.verified ||
+        !row.invocations.length ||
+        row.errors.some((e) => e.includes("Unverified model turn"))
+      ) {
+        saveJson(".local/preview-stopped-" + Date.now() + ".json", row);
+        throw Error("Unverified result");
+      }
+      creditAt += intervalMs * row.invocations.length;
+    }
     rows.push(row);
     if (live) {
-      writeFileSync(file, JSON.stringify({ complete: false, rows }, null, 2));
+      if (resume) persist();
+      else
+        writeFileSync(file, JSON.stringify({ complete: false, rows }, null, 2));
       if (
         (hosted && !row.verified) ||
         !row.invocations.length ||
@@ -302,6 +396,8 @@ export async function runEvaluation() {
     ...new Set(rows.flatMap((x) => x.invocations.map((m) => m.model))),
   ];
   const result = {
+    ...(preview && { previewOrigin }),
+    ...(resume && { interruptions }),
     ...(hosted
       ? {
           database: "Supabase PostgreSQL",
@@ -350,7 +446,7 @@ if (hosted) {
   if (
     !live ||
     isolatedGuided ||
-    url !== "http://127.0.0.1:3200" ||
+    (!preview && url !== "http://127.0.0.1:3200") ||
     process.env.VITEST ||
     process.env.TWIGGY_EVAL_LOCAL ||
     !process.env.DATABASE_URL ||
@@ -362,6 +458,7 @@ if (hosted) {
   db()
     .then(async (d) => {
       try {
+        if (preview && !resume) previewCookie = await previewSession();
         await runEvaluation();
       } finally {
         await d.close();
