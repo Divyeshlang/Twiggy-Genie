@@ -20,6 +20,9 @@ const call = (
 const cookie = (r: Response) => r.headers.get("set-cookie")!.split(";")[0];
 async function test() {
   const web = cookie(await call("signup", "", { ...credentials, profile }));
+  const duplicate = await call("signup", "", { ...credentials, profile });
+  assert.equal(duplicate.status, 422);
+  assert.ok(!duplicate.headers.has("set-cookie"));
   assert.equal(
     (await call("login", "", { ...credentials, password: randomUUID() }))
       .status,
@@ -65,6 +68,11 @@ async function test() {
   await call("mcp/tokens", second, undefined, "DELETE");
   assert.equal((await call("cart", "twiggy=" + token)).status, 401);
   const thread = randomUUID();
+  assert.equal(
+    (await call("chat", "twiggy=" + token, { thread, text: "Preview order" }))
+      .status,
+    401,
+  );
   const chat = async (text: string) =>
     JSON.parse(
       (await (await call("chat", second, { text, thread })).text())
@@ -84,6 +92,14 @@ async function test() {
   const m = await chat("Preview order");
   assert.equal(m.preview.total, 686);
   assert.ok(!("confirmation_id" in m.preview));
+  // Reusing a thread UUID in another account must not expose or invalidate
+  // the original account's active preview.
+  const other = cookie(await call("guest", "", profile));
+  const foreign = await call("chat", other, { thread, text: "Yes" });
+  const last = JSON.parse((await foreign.text()).trim().split("\n").at(-1)!);
+  assert.equal(last.message.traces.length, 0);
+  assert.ok(!last.message.preview);
+  await call("logout", other, {});
   const history = await (await call("conversations", second)).json();
   assert.ok(
     history.length &&

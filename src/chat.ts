@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { intent, infer, selectedModel } from "./model";
 import { db } from "./db";
+import { check, hash } from "./auth";
 import { client, safe } from "./mcp";
 import { type Tool } from "./contracts";
 type Intent = z.infer<typeof intent>;
@@ -235,11 +236,22 @@ type Message = {
   cartVersion?: number;
   focus?: string;
 };
-export async function chat(token: string, owner: string, body: unknown) {
+export async function chat(token: string, body: unknown) {
   const { thread, text } = z
     .object({ thread: z.uuid(), text: z.string().trim().min(1).max(1500) })
     .parse(body);
   const d = await db();
+  // A valid session with no history still returns its owner. Never use
+  // the thread identifier alone to retrieve messages.
+  const history = await d.query<{ owner: string; body: Message | null }>(
+    `select t.owner,m.body from twiggy.tokens t
+     left join twiggy.messages m on m.owner=t.owner and m.thread=$2
+     where t.digest=$1 and t.expires>now() order by m.seq desc limit 6`,
+    [hash(token), thread],
+  );
+  check(history.length, "AUTH_REQUIRED");
+  const owner = history[0].owner;
+  const recent = history.flatMap(({ body }) => (body ? [body] : []));
   return new Response(
     new ReadableStream({
       async start(controller) {
@@ -248,22 +260,21 @@ export async function chat(token: string, owner: string, body: unknown) {
             new TextEncoder().encode(JSON.stringify(data) + "\n"),
           );
         const msg: Message = { text, reply: "", traces: [], mode: "guided" };
-        let c: Awaited<ReturnType<typeof client>> | undefined;
+        // Overlap the authenticated HTTP handshake with intent extraction.
+        // Every turn owns its connection, including early clarifications.
+        const connection = client(token).catch(() => null);
         try {
-          c = await client(token);
           const call = async (
             name: Tool,
             args: Record<string, unknown> = {},
           ) => {
+            const c = await connection;
+            check(c, "SERVICE_UNAVAILABLE");
             msg.traces.push(name);
             send({ tool: name });
-            return c!.call(name, args);
+            return c.call(name, args);
           };
-          const recent = await d.query<{ body: Message }>(
-            "select body from twiggy.messages where owner=$1 and thread=$2 order by seq desc limit 6",
-            [owner, thread],
-          );
-          const last = recent[0]?.body;
+          const last = recent[0];
           const s = text.toLowerCase();
           async function respond(): Promise<string> {
             if (approval.test(s)) {
@@ -287,7 +298,7 @@ export async function chat(token: string, owner: string, body: unknown) {
               msg.mode = "model_error";
               const out = await infer(
                 text,
-                recent.map((x) => x.body.text).reverse(),
+                recent.map((x) => x.text).reverse(),
               );
               msg.mode = "model";
               msg.provider = out.provider;
@@ -580,24 +591,23 @@ export async function chat(token: string, owner: string, body: unknown) {
               ". Check your cart before trying again.";
             delete msg.preview;
           }
-          await d.tx(async (q) => {
-            // Only the most recent turn can authorize a chat checkout.
-            await q(
-              "update twiggy.messages set body=body - 'preview' where owner=$1 and thread=$2 and body ? 'preview'",
-              [owner, thread],
-            );
-            await q(
-              "insert into twiggy.messages(owner,thread,body) values ($1,$2,$3::text::jsonb)",
-              [owner, thread, JSON.stringify(msg)],
-            );
-          });
+          // Invalidate previous previews and persist this turn atomically.
+          // The update and insert share a snapshot so a new preview survives.
+          await d.query(
+            `with invalidate as (
+                update twiggy.messages set body=body - 'preview'
+                where owner=$1 and thread=$2 and body ? 'preview'
+              )
+              insert into twiggy.messages(owner,thread,body) values ($1,$2,$3::text::jsonb)`,
+            [owner, thread, JSON.stringify(msg)],
+          );
           // The browser approves via chat. Only MCP preview_order needs the ID.
           if (msg.preview) delete msg.preview.confirmation_id;
           send({ message: msg });
         } catch (e) {
           send({ error: safe(e) });
         } finally {
-          await c?.close();
+          await (await connection)?.close();
           controller.close();
         }
       },

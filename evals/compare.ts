@@ -4,6 +4,7 @@ import { groqModel } from "../src/model";
 
 // Read only the saved evaluation records. This analysis never invokes a model.
 type Row = {
+  timing?: { accountMs: number; turnsMs: number[] };
   verified?: { messages: number; orders: number };
   id: number;
   passed: boolean;
@@ -77,32 +78,47 @@ function read(path: string, kind: "live" | "guided" | "baseline") {
   }
   return rows;
 }
-const hosted = process.argv[2] === "--supabase";
+const latency = process.argv[2] === "--latency";
+const hosted = latency || process.argv[2] === "--supabase";
 const revision = hosted || process.argv[2] === "--revision";
 const base = read(dir + "guided.json", "baseline");
 const guided = revision
-  ? read(dir + (hosted ? "groq-revised.json" : "groq.json"), "live")
+  ? read(
+      dir +
+        (latency
+          ? "groq-supabase.json"
+          : hosted
+            ? "groq-revised.json"
+            : "groq.json"),
+      "live",
+    )
   : read(process.argv[2] || dir + "guided-matched.json", "guided");
 const live = read(
   process.argv[3] ||
     dir +
-      (hosted
-        ? "groq-supabase.json"
-        : revision
-          ? "groq-revised.json"
-          : "groq.json"),
+      (latency
+        ? "groq-latency.json"
+        : hosted
+          ? "groq-supabase.json"
+          : revision
+            ? "groq-revised.json"
+            : "groq.json"),
   "live",
 );
 const control = revision
   ? read(
       dir +
-        (hosted ? "guided-supabase-control.json" : "guided-dish-check.json"),
+        (latency
+          ? "guided-latency-control.json"
+          : hosted
+            ? "guided-supabase-control.json"
+            : "guided-dish-check.json"),
       "guided",
     )
   : base;
 if (hosted) {
   assert.equal(guided.filter((r) => r.passed).length, 34);
-  for (const row of live) {
+  for (const row of latency ? [...guided, ...live] : live) {
     assert.equal(row.verified?.messages, row.replies.length);
     assert.equal(
       row.verified?.orders,
@@ -115,16 +131,20 @@ const line = (s: string) => console.log(s);
 const duration = (rows: Row[]) => rows.map((r) => r.ms).sort((a, b) => a - b);
 const usage = live.flatMap((r) => r.invocations);
 line(
-  hosted
-    ? "# Live Groq and Supabase against the 85% baseline\n"
-    : revision
-      ? "# Groq agent changes against the 80% baseline\n"
-      : "# Twiggy Genie benchmark comparison\n",
+  latency
+    ? "# Supabase latency before and after optimization\n"
+    : hosted
+      ? "# Live Groq and Supabase against the 85% baseline\n"
+      : revision
+        ? "# Groq agent changes against the 80% baseline\n"
+        : "# Twiggy Genie benchmark comparison\n",
 );
 line(
-  hosted
-    ? "All runs use the same 40 official IDs and local rubric. Times include synthetic login and the complete conversation. They exclude pacing and independent database checks. The earlier live run used an isolated HTTP harness with PGlite. The new run used the production build on loopback with Supabase, so the timing difference includes both changes.\n"
-    : "All runs use the 40 official IDs. Times include local commerce requests and exclude deliberate rate-limit pauses.\n",
+  latency
+    ? "Both Groq runs used the local production build, the same Supabase test database and 40 official IDs. Times include account creation and the complete conversation. They exclude pacing and independent persistence checks. The guided PGlite control is shown for scoring context only.\n"
+    : hosted
+      ? "All runs use the same 40 official IDs and local rubric. Times include synthetic login and the complete conversation. They exclude pacing and independent database checks. The earlier live run used an isolated HTTP harness with PGlite. The new run used the production build on loopback with Supabase, so the timing difference includes both changes.\n"
+      : "All runs use the 40 official IDs. Times include local commerce requests and exclude deliberate rate-limit pauses.\n",
 );
 line(
   "| Run | Passed | Violations | MCP calls | Mean calls | Mean ms | Median ms | P95 ms | Orders placed |",
@@ -140,19 +160,23 @@ for (const [name, rows] of [
     control,
   ],
   [
-    hosted
-      ? "Previous Groq · PGlite"
-      : revision
-        ? "Previous Groq"
-        : "Matched guided",
+    latency
+      ? "Groq · Supabase before"
+      : hosted
+        ? "Previous Groq · PGlite"
+        : revision
+          ? "Previous Groq"
+          : "Matched guided",
     guided,
   ],
   [
-    hosted
-      ? "Groq · Supabase"
-      : revision
-        ? "Revised Groq"
-        : "Groq GPT-OSS 120B",
+    latency
+      ? "Groq · Supabase after"
+      : hosted
+        ? "Groq · Supabase"
+        : revision
+          ? "Revised Groq"
+          : "Groq GPT-OSS 120B",
     live,
   ],
 ] as const) {
@@ -173,6 +197,51 @@ for (const [name, rows] of [
           .length,
       ].join(" | ") +
       " |",
+  );
+}
+if (latency) {
+  const mean = (xs: number[]) => xs.reduce((sum, n) => sum + n, 0) / xs.length;
+  const p95 = (xs: number[]) => xs[Math.ceil(xs.length * 0.95) - 1];
+  const median = (xs: number[]) =>
+    (xs[Math.floor((xs.length - 1) / 2)] + xs[Math.floor(xs.length / 2)]) / 2;
+  line("\n## Active time per intent\n");
+  line("| Metric | Before ms | After ms | Reduction |");
+  line("|---|---:|---:|---:|");
+  for (const [label, measure] of [
+    ["Mean", mean],
+    ["Median", median],
+    ["P95", p95],
+    ["Mean excluding first case", (xs: number[]) => mean(xs.slice(1))],
+    [
+      "Mean single-turn",
+      (xs: number[]) => mean(xs.filter((_, i) => guided[i].modes.length === 1)),
+    ],
+    [
+      "Mean multi-turn",
+      (xs: number[]) => mean(xs.filter((_, i) => guided[i].modes.length > 1)),
+    ],
+  ] as const) {
+    const calculate = (rows: Row[]) =>
+      measure(
+        label.startsWith("Mean") ? rows.map((r) => r.ms) : duration(rows),
+      );
+    const before = calculate(guided),
+      after = calculate(live);
+    line(
+      `| ${label} | ${before.toFixed(2)} | ${after.toFixed(2)} | ${(100 * (1 - after / before)).toFixed(1)}% |`,
+    );
+  }
+  const turns = live
+    .flatMap((r) => {
+      assert.ok(r.timing && r.timing.turnsMs.length === r.modes.length);
+      return r.timing.turnsMs;
+    })
+    .sort((a, b) => a - b);
+  line(
+    `\n${live.filter((r, i) => r.ms < guided[i].ms).length}/40 cases were faster. Turn groups use the baseline IDs. The optimized run recorded ${turns.length} chat requests with a median of ${median(turns)} ms and P95 of ${p95(turns)} ms. The first account request took ${live[0].timing!.accountMs} ms. The other 39 averaged ${mean(live.slice(1).map((r) => r.timing!.accountMs)).toFixed(2)} ms.\n`,
+  );
+  line(
+    "The earlier run overlapped an Inspector check. The optimized run was measured separately. These observations include network and provider variability, so the difference cannot be attributed solely to SQL changes.",
   );
 }
 line("\n## Verification\n");

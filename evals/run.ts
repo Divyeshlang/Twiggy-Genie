@@ -38,6 +38,7 @@ async function evaluate({ id, profile, text, expect }: Data) {
   const start = Date.now();
   let verified: { messages: number; orders: number } | undefined;
   let auditMs = 0;
+  const timing = hosted ? { accountMs: 0, turnsMs: [] as number[] } : undefined;
   try {
     const request = async (path: string, data: Data, token = "") => {
       const res = await fetch(url + "/api/" + path, {
@@ -56,6 +57,7 @@ async function evaluate({ id, profile, text, expect }: Data) {
     const { token } = await (
       await request("eval/token", { budget: 500, ...profile })
     ).json();
+    if (timing) timing.accountMs = Date.now() - start;
     const chat = async (text: string, modelTurn = true) => {
       if (live && modelTurn) {
         const before = Date.now();
@@ -63,7 +65,9 @@ async function evaluate({ id, profile, text, expect }: Data) {
         throttleMs += Date.now() - before;
         nextRequest = Date.now() + 10500;
       }
+      const sent = Date.now();
       const raw = await (await request("chat", { thread, text }, token)).text();
+      timing?.turnsMs.push(Date.now() - sent);
       const m = JSON.parse(raw.trim().split("\n").at(-1)!).message;
       if (!m) throw Error("Missing reply");
       modes.push(m.mode);
@@ -211,6 +215,7 @@ async function evaluate({ id, profile, text, expect }: Data) {
     replies,
     ms: Date.now() - start - throttleMs - auditMs,
     verified,
+    timing,
     throttleMs,
     input,
     output,

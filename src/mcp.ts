@@ -3,9 +3,9 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { z } from "zod";
-import { db, dish as menuDish, restaurant } from "./db";
-import { identity, diet } from "./auth";
-import { run } from "./commerce";
+import { dish as menuDish, restaurant } from "./db";
+import { diet } from "./auth";
+import { authorizeRequest } from "./commerce";
 import { specs, names, type Tool } from "./contracts";
 const summary = restaurant.omit({ description: true }).strict();
 // Nonempty codes keep the null branch explicit in the SDK's draft-07 schema.
@@ -98,8 +98,9 @@ export async function serve(req: Request) {
       status: 401,
       headers: { "WWW-Authenticate": "Bearer" },
     });
+  let invoke: Awaited<ReturnType<typeof authorizeRequest>>;
   try {
-    await identity((await db()).query, token);
+    invoke = await authorizeRequest(token);
   } catch {
     return new Response(null, { status: 401 });
   }
@@ -155,7 +156,7 @@ export async function serve(req: Request) {
       },
       async (args) => {
         try {
-          const result = await run(token, name, args);
+          const result = await invoke(name, args);
           return {
             structuredContent: result,
             content: [{ type: "text" as const, text: JSON.stringify(result) }],

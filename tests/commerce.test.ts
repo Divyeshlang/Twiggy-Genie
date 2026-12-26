@@ -1,7 +1,7 @@
 import { beforeAll, expect, it } from "vitest";
 import { db, catalogue } from "../src/db";
 import { account, profile, hash } from "../src/auth";
-import { run, stage } from "../src/commerce";
+import { authorizeRequest, run, stage } from "../src/commerce";
 import { specs } from "../src/contracts";
 const { rs, ds } = catalogue();
 const make = (changes: object = {}) =>
@@ -29,10 +29,18 @@ it("seeds exact counts", async () => {
 });
 it("rejects a revoked token on snapshot reads and locked writes", async () => {
   const token = await make();
+  const read = await authorizeRequest(token);
+  const edit = await authorizeRequest(token);
+  expect(await read("view_cart", {})).toMatchObject({ total: 0 });
   expect(await run(token, "view_cart")).toMatchObject({ total: 0 });
   await (
     await db()
   ).query("delete from twiggy.tokens where digest=$1", [hash(token)]);
+  await expect(authorizeRequest(token)).rejects.toThrow("AUTH_REQUIRED");
+  await expect(read("view_cart", {})).rejects.toThrow("AUTH_REQUIRED");
+  await expect(edit("add_to_cart", { dish_id: "D0001" })).rejects.toThrow(
+    "AUTH_REQUIRED",
+  );
   for (const [name, args] of [
     ["view_cart", {}],
     ["search_restaurants", {}],

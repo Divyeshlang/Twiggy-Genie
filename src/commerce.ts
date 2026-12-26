@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { db, type Dish, type Restaurant, cities } from "./db";
+import { db, type Dish, type Query, type Restaurant, cities } from "./db";
 import { hash, check, allergies, type Profile } from "./auth";
 import { specs, type Tool } from "./contracts";
 
@@ -101,11 +101,45 @@ export function stage(
             ? "ACCEPTED"
             : "PLACED";
 }
-export async function run(
+async function accountState(q: Query, token: string, lock: boolean) {
+  const [state] = await q<State & { id: string }>(
+    "select a.id,a.profile,a.cart," +
+      (lock ? "a.preview" : "null as preview") +
+      " from twiggy.accounts a join twiggy.tokens t on t.owner=a.id where t.digest=$1 and t.expires>now()" +
+      (lock ? " for update of a" : ""),
+    [hash(token)],
+  );
+  check(state, "AUTH_REQUIRED");
+  return state;
+}
+
+// Each stateless MCP POST gets its own authorization snapshot. Consume it
+// once for a read. Mutations always reauthenticate under the account lock.
+export async function authorizeRequest(token: string) {
+  const initial = await accountState((await db()).query, token, false);
+  let used = false;
+  return (name: Tool, args: unknown) => {
+    const snapshot = used ? undefined : initial;
+    used = true;
+    return executeTool(token, name, args, Date.now, snapshot);
+  };
+}
+
+export function run(
   token: string,
   name: Tool,
   args: unknown = {},
   clock = Date.now,
+) {
+  return executeTool(token, name, args, clock);
+}
+
+async function executeTool(
+  token: string,
+  name: Tool,
+  args: unknown,
+  clock: () => number,
+  initial?: State & { id: string },
 ) {
   check(Object.hasOwn(specs, name), "UNKNOWN_TOOL");
   const a = specs[name].parse(args) as Record<string, any>;
@@ -116,12 +150,8 @@ export async function run(
     name === "get_menu";
   const execute: typeof tx = snapshot ? (fn) => fn(query) : tx;
   return execute(async (q) => {
-    const [state] = await q<State & { id: string }>(
-      "select a.id,a.profile,a.cart,a.preview from twiggy.accounts a join twiggy.tokens t on t.owner=a.id where t.digest=$1 and t.expires>now()" +
-        (snapshot ? "" : " for update of a"),
-      [hash(token)],
-    );
-    check(state, "AUTH_REQUIRED");
+    const state =
+      snapshot && initial ? initial : await accountState(q, token, !snapshot);
     const { id: user, profile: p, cart: c, preview } = state,
       now = clock();
     const save = (next: Preview | null = null) =>

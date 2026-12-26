@@ -70,12 +70,11 @@ async function api(req: NextRequest) {
       ["profile", "conversations", "mcp/tokens", "logout"].includes(path)
     )
       return json({ code: "WEB_SESSION_REQUIRED" }, 403);
+    if (path === "chat" && post) return await chat(token, body);
     const d = await db(),
       owner = await identity(d.query, token);
     if (post && path === "logout") {
-      await d.tx((q) =>
-        q("delete from twiggy.tokens where digest=$1", [hash(token)]),
-      );
+      await d.query("delete from twiggy.tokens where digest=$1", [hash(token)]);
       const r = json({ ok: true });
       r.cookies.delete("twiggy");
       return r;
@@ -95,11 +94,9 @@ async function api(req: NextRequest) {
           );
         });
       }
-      const [u] = await d.tx((q) =>
-        q<{ profile: object; email: string }>(
-          "select profile,email from twiggy.accounts where id=$1",
-          [owner],
-        ),
+      const [u] = await d.query<{ profile: object; email: string }>(
+        "select profile,email from twiggy.accounts where id=$1",
+        [owner],
       );
       return json({
         ...u.profile,
@@ -108,24 +105,19 @@ async function api(req: NextRequest) {
       });
     }
     if (path === "mcp/tokens" && post)
-      return json({ token: await d.tx((q) => issue(q, owner)) });
+      return json({ token: await issue(d.query, owner) });
     if (path === "mcp/tokens" && method === "DELETE") {
-      await d.tx((q) =>
-        q("delete from twiggy.tokens where owner=$1 and digest<>$2", [
-          owner,
-          hash(token),
-        ]),
-      );
+      await d.query("delete from twiggy.tokens where owner=$1 and digest<>$2", [
+        owner,
+        hash(token),
+      ]);
       return json({ ok: true });
     }
-    if (path === "chat" && post) return await chat(token, owner, body);
     if (path === "conversations")
       return json(
-        await d.tx((q) =>
-          q(
-            "select thread,body - 'preview' - 'pending' as body from twiggy.messages where owner=$1 order by seq desc limit 100",
-            [owner],
-          ),
+        await d.query(
+          "select thread,body - 'preview' - 'pending' as body from twiggy.messages where owner=$1 order by seq desc limit 100",
+          [owner],
         ),
       );
     const [root, id, action] = path.split("/");

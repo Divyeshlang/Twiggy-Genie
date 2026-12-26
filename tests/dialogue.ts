@@ -26,6 +26,15 @@ export async function checkDialogue(origin: string) {
   ).json();
   const c = await client(token, origin);
   let thread = randomUUID();
+  const revoked = await fetch(origin + "/api/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer invalid",
+    },
+    body: JSON.stringify({ thread, text: "Preview order" }),
+  });
+  assert.equal(revoked.status, 401);
   async function ask(text: string) {
     const raw = await (await post("chat", { thread, text }, token)).text();
     const { message } = JSON.parse(raw.trim().split("\n").at(-1)!);

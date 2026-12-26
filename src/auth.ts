@@ -62,8 +62,10 @@ export const login = z.object({
 const derive = async (password: string, salt: string) =>
   (await promisify(scrypt)(password, salt, 64)) as Buffer;
 export const fresh = () => ({ version: 0, items: {}, limits: {} });
+const newToken = (web: boolean) =>
+  (web ? "web_" : "mcp_") + randomBytes(32).toString("base64url");
 export async function issue(q: Query, id: string, days = 1, web = false) {
-  const token = (web ? "web_" : "mcp_") + randomBytes(32).toString("base64url");
+  const token = newToken(web);
   await q(
     "insert into twiggy.tokens values ($1,$2,now()+$3::int*interval '1 day')",
     [hash(token), id, days],
@@ -78,37 +80,44 @@ export async function account(
   const id = randomUUID(),
     d = await db();
   if (credentials && !p) {
-    const [user] = await d.tx((q) =>
-      q<{ id: string; password: string }>(
-        "select id,password from twiggy.accounts where email=$1",
-        [credentials.email],
-      ),
+    const [user] = await d.query<{ id: string; password: string }>(
+      "select id,password from twiggy.accounts where email=$1",
+      [credentials.email],
     );
     const key = await derive(credentials.password, user?.id || id);
     check(
       user && timingSafeEqual(key, Buffer.from(user.password, "hex")),
       "AUTH_REQUIRED",
     );
-    return d.tx((q) => issue(q, user.id, 7, true));
+    return issue(d.query, user.id, 7, true);
   }
   check(p, "PROFILE_REQUIRED");
   const key = credentials
     ? (await derive(credentials.password, id)).toString("hex")
     : null;
-  return d.tx(async (q) => {
-    const result = await q(
-      "insert into twiggy.accounts(id,email,password,profile,cart) values($1,$2,$3,$4::text::jsonb,$5::text::jsonb) on conflict do nothing returning id",
-      [
-        id,
-        credentials?.email ?? null,
-        key,
-        JSON.stringify(p),
-        JSON.stringify(fresh()),
-      ],
-    );
-    check(result.length, "ACCOUNT_UNAVAILABLE");
-    return issue(q, id, credentials ? 7 : 1, web || !!credentials);
-  });
+  // The token insert consumes only a newly inserted account. Either both
+  // writes succeed or PostgreSQL rolls back the entire statement.
+  const token = newToken(web || !!credentials);
+  const result = await d.query(
+    `with created as (
+        insert into twiggy.accounts(id,email,password,profile,cart)
+        values($1,$2,$3,$4::text::jsonb,$5::text::jsonb)
+        on conflict do nothing returning id
+      )
+      insert into twiggy.tokens(digest,owner,expires)
+      select $6,id,now()+$7::int*interval '1 day' from created returning owner`,
+    [
+      id,
+      credentials?.email ?? null,
+      key,
+      JSON.stringify(p),
+      JSON.stringify(fresh()),
+      hash(token),
+      credentials ? 7 : 1,
+    ],
+  );
+  check(result.length, "ACCOUNT_UNAVAILABLE");
+  return token;
 }
 export async function identity(q: Query, token: string) {
   const [row] = await q<{ owner: string }>(
