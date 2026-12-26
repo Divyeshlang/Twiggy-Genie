@@ -47,3 +47,9 @@ The supplemental scenarios exercise the missing safeguards separately. The offic
 The comparison uses the previous live Supabase run from d4c49e7. All 40 outcomes held. The mean for 35 single-turn cases dropped from 5.28 to 2.71 seconds. Five multi-turn cases averaged 11.82 seconds, down from 18.02. The first account request included a cold start and took 6.09 seconds. Later accounts averaged 284 ms. Across 55 individual chat requests the median was 2.56 seconds and P95 was 3.04 seconds.
 
 Cases 5, 12, 15 and 26 switched between viewing the cart and setting constraints before searching. Restricting the comparison to the other 36 IDs with matching tool sequences, the arithmetic mean fell from 7,002.56 to 3,981.11 ms (43.1%). These two runs include provider and network variability. Inspector overlapped part of the baseline only. This comparison does not establish production capacity or isolate a database-only effect. The six catalogue gaps remain unchanged. No cloud configuration changed. The test project retains synthetic records.
+
+## Preview review | 26 December 2026 | 9c06946
+
+Case 5 failed on both targets. The Pune profile allows INR 400 for ten paneer biryanis. No matching dish fit INR 40 per portion, so the agent asked to review filters and never reached the approval check above INR 2,000. Supabase confirmed zero orders. Keep the miss under the original rubric and preserve the budget guard.
+
+The rate-limit reply lacked a way to continue. The updated UI offers menu browsing and removes a transient duplicate message during cart refresh. [Recovery screenshot](screenshots/recovery-message.png).

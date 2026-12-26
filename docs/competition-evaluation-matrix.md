@@ -1,6 +1,6 @@
 # Competition evaluation matrix
 
-The [private preview](codex-evidence/07-ship.md) passed authenticated HTTP smoke tests. Public judge access and a hosted full benchmark remain unverified.
+The [private preview](codex-evidence/07-ship.md) passed authenticated HTTP smoke tests. [Matched hosted results](preview-comparison.md) show verified coverage against the local 85% baseline. [Browser checks](codex-evidence/04-test.md) cover six widths and recovery from quota exhaustion. Public judge access remains pending.
 
 [Build with Codex stage evidence](codex-challenge.md) · [Twiggy walkthrough](twiggy-walkthrough.md) · [Local audit](pre-deployment.md)
 

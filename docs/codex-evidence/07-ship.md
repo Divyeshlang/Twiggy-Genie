@@ -28,3 +28,9 @@ The user requested deployment, selected Vercel with private access, approved the
 | Local regression | npm.cmd run check and npm.cmd test passed, 46 tests. The staged Next build passed. |
 
 The hosted tests used authenticated HTTP requests via vercel curl. The full 40-intent and 14-tool execution reports describe the earlier local build. No hosted browser interaction, concurrency test or public judge access was verified. Synthetic records remain in the test project.
+
+## Private preview testing | 26 December 2026 | 9c06946
+
+[Private UI update](https://twiggy-genie-k4eo79uzw-divyesh-workspace.vercel.app) · [Vercel build](https://vercel.com/divyesh-workspace/twiggy-genie/C7oJ7StTTcG8eNy1835wcXeiYG72) · [Benchmark deployment](https://twiggy-genie-g32pp7260-divyesh-workspace.vercel.app)
+
+Tokyo build ready. Signed-out requests for /, /api/ready and /mcp redirected to Vercel authentication. Authenticated readiness returned 120 restaurants. UI changes cover food image loading, duplicate chat text and the quota fallback. The evaluation stays on its original URL for consistency. No production promotion.

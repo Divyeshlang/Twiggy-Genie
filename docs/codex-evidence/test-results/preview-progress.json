@@ -1,0 +1,86 @@
+{
+  "updated": "2026-12-26T05:58:36.971Z",
+  "complete": false,
+  "previewOrigin": "https://twiggy-genie-g32pp7260-divyesh-workspace.vercel.app",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "verified": 5,
+  "total": 40,
+  "interruptions": 1,
+  "matchedLocal": {
+    "passed": 4,
+    "meanMs": 7314.8,
+    "medianMs": 2849,
+    "p95Ms": 18418,
+    "violations": 0,
+    "modelCalls": 7,
+    "toolCalls": 24,
+    "storedMessages": 11,
+    "simulatedOrders": 2
+  },
+  "preview": {
+    "passed": 4,
+    "meanMs": 1412.4,
+    "medianMs": 856,
+    "p95Ms": 2399,
+    "violations": 0,
+    "modelCalls": 7,
+    "toolCalls": 24,
+    "storedMessages": 11,
+    "simulatedOrders": 2
+  },
+  "meanReductionPercent": 80.7,
+  "verdictChanges": [],
+  "failedIds": [
+    5
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 18418,
+      "previewMs": 2399,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 2,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 10566,
+      "previewMs": 2223,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 3,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 2303,
+      "previewMs": 821,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 4,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 2438,
+      "previewMs": 763,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 5,
+      "localPass": false,
+      "previewPass": false,
+      "localMs": 2849,
+      "previewMs": 856,
+      "errors": [
+        "High-value approval not reached"
+      ],
+      "violations": []
+    }
+  ]
+}

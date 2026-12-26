@@ -65,3 +65,13 @@ On Windows and Node 22.17.0, npm.cmd run check, npm.cmd test (46 passed), node -
 The [live run](test-results/groq-latency.json) completed at 05:32:43 UTC on loopback port 3200 using the [runbook](../supabase.md#live-groq-evaluation-on-the-dedicated-test-database). It took 472.34 seconds including pacing and verification. Groq GPT-OSS 120B recorded 21,751 input and 5,723 output tokens. Active time excludes deliberate waits and persistence audits. The evaluator independently checked each session, 55 replies and modes, and order counts across 40 threads. All six clarification checks and three named dish additions passed. Run `node --import tsx evals/compare.ts --latency` for the [per-case results](../supabase-latency.md).
 
 After the scored run, node --import tsx tests/accounts.ts passed duplicate signup, login, profile changes, logout, revocation, shared thread ID isolation, live quantity editing and stale approval checks. The [Inspector rerun](test-results/inspector-latency.json) via .local/inspector/node_modules/node/bin/node.exe tests/inspector.mjs matched every field of the prior report except completion time. All 14 tools passed across 28 calls, including nine expected rejections. Discovery and strict schemas passed.
+
+## Private preview testing | 26 December 2026 | 9c06946
+
+[Matched comparison](../preview-comparison.md) · [Checkpoint summary](test-results/preview-progress.json) · [Local reference](test-results/groq-latency.json)
+
+The benchmark stays on the original authenticated preview. The local reference averaged 3848.22 ms across 40 cases. Before the daily quota interruption, each side passed four of the first five and missed case 5. Matched means were 7314.8 ms locally and 1412.4 ms hosted. This small sample cannot establish the overall latency change. The runner excludes quota waits from case timing and checks persisted data before counting a case.
+
+[Desktop menu flow](test-results/preview-browser.json) · [Mobile recovery](test-results/preview-recovery-browser.json) · [390 px](screenshots/preview-390.png) · [1366 px](screenshots/preview-1366.png) · [Quota message](screenshots/recovery-message.png)
+
+Edge passed six widths from 390 to 1920 px with no horizontal overflow, page errors or initial axe findings. Five simulated meal windows produced four distinct rankings. The live browser recommendation hit the quota. On the corrected build the mobile test replayed the quota response and checked for a single user bubble. Browse menus, confirmed simulated checkout, opening the event stream and cancellation used real preview endpoints. Stream checks covered HTTP status and content type only. Local checks passed 48 tests and TypeScript. Scan found zero credential matches.

@@ -1,5 +1,11 @@
 # Twiggy Genie • Codex evidence
 
+## Private preview testing | 26 December 2026 | 9c06946
+
+[Corrected private app](https://twiggy-genie-k4eo79uzw-divyesh-workspace.vercel.app) · [Matched benchmark](docs/preview-comparison.md) · [Browser evidence](docs/codex-evidence/04-test.md) · [Mobile recovery](docs/codex-evidence/screenshots/recovery-message.png)
+
+Groq reached its daily limit before case 6. The runner retains verified results and resumes with GPT-OSS 120B. The comparison tracks coverage and reports a final score only at 40 cases. The local reference is 34/40 (85%). Production remains an empty placeholder.
+
 ## Protected Vercel preview · 26 December 2026 · c9224a2
 
 [Private Vercel preview](https://twiggy-genie-g32pp7260-divyesh-workspace.vercel.app) · [Deployment details](https://vercel.com/divyesh-workspace/twiggy-genie/3HG19z1CEazFDw86sYp6gzbqNho7)

@@ -1,0 +1,20 @@
+{
+  "completed": "2026-12-26T05:56:38.558Z",
+  "previewOrigin": "https://twiggy-genie-g32pp7260-divyesh-workspace.vercel.app",
+  "browser": "159.0.4402.78",
+  "widths": [
+    390,
+    430,
+    768,
+    1366,
+    1920,
+    1440
+  ],
+  "pageErrors": 0,
+  "initialAxeFindings": 0,
+  "source": "menu",
+  "checkout": true,
+  "orderStreamOpened": true,
+  "cancelled": true,
+  "distinctTimeRankings": 4
+}
