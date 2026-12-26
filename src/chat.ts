@@ -233,6 +233,8 @@ type Message = {
   provider?: string;
   model?: string;
   pending?: Pending;
+  group?: { portions: number; remaining: number; spicy: boolean };
+  alternatives?: { names: string[]; portions: number; spicy: boolean };
   cartVersion?: number;
   focus?: string;
 };
@@ -293,7 +295,53 @@ export async function chat(token: string, body: unknown) {
               );
             }
             let i = resolveIntent(s);
-            if (selectedModel() && s !== "preview order") {
+            const group = last?.group;
+            const perPerson =
+              group && /^(?:per (?:person|head|portion)|each)[.!]?$/.test(s);
+            const total =
+              group && /^(?:total|in total|overall|for everyone)[.!]?$/.test(s);
+            const alternatives = last?.alternatives;
+            const pick = alternatives?.names.find(
+              (name, index) =>
+                s === name.toLowerCase() ||
+                [
+                  String(index + 1),
+                  ["first", "second", "third"][index],
+                ].includes(s.replace(/^the |[.!]$/g, "")),
+            );
+            if (group && (perPerson || total)) {
+              const cart = await call("view_cart");
+              if (
+                cart.cart_version !== last.cartVersion ||
+                cart.remaining_budget !== group.remaining
+              )
+                return "Your budget or cart changed. Please repeat the group request.";
+              if (perPerson)
+                return (
+                  "At ₹" +
+                  group.remaining +
+                  " each, " +
+                  group.portions +
+                  " portions would allow ₹" +
+                  (group.remaining * group.portions).toFixed(2) +
+                  " in total. Your cart limit is still ₹" +
+                  cart.budget +
+                  ". Review your budget in your profile before searching again."
+                );
+              // A total budget is not consent to reduce the requested quantity.
+              i = {
+                ...parse(""),
+                quantity: group.portions,
+                spicy: group.spicy,
+              };
+            } else if (pick && alternatives) {
+              i = {
+                ...parse(""),
+                query: pick,
+                quantity: alternatives.portions,
+                spicy: alternatives.spicy,
+              };
+            } else if (selectedModel() && s !== "preview order") {
               send({ activity: "Understanding your request" });
               msg.mode = "model_error";
               const out = await infer(
@@ -354,6 +402,8 @@ export async function chat(token: string, body: unknown) {
             const items = cart.items as Record<string, any>[];
             const priorVersion = cart.cart_version - Number(updated);
             msg.cartVersion = cart.cart_version;
+            if (pick && last.cartVersion !== cart.cart_version)
+              return "Your cart changed. Please request fresh restaurant suggestions.";
             if (resume && pending.version !== priorVersion)
               return "Your cart changed. Which item should I use now?";
             if (i.action === "clarify")
@@ -517,12 +567,15 @@ export async function chat(token: string, body: unknown) {
                   100,
               ),
             };
+            const named = !!pick || /\border\s+from\s+/.test(s);
             const result = await call("search_restaurants", {
               ...filters,
               limit: 20,
             });
             const choices: Record<string, any>[] = [];
             for (const r of result.restaurants) {
+              if (named && r.name.toLowerCase() !== i.query?.toLowerCase())
+                continue;
               if (cart.restaurant && cart.restaurant.id !== r.id) continue;
               const m = await call("get_menu", {
                 restaurant_id: r.id,
@@ -547,6 +600,68 @@ export async function chat(token: string, body: unknown) {
                 ? "at " + cart.restaurant.name
                 : "in your city";
               const portions = i.quantity ?? 1;
+              if (
+                portions > 1 &&
+                cart.remaining_budget > 0 &&
+                !total &&
+                filters.max_price > 0 &&
+                !cart.total &&
+                !/\b(total|each|per person)\b/.test(s)
+              ) {
+                msg.group = {
+                  portions,
+                  remaining: cart.remaining_budget,
+                  spicy: i.spicy,
+                };
+                return (
+                  "I couldn't find a match for " +
+                  portions +
+                  " portions at ₹" +
+                  filters.max_price +
+                  " each. Is ₹" +
+                  cart.remaining_budget +
+                  " the total or per person? Reply “total” or “per person”."
+                );
+              }
+              if (total || (portions > 1 && /\btotal\b/.test(s))) {
+                if (cart.remaining_budget <= 0)
+                  return "There’s no budget left for more portions.";
+                const cheaper = await call("search_restaurants", {
+                  max_price: cart.remaining_budget,
+                  limit: 120,
+                  ...(i.spicy && { min_spice_level: 4 }),
+                });
+                const best = cheaper.restaurants
+                  .filter(
+                    (r: { id: string }) =>
+                      !cart.restaurant || r.id === cart.restaurant.id,
+                  )
+                  .sort(
+                    (a: { min_price: number }, b: { min_price: number }) =>
+                      a.min_price - b.min_price,
+                  )[0];
+                if (!best)
+                  return "No compatible alternatives fit the remaining budget. Would you like to review the budget?";
+                const count = Math.min(
+                  portions,
+                  Math.floor(cart.remaining_budget / best.min_price),
+                );
+                msg.alternatives = {
+                  names: [best.name],
+                  portions: count,
+                  spicy: i.spicy,
+                };
+                return (
+                  "I couldn't find the requested match. " +
+                  best.name +
+                  " has a compatible option at ₹" +
+                  best.min_price +
+                  " each. Reply “first” to see options for " +
+                  count +
+                  (count === 1 ? " portion." : " portions.") +
+                  " Your cart is unchanged."
+                );
+              }
               const reason =
                 "No matching dishes " +
                 scope +
@@ -561,6 +676,35 @@ export async function chat(token: string, body: unknown) {
                 max_price: filters.max_price,
                 ...(i.spicy && { min_spice_level: 4 }),
               });
+              if (named) {
+                const names: string[] = other.restaurants
+                  .filter(
+                    (r: { id: string; name: string }) =>
+                      (!cart.restaurant || r.id === cart.restaurant.id) &&
+                      r.name.toLowerCase() !== i.query?.toLowerCase(),
+                  )
+                  .slice(0, 3)
+                  .map((r: { name: string }) => r.name);
+                const missing =
+                  "I couldn't find an available match for " +
+                  i.query +
+                  " " +
+                  scope +
+                  " with your current restrictions.";
+                if (!names.length)
+                  return (
+                    missing + " Would you like to check the restaurant name?"
+                  );
+                msg.alternatives = { names, portions, spicy: i.spicy };
+                return (
+                  missing +
+                  " These restaurants have options matching your filters, including listed allergens. " +
+                  names
+                    .map((name, n) => String(n + 1) + ". " + name)
+                    .join(" · ") +
+                  ". Reply with a number to see a menu. No items added."
+                );
+              }
               const cuisines = [
                 ...new Set(
                   other.restaurants
