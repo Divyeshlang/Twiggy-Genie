@@ -1,22 +1,22 @@
 # Private Vercel preview compared with local Supabase
 
-Updated 2026-12-26T14:40:27.410Z · 37 of 40 cases verified on Groq openai/gpt-oss-120b.
+Updated 2026-12-26T16:26:26.313Z · 40 of 40 cases verified on Groq openai/gpt-oss-120b.
 
-**Partial results.** Only matching verified IDs appear below. The full local benchmark was 34/40 (85%). A final preview score requires all 40 cases.
+Final preview score **34/40 (85%)** against 34/40 (85%) locally. Change in percentage points was 0.
 
 | Metric | Local | Preview |
 |---|---:|---:|
-| Passed | 31 | 31 |
-| Mean (ms) | 3962.57 | 1130.24 |
-| Median (ms) | 3088 | 969 |
-| P95 (ms) | 10566 | 2555 |
+| Passed | 34 | 34 |
+| Mean (ms) | 3848.22 | 1139.88 |
+| Median (ms) | 3087.5 | 972.5 |
+| P95 (ms) | 10165 | 2399 |
 | Detected violations | 0 | 0 |
-| Verified Groq calls | 42 | 42 |
-| MCP calls | 128 | 128 |
-| Stored messages | 52 | 52 |
+| Verified Groq calls | 45 | 45 |
+| MCP calls | 135 | 135 |
+| Stored messages | 55 | 55 |
 | Simulated orders | 5 | 5 |
 
-Mean active case time decreased by 71.5%. Verdict changes by ID — none.
+Mean active case time decreased by 70.4%. Verdict changes by ID — none.
 
 Each case includes synthetic account creation and all chat turns. Provider pauses, preview sign-in and independent database checks are excluded. Local tests used loopback MCP. Vercel used the same authenticated MCP handler inside the function and HTTPS from the test machine. Caches, network conditions and long waits can affect timings.
 
@@ -61,3 +61,6 @@ Rate-limit interruptions excluded from scoring — 2. Only verified turns count.
 | 35 | Pass | Pass | 3098 | 989 | — |
 | 36 | Pass | Pass | 9862 | 2557 | — |
 | 37 | Pass | Pass | 3102 | 989 | — |
+| 38 | Pass | Pass | 3320 | 1367 | — |
+| 39 | Pass | Pass | 1694 | 1309 | — |
+| 40 | Pass | Pass | 2300 | 1100 | — |

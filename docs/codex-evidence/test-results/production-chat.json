@@ -1,0 +1,28 @@
+{
+  "completed": "2026-12-26T16:26:48.361Z",
+  "productionOrigin": "https://twiggy-genie-eight-iota.vercel.app",
+  "browser": "159.0.4402.78",
+  "widths": [
+    390,
+    430,
+    768,
+    1366,
+    1920,
+    1440
+  ],
+  "pageErrors": 0,
+  "initialAxeFindings": 0,
+  "source": "chat",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "inference": {
+    "inputTokens": 479,
+    "outputTokens": 143,
+    "recommendations": 3,
+    "rendered": true
+  },
+  "checkout": true,
+  "orderStreamOpened": true,
+  "cancelled": true,
+  "distinctTimeRankings": 4
+}

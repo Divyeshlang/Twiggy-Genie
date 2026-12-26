@@ -46,3 +46,7 @@ An intermediate deployment timed out at mobile recovery. The staging copy lacked
 [Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) · [Deployment](https://vercel.com/divyesh-workspace/twiggy-genie/DYMsCXaTs66zb3fDk852KKzM5mX9) · [Readiness](test-results/production-readiness.json) · [Edge](test-results/production-menu.json)
 
 Public deployment authorized by the user. Verified the staging source against the tested workspace, created sensitive Production-only GROQ_API_KEY and DATABASE_URL entries, and ran vercel deploy --prod against divyesh-workspace/twiggy-genie. Tokyo build READY. The public alias returned HTTP 200 without Vercel credentials. Production uses the same restricted Supabase database and Groq allowance as Preview. Browser menu checkout and cancellation passed. A live production model response remains unverified at launch. Orders are simulated.
+
+## Final benchmark and live production checks | 26 December 2026
+
+The public build returned three live Groq recommendations in Edge. Separate production conversations verified group budget clarification and restaurant selection. These checks do not rescore the earlier preview. [Browser result](test-results/production-chat.json) · [Conversation results](test-results/production-clarifications.json). The quota follow-up was removed after completion. No production changes were needed.

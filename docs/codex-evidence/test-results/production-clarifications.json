@@ -1,0 +1,42 @@
+{
+  "origin": "https://twiggy-genie-eight-iota.vercel.app",
+  "checked": "2026-12-26T16:27:12.895Z",
+  "scope": "Separate production conversation checks, outside official scoring",
+  "checks": [
+    {
+      "id": 5,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "inputTokens": 487,
+      "outputTokens": 106,
+      "reply": "I couldn't find a match for 10 portions at ₹40 each. Is ₹400 the total or per person? Reply “total” or “per person”.",
+      "followup": "At ₹400 each, 10 portions would allow ₹4000.00 in total. Your cart limit is still ₹400. Review your budget in your profile before searching again.",
+      "followupChoices": 0,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "view_cart"
+      ],
+      "passed": true
+    },
+    {
+      "id": 6,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "inputTokens": 486,
+      "outputTokens": 163,
+      "reply": "I couldn't find an available match for spice house 7 in your city with your current restrictions. These restaurants have options matching your filters, including listed allergens. 1. Chaat Hub 1 · 2. Biryani Express 31 · 3. Tadka Cafe 73. Reply with a number to see a menu. No items added.",
+      "followup": "Here are matching dishes. Prices and delivery estimates come from the menu.",
+      "followupChoices": 3,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "passed": true
+    }
+  ]
+}

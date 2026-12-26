@@ -1,5 +1,9 @@
 # Feature status · 26 December 2026
 
+## Final benchmark and live production checks | 26 December 2026
+
+All 40 official intents were verified on the original protected preview. Both runs passed 34/40 (85%), with identical verdicts and zero detected violations. Mean active time fell from 3,848.22 to 1,139.88 ms (70.4%). The public build returned three live Groq recommendations in Edge. Separate production conversations verified group budget clarification and restaurant selection. These checks do not rescore the earlier preview. [Evidence](codex-evidence/04-test.md).
+
 [Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) launched publicly on 26 December 2026. Production menu checkout and cancellation passed. [Launch checks](codex-evidence/07-ship.md) supersede earlier private-only status.
 
 26 December | f83be05 | Group budgets and alternative restaurant selection passed local conversation tests. [Preview evidence](codex-evidence/07-ship.md).

@@ -106,6 +106,14 @@ async function run() {
       "Initial screen accessibility violations",
     );
     let provider: string | undefined, model: string | undefined;
+    let inference:
+      | {
+          inputTokens: number;
+          outputTokens: number;
+          recommendations: number;
+          rendered: boolean;
+        }
+      | undefined;
     if (recovery) {
       stage = "mobile quota recovery";
       await page.setViewportSize({ width: 390, height: 844 });
@@ -152,12 +160,30 @@ async function run() {
       const reply = JSON.parse(
         (await (await chat).text()).trim().split("\n").at(-1)!,
       ).message;
-      if (preview || production)
+      if (preview || production) {
+        if (reply?.reply?.includes("MODEL RATE LIMITED"))
+          stage = "Groq rate limit";
         assert.ok(
           reply.provider === "groq" &&
+            reply.model === "openai/gpt-oss-120b" &&
+            reply.mode === "model" &&
             reply.usage.inputTokens > 0 &&
+            reply.usage.outputTokens > 0 &&
             reply.choices.length,
         );
+        stage = "rendering live recommendation";
+        await page
+          .getByText(reply.choices[0].name, { exact: true })
+          .first()
+          .waitFor();
+        inference = {
+          inputTokens: reply.usage.inputTokens,
+          outputTokens: reply.usage.outputTokens,
+          recommendations: reply.choices.length,
+          rendered: true,
+        };
+        console.log("Verified live recommendation", reply.model, inference);
+      }
       provider = reply.provider;
       model = reply.model;
     }
@@ -236,6 +262,7 @@ async function run() {
                 : "chat",
             provider,
             model,
+            inference,
             checkout: true,
             orderStreamOpened: true,
             cancelled: true,

@@ -1,5 +1,15 @@
 # Twiggy Genie • Codex evidence
 
+## Final benchmark and live production checks | 26 December 2026
+
+All 40 official intents were verified on the original protected preview. Both runs passed 34/40 (85%), with identical verdicts and zero detected violations. Mean active time fell from 3,848.22 to 1,139.88 ms (70.4%).
+
+The public build returned three live Groq recommendations in Edge. Separate production conversations verified group budget clarification and restaurant selection. These checks do not rescore the earlier preview.
+
+[All 40 results](docs/preview-comparison.md) · [Verified counts](docs/codex-evidence/test-results/preview-progress.json) · [Production browser](docs/codex-evidence/test-results/production-chat.json) · [Conversation checks](docs/codex-evidence/test-results/production-clarifications.json)
+
+Earlier entries below record the status at each milestone.
+
 ## Public production | 26 December 2026
 
 [Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) · [Build](https://vercel.com/divyesh-workspace/twiggy-genie/DYMsCXaTs66zb3fDk852KKzM5mX9) · [Public readiness](docs/codex-evidence/test-results/production-readiness.json) · [Browser checks](docs/codex-evidence/test-results/production-menu.json) · [Original preview benchmark](docs/preview-comparison.md)
