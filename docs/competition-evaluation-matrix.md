@@ -1,5 +1,7 @@
 # Competition evaluation matrix
 
+Public judge access verified on 26 December 2026 at [Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app). [Production browser evidence](codex-evidence/test-results/production-menu.json). The original preview benchmark measures an earlier build. Public accessibility does not imply submission to either competition.
+
 26 December | f83be05 | IDs 5 and 6 retain their original verdicts. Separate local tests cover group affordability, explicit restaurant selection and filtering at a restaurant containing hostile text. [Test scope](codex-evidence/04-test.md).
 
 The [private preview](codex-evidence/07-ship.md) passed authenticated HTTP smoke tests. [Matched hosted results](preview-comparison.md) show verified coverage against the local 85% baseline. [Browser checks](codex-evidence/04-test.md) cover six widths and recovery from quota exhaustion. Public judge access remains pending.

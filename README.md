@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+[Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) is live on Vercel. Orders are simulated. [Production checks](docs/codex-evidence/07-ship.md).
+
 A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. The default experience uses a limited guided parser. Groq intent extraction passed local testing. The optional OpenAI adapter remains unverified.
 
 [Local release audit](docs/pre-deployment.md) · [Feature status](docs/feature-status.md) · [Codex challenge](docs/codex-challenge.md) · [Twiggy walkthrough](docs/twiggy-walkthrough.md)

@@ -1,5 +1,11 @@
 # Twiggy Genie • Codex evidence
 
+## Public production | 26 December 2026
+
+[Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) · [Build](https://vercel.com/divyesh-workspace/twiggy-genie/DYMsCXaTs66zb3fDk852KKzM5mX9) · [Public readiness](docs/codex-evidence/test-results/production-readiness.json) · [Browser checks](docs/codex-evidence/test-results/production-menu.json) · [Original preview benchmark](docs/preview-comparison.md)
+
+Production runs the corrected source from f83be05. Supabase returned 120 restaurants. The guest profile reported AI enabled. The production menu flow passed through checkout and cancellation. Live production inference was deferred at launch because Groq rate-limited the benchmark. Earlier private-only statements below describe previous releases.
+
 ## Group orders and restaurant fallback | 26 December 2026 | f83be05
 
 [Protected build](https://twiggy-genie-umwimzo2r-divyesh-workspace.vercel.app) · [Regression tests](tests/recovery.test.ts) · [Original benchmark](docs/preview-comparison.md)

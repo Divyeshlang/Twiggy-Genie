@@ -79,3 +79,9 @@ Edge passed six widths from 390 to 1920 px with no horizontal overflow, page err
 ## Group orders and restaurant fallback | 26 December 2026 | f83be05
 
 npm test passed 52 tests across 6 files. npm run check passed. The new tests use in-memory PostgreSQL with the MCP client replaced by a local commerce adapter. They check that a per-person answer cannot raise the budget, that a smaller quantity needs approval, and that alternatives respect peanut exclusions. R007 exercises a real hostile description separately from the absent requested venue. No official scores were changed. The live run stopped after case 7 with a generic hosted error and resumed from its checkpoint. The original cause was not logged.
+
+## Public production | 26 December 2026
+
+Production passed npm run check locally and node --import tsx tests/browser.ts --production --browse in Edge. [Six widths](test-results/production-menu.json) · [Mobile](screenshots/production-390.png) · [Desktop](screenshots/production-1366.png). The menu test bypassed inference. Production guest creation succeeded, profile access without a session returned 401, MCP GET returned 405 and unauthenticated MCP POST returned 401. Initial command-line probes stalled, so the checks were repeated with Node fetch and a separate browser run.
+
+At launch, 31 of 37 verified preview cases passed. Matched local and preview verdicts agreed, with zero detected violations. Cases 15 and 29 lacked a qualifying chicken biryani for two. Cases 20 and 34 lacked a qualifying vegetarian dessert under INR 150 with the tree nut exclusion. The remaining misses were 5 and 6. Case 38 hit a provider limit and was queued for retry. [Current matched results](../preview-comparison.md).

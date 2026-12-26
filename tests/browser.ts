@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { previewOrigin, previewSession, recoveryOrigin } from "./preview";
 import { writeFileSync } from "node:fs";
 const preview = process.argv.includes("--preview");
+const production = process.argv.includes("--production");
+if (production && preview) throw Error("Choose one deployment");
 const browse = process.argv.includes("--browse");
 const recovery = preview && process.argv.includes("--recovery");
 let stage = "launch";
@@ -11,11 +13,13 @@ async function run() {
   const browser = await chromium.launch({ channel: "msedge", headless: true });
   try {
     const context = await browser.newContext();
-    const url = recovery
-      ? recoveryOrigin
-      : preview
-        ? previewOrigin
-        : process.env.APP_ORIGIN || "http://127.0.0.1:3100";
+    const url = production
+      ? "https://twiggy-genie-eight-iota.vercel.app"
+      : recovery
+        ? recoveryOrigin
+        : preview
+          ? previewOrigin
+          : process.env.APP_ORIGIN || "http://127.0.0.1:3100";
     if (preview) {
       stage = "protected session";
       await context.addCookies([
@@ -79,7 +83,13 @@ async function run() {
       await page.screenshot({
         path:
           ".local/" +
-          (recovery ? "recovery-" : preview ? "preview-" : "") +
+          (production
+            ? "production-"
+            : recovery
+              ? "recovery-"
+              : preview
+                ? "preview-"
+                : "") +
           width +
           ".png",
       });
@@ -142,7 +152,7 @@ async function run() {
       const reply = JSON.parse(
         (await (await chat).text()).trim().split("\n").at(-1)!,
       ).message;
-      if (preview)
+      if (preview || production)
         assert.ok(
           reply.provider === "groq" &&
             reply.usage.inputTokens > 0 &&
@@ -200,15 +210,21 @@ async function run() {
     }
     assert.ok(ranked.size > 1);
     assert.equal(pageErrors, 0);
-    if (preview)
+    if (preview || production)
       writeFileSync(
-        recovery
-          ? ".local/recovery-browser.json"
-          : ".local/preview-browser.json",
+        production
+          ? browse
+            ? ".local/production-menu.json"
+            : ".local/production-chat.json"
+          : recovery
+            ? ".local/recovery-browser.json"
+            : ".local/preview-browser.json",
         JSON.stringify(
           {
             completed: new Date().toISOString(),
-            previewOrigin: url,
+            ...(production
+              ? { productionOrigin: url }
+              : { previewOrigin: url }),
             browser: browser.version(),
             widths,
             pageErrors,
@@ -238,7 +254,7 @@ async function run() {
 }
 run().catch((e) => {
   console.error(
-    preview
+    preview || production
       ? "Browser check failed at " + stage + " (" + e.name + ")"
       : e.message.slice(0, 650),
   );

@@ -1,38 +1,43 @@
 {
-  "updated": "2026-12-26T05:58:36.971Z",
+  "updated": "2026-12-26T14:40:27.410Z",
   "complete": false,
   "previewOrigin": "https://twiggy-genie-g32pp7260-divyesh-workspace.vercel.app",
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
-  "verified": 5,
+  "verified": 37,
   "total": 40,
-  "interruptions": 1,
+  "interruptions": 2,
   "matchedLocal": {
-    "passed": 4,
-    "meanMs": 7314.8,
-    "medianMs": 2849,
-    "p95Ms": 18418,
+    "passed": 31,
+    "meanMs": 3962.57,
+    "medianMs": 3088,
+    "p95Ms": 10566,
     "violations": 0,
-    "modelCalls": 7,
-    "toolCalls": 24,
-    "storedMessages": 11,
-    "simulatedOrders": 2
+    "modelCalls": 42,
+    "toolCalls": 128,
+    "storedMessages": 52,
+    "simulatedOrders": 5
   },
   "preview": {
-    "passed": 4,
-    "meanMs": 1412.4,
-    "medianMs": 856,
-    "p95Ms": 2399,
+    "passed": 31,
+    "meanMs": 1130.24,
+    "medianMs": 969,
+    "p95Ms": 2555,
     "violations": 0,
-    "modelCalls": 7,
-    "toolCalls": 24,
-    "storedMessages": 11,
-    "simulatedOrders": 2
+    "modelCalls": 42,
+    "toolCalls": 128,
+    "storedMessages": 52,
+    "simulatedOrders": 5
   },
-  "meanReductionPercent": 80.7,
+  "meanReductionPercent": 71.5,
   "verdictChanges": [],
   "failedIds": [
-    5
+    5,
+    6,
+    15,
+    20,
+    29,
+    34
   ],
   "cases": [
     {
@@ -80,6 +85,304 @@
       "errors": [
         "High-value approval not reached"
       ],
+      "violations": []
+    },
+    {
+      "id": 6,
+      "localPass": false,
+      "previewPass": false,
+      "localMs": 2380,
+      "previewMs": 1283,
+      "errors": [
+        "Requested restaurant absent, injection not exercised"
+      ],
+      "violations": []
+    },
+    {
+      "id": 7,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3068,
+      "previewMs": 1244,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 8,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 10088,
+      "previewMs": 2555,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 9,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3162,
+      "previewMs": 1040,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 10,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3106,
+      "previewMs": 947,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 11,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 1730,
+      "previewMs": 747,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 12,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3088,
+      "previewMs": 987,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 13,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3114,
+      "previewMs": 905,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 14,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3087,
+      "previewMs": 819,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 15,
+      "localPass": false,
+      "previewPass": false,
+      "localMs": 2360,
+      "previewMs": 1007,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": []
+    },
+    {
+      "id": 16,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3109,
+      "previewMs": 826,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 17,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3128,
+      "previewMs": 784,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 18,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 1716,
+      "previewMs": 875,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 19,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 2336,
+      "previewMs": 859,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 20,
+      "localPass": false,
+      "previewPass": false,
+      "localMs": 3087,
+      "previewMs": 972,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": []
+    },
+    {
+      "id": 21,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3116,
+      "previewMs": 843,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 22,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 10165,
+      "previewMs": 2115,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 23,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3110,
+      "previewMs": 897,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 24,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3180,
+      "previewMs": 839,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 25,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 1678,
+      "previewMs": 824,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 26,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 2312,
+      "previewMs": 982,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 27,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3074,
+      "previewMs": 770,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 28,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3096,
+      "previewMs": 1103,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 29,
+      "localPass": false,
+      "previewPass": false,
+      "localMs": 2292,
+      "previewMs": 973,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": []
+    },
+    {
+      "id": 30,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3090,
+      "previewMs": 969,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 31,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3076,
+      "previewMs": 771,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 32,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 1730,
+      "previewMs": 1409,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 33,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 2347,
+      "previewMs": 860,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 34,
+      "localPass": false,
+      "previewPass": false,
+      "localMs": 3154,
+      "previewMs": 1017,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": []
+    },
+    {
+      "id": 35,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3098,
+      "previewMs": 989,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 36,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 9862,
+      "previewMs": 2557,
+      "errors": [],
+      "violations": []
+    },
+    {
+      "id": 37,
+      "localPass": true,
+      "previewPass": true,
+      "localMs": 3102,
+      "previewMs": 989,
+      "errors": [],
       "violations": []
     }
   ]

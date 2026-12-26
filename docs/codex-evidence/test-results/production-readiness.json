@@ -1,0 +1,12 @@
+{
+  "origin": "https://twiggy-genie-eight-iota.vercel.app",
+  "checked": "2026-12-26T14:42:32.986Z",
+  "/": 200,
+  "/api/health": 200,
+  "/api/ready": 200,
+  "restaurants": 120,
+  "/api/profile": 401,
+  "/mcp": 405,
+  "guest": 200,
+  "aiConfigured": true
+}

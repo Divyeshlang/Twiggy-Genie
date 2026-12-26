@@ -1,5 +1,7 @@
 # Feature status · 26 December 2026
 
+[Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) launched publicly on 26 December 2026. Production menu checkout and cancellation passed. [Launch checks](codex-evidence/07-ship.md) supersede earlier private-only status.
+
 26 December | f83be05 | Group budgets and alternative restaurant selection passed local conversation tests. [Preview evidence](codex-evidence/07-ship.md).
 
 [Preview test coverage](preview-comparison.md) updates after each verified case. Mobile recovery, menu checkout and cancellation passed on the [updated private build](https://twiggy-genie-k4eo79uzw-divyesh-workspace.vercel.app). The quota response was replayed. See [browser evidence](codex-evidence/04-test.md).

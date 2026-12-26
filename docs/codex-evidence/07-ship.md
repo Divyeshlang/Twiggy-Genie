@@ -40,3 +40,9 @@ Tokyo build ready. Signed-out requests for /, /api/ready and /mcp redirected to 
 [Private preview](https://twiggy-genie-umwimzo2r-divyesh-workspace.vercel.app) · [Build](https://vercel.com/divyesh-workspace/twiggy-genie/GXsaKjTN3x73PLkRwgZvsP8K5595) · [Edge results](test-results/group-preview-browser.json)
 
 An intermediate deployment timed out at mobile recovery. The staging copy lacked the latest layout.tsx and page.tsx. After synchronizing both, a full src comparison returned no differences. The replacement build reached READY in Tokyo. Vercel sign-in protected /, /api/ready and /mcp. Authenticated readiness returned 120 restaurants. The browser test replayed the rate limit, then used real menu, checkout, order stream and cancellation endpoints. All six viewport checks passed. Production unchanged.
+
+## Public production | 26 December 2026
+
+[Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) · [Deployment](https://vercel.com/divyesh-workspace/twiggy-genie/DYMsCXaTs66zb3fDk852KKzM5mX9) · [Readiness](test-results/production-readiness.json) · [Edge](test-results/production-menu.json)
+
+Public deployment authorized by the user. Verified the staging source against the tested workspace, created sensitive Production-only GROQ_API_KEY and DATABASE_URL entries, and ran vercel deploy --prod against divyesh-workspace/twiggy-genie. Tokyo build READY. The public alias returned HTTP 200 without Vercel credentials. Production uses the same restricted Supabase database and Groq allowance as Preview. Browser menu checkout and cancellation passed. A live production model response remains unverified at launch. Orders are simulated.

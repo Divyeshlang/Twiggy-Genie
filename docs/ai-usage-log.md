@@ -29,3 +29,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-26 | 9c06946 | Codex added protected browser tests and checkpointed evaluation, removed a duplicate pending message and added menu access after quota limits. Groq openai/gpt-oss-120b completed the first five cases before the daily limit interrupted case 6. No substitute model. [Progress](preview-comparison.md).
 
 2026-12-26 | f83be05 | After approval to address intents 5 and 6, Codex changed src/chat.ts and added tests/recovery.test.ts. The isolated tests use guided parsing and real local commerce via a test adapter. No live model calls in those tests. The unchanged GPT-OSS 120B benchmark resumed at case 8 after a hosted failure.
+
+2026-12-26 | User authorized public Vercel deployment with Groq and Supabase. Codex configured sensitive Production variables, deployed source f83be05, verified public access and added a production option to tests/browser.ts. No credentials recorded. The original preview benchmark resumed at case 32 and reached 37 before another Groq rate limit.
