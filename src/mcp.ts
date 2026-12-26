@@ -179,12 +179,29 @@ export async function serve(req: Request) {
 }
 export async function client(
   token: string,
-  origin = process.env.APP_ORIGIN || "http://localhost:3000",
+  origin = process.env.APP_ORIGIN ||
+    (process.env.TWIGGY_HOSTED === "1"
+      ? "https://twiggy.internal.invalid"
+      : "http://localhost:3000"),
 ) {
   const c = new Client(info);
   await c.connect(
     new StreamableHTTPClientTransport(new URL("/mcp", origin), {
       requestInit: { headers: { Authorization: "Bearer " + token } },
+      // A private preview's outer sign-in session belongs to the browser.
+      // Dispatch internal HTTP requests directly to the same MCP handler.
+      // No Vercel cookies or privileged headers need to be forwarded.
+      ...(process.env.TWIGGY_HOSTED === "1" && {
+        fetch: async (url: string | URL, init?: RequestInit) => {
+          const request = new Request(url, init);
+          if (
+            new URL(request.url).pathname !== "/mcp" ||
+            request.method !== "POST"
+          )
+            return new Response(null, { status: 405 });
+          return serve(request);
+        },
+      }),
     }),
   );
   return {

@@ -1,0 +1,14 @@
+.env*
+.local
+.git
+.next
+node_modules
+data
+docs
+db
+evals
+tests
+scripts
+*.log
+*.md
+*.tsbuildinfo

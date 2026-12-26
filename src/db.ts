@@ -80,8 +80,10 @@ async function connect() {
   const isolated = process.env.TWIGGY_EVAL_LOCAL === "1";
   const url =
     process.env.VITEST || isolated ? undefined : process.env.DATABASE_URL;
-  if (!url) mkdirSync(".local", { recursive: true });
   const hosted = url && supabaseTarget(url);
+  if (process.env.TWIGGY_HOSTED === "1" && !hosted)
+    throw Error("HOSTED_SUPABASE_REQUIRED");
+  if (!url) mkdirSync(".local", { recursive: true });
   const pg = url
     ? postgres(url, hosted ? secureOptions(hosted) : { prepare: false, max: 4 })
     : null;

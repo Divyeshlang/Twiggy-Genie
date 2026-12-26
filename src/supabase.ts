@@ -85,7 +85,10 @@ export function supabaseTarget(raw: string, setup = false) {
 }
 
 export function secureOptions(target: URL) {
-  const cert = process.env.SUPABASE_CA_FILE;
+  const cert =
+    process.env.TWIGGY_HOSTED === "1"
+      ? "certs/supabase.crt"
+      : process.env.SUPABASE_CA_FILE;
   return {
     prepare: false,
     max: 3,
