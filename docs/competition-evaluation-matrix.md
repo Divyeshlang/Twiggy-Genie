@@ -1,5 +1,9 @@
 # Competition evaluation matrix
 
+## Public benchmark | 27 December 2026 | application 7b36548
+
+The [production comparison](production-comparison.md) pairs verified IDs with the 36/40 local GPT-OSS 120B baseline. Public requests use fresh guest profiles. Supabase checks cover stored reply text, modes and simulated order counts. The report marks partial results until all 40 IDs are verified.
+
 [Production verification](codex-evidence/07-ship.md) on 27 December 2026 covered the two improved recommendations and a separate browser checkout.
 
 ## Related dish recommendations | 27 December 2026 | 7b36548

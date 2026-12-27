@@ -6,6 +6,7 @@ import { previewOrigin } from "../tests/preview";
 // The dashboard is derived only from verified, completed cases. No request
 // headers, tokens, raw model replies, or checkout IDs enter the progress log.
 const dir = "docs/codex-evidence/test-results/";
+export const productionOrigin = "https://twiggy-genie-eight-iota.vercel.app";
 export const progressFile = ".local/preview-progress.json";
 export const intervalMs = 870_000; // reported 864 seconds plus a small margin
 type Row = {
@@ -59,11 +60,25 @@ export function reportProgress(
   rows: Row[],
   updated: string,
   interruptions: number,
+  production = false,
 ) {
   validateRows(rows);
-  const base: Row[] = JSON.parse(
-    readFileSync(dir + "groq-latency.json", "utf8"),
-  ).rows.slice(0, rows.length);
+  const target = production ? "Production" : "Preview";
+  const slug = target.toLowerCase();
+  const reference: Row[] = JSON.parse(
+    readFileSync(
+      dir + (production ? "groq-alternatives.json" : "groq-latency.json"),
+      "utf8",
+    ),
+  ).rows;
+  assert.equal(reference.length, 40);
+  const baseline = reference.filter((r) => r.passed).length;
+  assert.equal(baseline, production ? 36 : 34);
+  const base = reference.slice(0, rows.length);
+  assert.deepEqual(
+    base.map((r) => r.id),
+    rows.map((r) => r.id),
+  );
   const stats = (r: Row[]) => {
     const times = r.map((x) => x.ms).sort((a, b) => a - b);
     const n = r.length;
@@ -75,8 +90,17 @@ export function reportProgress(
       violations: r.flatMap((x) => x.violations).length,
       modelCalls: r.flatMap((x) => x.invocations).length,
       toolCalls: r.flatMap((x) => x.calls).length,
-      storedMessages: r.reduce((a, x) => a + x.verified!.messages, 0),
-      simulatedOrders: r.reduce((a, x) => a + x.verified!.orders, 0),
+      storedMessages: r.reduce(
+        (a, x) => a + (x.verified?.messages ?? x.replies.length),
+        0,
+      ),
+      simulatedOrders: r.reduce(
+        (a, x) =>
+          a +
+          (x.verified?.orders ??
+            x.replies.filter((t) => t.startsWith("Order placed")).length),
+        0,
+      ),
     };
   };
   const local = stats(base),
@@ -86,14 +110,14 @@ export function reportProgress(
   const report = {
     updated,
     complete,
-    previewOrigin,
+    ...(production ? { productionOrigin } : { previewOrigin }),
     provider: "groq",
     model: groqModel,
     verified: rows.length,
     total: 40,
     interruptions,
     matchedLocal: local,
-    preview: remote,
+    [slug]: remote,
     meanReductionPercent: pct(local.meanMs, remote.meanMs),
     verdictChanges: rows
       .filter((r, i) => r.passed !== base[i].passed)
@@ -109,7 +133,19 @@ export function reportProgress(
       violations: r.violations,
     })),
   };
-  saveJson(dir + "preview-progress.json", report);
+  saveJson(
+    dir + slug + "-progress.json",
+    production
+      ? {
+          ...report,
+          cases: report.cases.map(({ previewPass, previewMs, ...entry }) => ({
+            ...entry,
+            productionPass: previewPass,
+            productionMs: previewMs,
+          })),
+        }
+      : report,
+  );
   const labels: Record<keyof typeof local, string> = {
     passed: "Passed",
     meanMs: "Mean (ms)",
@@ -118,11 +154,13 @@ export function reportProgress(
     violations: "Detected violations",
     modelCalls: "Verified Groq calls",
     toolCalls: "MCP calls",
-    storedMessages: "Stored messages",
+    storedMessages: production ? "Replies" : "Stored messages",
     simulatedOrders: "Simulated orders",
   };
   const lines = [
-    "# Private Vercel preview compared with local Supabase",
+    production
+      ? "# Public Vercel production and Supabase compared with local PGlite"
+      : "# Private Vercel preview compared with local Supabase",
     "",
     "Updated " +
       updated +
@@ -133,16 +171,28 @@ export function reportProgress(
       ".",
     "",
     complete
-      ? "Final preview score **" +
+      ? "Final " +
+        slug +
+        " score **" +
         remote.passed +
         "/40 (" +
         remote.passed * 2.5 +
-        "%)** against 34/40 (85%) locally. Change in percentage points was " +
-        (remote.passed - 34) * 2.5 +
+        "%)** against " +
+        baseline +
+        "/40 (" +
+        baseline * 2.5 +
+        "%) locally. Change in percentage points was " +
+        (remote.passed - baseline) * 2.5 +
         "."
-      : "**Partial results.** Only matching verified IDs appear below. The full local benchmark was 34/40 (85%). A final preview score requires all 40 cases.",
+      : "**Partial results.** Only matching verified IDs appear below. The full local benchmark was " +
+        baseline +
+        "/40 (" +
+        baseline * 2.5 +
+        "%). A final " +
+        slug +
+        " score requires all 40 cases.",
     "",
-    "| Metric | Local | Preview |",
+    "| Metric | Local | " + target + " |",
     "|---|---:|---:|",
     ...Object.keys(local).map(
       (k) =>
@@ -163,13 +213,15 @@ export function reportProgress(
       (report.verdictChanges.join(", ") || "none") +
       ".",
     "",
-    "Each case includes synthetic account creation and all chat turns. Provider pauses, preview sign-in and independent database checks are excluded. Local tests used loopback MCP. Vercel used the same authenticated MCP handler inside the function and HTTPS from the test machine. Caches, network conditions and long waits can affect timings.",
+    production
+      ? "Timings cover account creation and all chat turns. Deliberate pauses and independent Supabase checks are excluded. Local used PGlite and loopback MCP. Public used HTTPS, Supabase and in-function MCP. Replies and simulated orders are independently verified only on production. The timing difference includes network and database changes."
+      : "Each case includes synthetic account creation and all chat turns. Provider pauses, preview sign-in and independent database checks are excluded. Local tests used loopback MCP. Vercel used the same authenticated MCP handler inside the function and HTTPS from the test machine. Caches, network conditions and long waits can affect timings.",
     "",
     "Rate-limit interruptions excluded from scoring — " +
       interruptions +
       ". Only verified turns count. The runner checks stored replies, modes and order counts in Supabase.",
     "",
-    "| ID | Local | Preview | Local ms | Preview ms | Findings |",
+    "| ID | Local | " + target + " | Local ms | " + target + " ms | Findings |",
     "|---:|---|---|---:|---:|---|",
     ...report.cases.map(
       (c) =>
@@ -185,5 +237,5 @@ export function reportProgress(
         " |",
     ),
   ];
-  writeFileSync("docs/preview-comparison.md", lines.join("\n") + "\n");
+  writeFileSync("docs/" + slug + "-comparison.md", lines.join("\n") + "\n");
 }

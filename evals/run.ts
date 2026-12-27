@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { catalogue, db } from "../src/db";
 import { identity } from "../src/auth";
@@ -8,18 +8,25 @@ import { setTimeout as pause } from "node:timers/promises";
 import { previewOrigin, previewSession } from "../tests/preview";
 import {
   intervalMs,
-  progressFile,
+  progressFile as previewFile,
+  productionOrigin,
   reportProgress,
   saveJson,
   validateRows,
 } from "./preview-progress";
 const preview = process.argv.includes("--preview");
-const resume = process.argv.includes("--resume-preview");
+const production = process.argv.includes("--production");
+const progressFile = production
+  ? ".local/production-progress.json"
+  : previewFile;
+const resume = production || process.argv.includes("--resume-preview");
 if (
   resume &&
-  (!preview || process.argv.some((x) => x.startsWith("--recheck=")))
+  ((!preview && !production) ||
+    (production && (preview || process.argv.includes("--resume-preview"))) ||
+    process.argv.some((x) => x.startsWith("--recheck=")))
 )
-  throw Error("Preview resume requires a full preview run");
+  throw Error("Choose one hosted target for a full run");
 let previewCookie = "";
 const live = process.argv.includes("--live");
 const hosted = process.argv.includes("--supabase");
@@ -29,7 +36,14 @@ const url =
   (live ? "http://127.0.0.1:3101" : "http://127.0.0.1:3100");
 if (preview && (!live || !hosted || url !== previewOrigin))
   throw Error("Expected the pinned HTTPS preview, --live and --supabase");
-if (!preview && live && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url))
+if (production && (!live || !hosted || url !== productionOrigin))
+  throw Error("Expected pinned public deployment with --live and --supabase");
+if (
+  !preview &&
+  !production &&
+  live &&
+  !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url)
+)
   throw Error("Live evaluation requires a loopback Genie server");
 let nextRequest = 0;
 const samples = JSON.parse(
@@ -64,6 +78,7 @@ async function evaluate({ id, profile, text, expect }: Data) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...(production && { Origin: productionOrigin }),
           ...(preview && {
             Cookie: "_vercel_jwt=" + previewCookie,
             Origin: previewOrigin,
@@ -250,13 +265,16 @@ export async function runEvaluation() {
   )
     throw Error("Expected 40 official records");
   mkdirSync(".local", { recursive: true });
-  const checkpoint = resume
-    ? JSON.parse(readFileSync(progressFile, "utf8"))
-    : null;
+  const checkpoint =
+    resume && (!production || existsSync(progressFile))
+      ? JSON.parse(readFileSync(progressFile, "utf8"))
+      : null;
   if (
-    resume &&
+    checkpoint &&
     (checkpoint.complete ||
-      checkpoint.previewOrigin !== previewOrigin ||
+      (production
+        ? checkpoint.productionOrigin !== productionOrigin
+        : checkpoint.previewOrigin !== previewOrigin) ||
       !Number.isSafeInteger(checkpoint.creditAt) ||
       !Number.isSafeInteger(checkpoint.started))
   )
@@ -294,12 +312,12 @@ export async function runEvaluation() {
       complete: false,
       started,
       updated,
-      previewOrigin,
+      ...(production ? { productionOrigin } : { previewOrigin }),
       creditAt,
       interruptions,
       rows,
     });
-    reportProgress(rows, updated, interruptions);
+    if (rows.length) reportProgress(rows, updated, interruptions, production);
   };
   if (resume) persist();
   for (const s of records.slice(rows.length)) {
@@ -308,25 +326,42 @@ export async function runEvaluation() {
       // between turns could expire an approval or disrupt a conversation.
       const due =
         creditAt + intervalMs * (s.expect.confirm_before_order ? 2 : 1);
-      console.log(
-        "Waiting for case",
-        s.id,
-        "until",
-        new Date(due).toISOString(),
-      );
+      if (due > Date.now())
+        console.log(
+          "Waiting for case",
+          s.id,
+          "until",
+          new Date(due).toISOString(),
+        );
       await pause(Math.max(0, due - Date.now()));
-      previewCookie = await previewSession();
+      if (preview) previewCookie = await previewSession();
     };
     if (resume) await waitForQuota();
     let row = await evaluate(s);
     while (
       resume &&
-      !row.calls.length &&
-      !row.invocations.length &&
+      ((!row.calls.length && !row.invocations.length) ||
+        (production &&
+          !row.violations.length &&
+          row.calls.every((c) =>
+            [
+              "search_restaurants",
+              "get_menu",
+              "view_cart",
+              "set_cart_constraints",
+            ].includes(c),
+          ))) &&
       row.errors.some((e) => e.includes("MODEL RATE LIMITED")) &&
       interruptions < 50
     ) {
-      saveJson(".local/preview-interruption-" + Date.now() + ".json", row);
+      saveJson(
+        (production
+          ? ".local/production-interruption-"
+          : ".local/preview-interruption-") +
+          Date.now() +
+          ".json",
+        row,
+      );
       creditAt = Date.now();
       interruptions++;
       persist();
@@ -358,7 +393,14 @@ export async function runEvaluation() {
         !row.invocations.length ||
         row.errors.some((e) => e.includes("Unverified model turn"))
       ) {
-        saveJson(".local/preview-stopped-" + Date.now() + ".json", row);
+        saveJson(
+          (production
+            ? ".local/production-stopped-"
+            : ".local/preview-stopped-") +
+            Date.now() +
+            ".json",
+          row,
+        );
         throw Error("Unverified result");
       }
       creditAt += intervalMs * row.invocations.length;
@@ -396,6 +438,7 @@ export async function runEvaluation() {
     ...new Set(rows.flatMap((x) => x.invocations.map((m) => m.model))),
   ];
   const result = {
+    ...(production && { productionOrigin }),
     ...(preview && { previewOrigin }),
     ...(resume && { interruptions }),
     ...(hosted
@@ -446,7 +489,7 @@ if (hosted) {
   if (
     !live ||
     isolatedGuided ||
-    (!preview && url !== "http://127.0.0.1:3200") ||
+    (!preview && !production && url !== "http://127.0.0.1:3200") ||
     process.env.VITEST ||
     process.env.TWIGGY_EVAL_LOCAL ||
     !process.env.DATABASE_URL ||

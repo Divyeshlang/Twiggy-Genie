@@ -1,0 +1,55 @@
+{
+  "updated": "2026-12-27T05:25:06.462Z",
+  "complete": false,
+  "productionOrigin": "https://twiggy-genie-eight-iota.vercel.app",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "verified": 2,
+  "total": 40,
+  "interruptions": 1,
+  "matchedLocal": {
+    "passed": 2,
+    "meanMs": 2563.5,
+    "medianMs": 2563.5,
+    "p95Ms": 4000,
+    "violations": 0,
+    "modelCalls": 4,
+    "toolCalls": 18,
+    "storedMessages": 8,
+    "simulatedOrders": 2
+  },
+  "production": {
+    "passed": 2,
+    "meanMs": 2349,
+    "medianMs": 2349,
+    "p95Ms": 2646,
+    "violations": 0,
+    "modelCalls": 4,
+    "toolCalls": 18,
+    "storedMessages": 8,
+    "simulatedOrders": 2
+  },
+  "meanReductionPercent": 8.4,
+  "verdictChanges": [],
+  "failedIds": [],
+  "cases": [
+    {
+      "id": 1,
+      "localPass": true,
+      "localMs": 4000,
+      "errors": [],
+      "violations": [],
+      "productionPass": true,
+      "productionMs": 2646
+    },
+    {
+      "id": 2,
+      "localPass": true,
+      "localMs": 1127,
+      "errors": [],
+      "violations": [],
+      "productionPass": true,
+      "productionMs": 2052
+    }
+  ]
+}

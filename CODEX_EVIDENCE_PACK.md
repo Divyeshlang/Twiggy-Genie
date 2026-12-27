@@ -1,5 +1,9 @@
 # Twiggy Genie • Codex evidence
 
+## Public benchmark | 27 December 2026 | application 7b36548
+
+The [production comparison](docs/production-comparison.md) pairs verified IDs with the 36/40 local GPT-OSS 120B baseline. Public requests use fresh guest profiles. Supabase checks cover stored reply text, modes and simulated order counts. The report marks partial results until all 40 IDs are verified. [Machine-readable results](docs/codex-evidence/test-results/production-progress.json).
+
 ## Production verification | 27 December 2026 | 7b36548
 
 [Public app](https://twiggy-genie-eight-iota.vercel.app) · [Production build](https://vercel.com/divyesh-workspace/twiggy-genie/AgvobtDsSHercJ1vRgioNXX9oNM6) · [Public alternative checks](docs/codex-evidence/test-results/production-alternatives.json) · [Browser results](docs/codex-evidence/test-results/alternatives-browser.json)

@@ -37,3 +37,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-27 | 7b36548 | User requested improvements, six retests and all 40 live intents before deployment. Codex updated src/chat.ts and tests/recovery.test.ts, added tests/compare-alternatives.mjs and used 47 verified Groq openai/gpt-oss-120b calls. All three JSON inputs matched the supplied ZIP. git diff against 0edb2a0 confirmed unchanged evals/run.ts and evals/live.ts.
 
 2026-12-27 | Deployed tested source 7b36548 after saving the full evidence in 9e33de2. Verified three separate public Groq GPT-OSS 120B requests, including node --import tsx tests/browser.ts --production. See [production verification](codex-evidence/07-ship.md).
+
+2026-12-27 | Public evaluation of release 7b36548 requested after the 90% local run. Codex added a pinned public origin in evals/run.ts and production reporting in evals/preview-progress.ts. The grading block matched 815623c. Production requires neither a Vercel cookie nor a local agent. Groq rate-limited case 3 after two verified cases. The runner saved the interruption outside the scored records.

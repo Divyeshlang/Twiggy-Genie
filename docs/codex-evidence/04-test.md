@@ -110,3 +110,11 @@ Live Groq GPT-OSS 120B passed 36/40 (90%), up 5 percentage points from 34/40. No
 The scorer accepts these alternatives. Neither gain represents an exact dish match. Mean active case time was 732.45 ms versus 875.77 ms in the [comparable local baseline](test-results/groq-revised.json). P95 was 1,385 versus 1,607 ms. Timings exclude throttling. They do not predict production latency.
 
 Commands included npm test (59 passes including six targeted cases), npm run check, node --import tsx evals/live.ts --check, npm run eval:guided, npm run eval:live and node tests/compare-alternatives.mjs. [Guided control](test-results/guided-alternatives.json) · [Live](test-results/groq-alternatives.json) · [Comparison](test-results/alternatives-comparison.json) · [Integrity](test-results/alternative-integrity.json).
+
+## Public benchmark | 27 December 2026 | application 7b36548
+
+[Per-ID comparison](../production-comparison.md) · [Production summary](test-results/production-progress.json) · [Local baseline](test-results/groq-alternatives.json)
+
+Target https://twiggy-genie-eight-iota.vercel.app was verified against deployment AgvobtDsSHercJ1vRgioNXX9oNM6. The run uses node --use-system-ca --env-file-if-exists=.env.local --import tsx evals/run.ts --live --supabase --production with APP_ORIGIN set to the public HTTPS alias. Requests reject redirects. The script reads the restricted database connection locally to verify the synthetic sessions. No production configuration was changed.
+
+The reported time includes synthetic account creation and all chat turns. Quota waits and independent database checks are excluded. Local PGlite uses loopback MCP, while Vercel uses HTTPS and Supabase with in-function MCP. The difference cannot be attributed to the model alone.
