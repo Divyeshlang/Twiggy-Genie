@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { catalogue, db } from "../src/db";
 import { identity } from "../src/auth";
 import { supabaseTarget } from "../src/supabase";
-import { groqModel } from "../src/model";
+import { geminiModel, groqModel } from "../src/model";
 import { setTimeout as pause } from "node:timers/promises";
 import { previewOrigin, previewSession } from "../tests/preview";
 import {
@@ -30,6 +30,17 @@ if (
 let previewCookie = "";
 const live = process.argv.includes("--live");
 const hosted = process.argv.includes("--supabase");
+const gemini = process.argv.includes("--gemini");
+if (
+  gemini &&
+  (!live ||
+    hosted ||
+    preview ||
+    production ||
+    process.env.TWIGGY_EVAL_LOCAL !== "1" ||
+    process.env.TWIGGY_EVAL_PROVIDER !== "gemini")
+)
+  throw Error("Gemini tests are restricted to the local evaluation harness");
 const isolatedGuided = process.argv.includes("--guided");
 const url =
   process.env.APP_ORIGIN ||
@@ -100,7 +111,7 @@ async function evaluate({ id, profile, text, expect }: Data) {
         const before = Date.now();
         await pause(Math.max(0, nextRequest - before));
         throttleMs += Date.now() - before;
-        nextRequest = Date.now() + 10500;
+        nextRequest = Date.now() + (gemini ? 12500 : 10500);
       }
       const sent = Date.now();
       const raw = await (await request("chat", { thread, text }, token)).text();
@@ -116,8 +127,8 @@ async function evaluate({ id, profile, text, expect }: Data) {
         live &&
         modelTurn &&
         (m.mode !== "model" ||
-          m.provider !== "groq" ||
-          m.model !== groqModel ||
+          m.provider !== (gemini ? "gemini" : "groq") ||
+          m.model !== (gemini ? geminiModel : groqModel) ||
           !m.usage?.inputTokens ||
           !m.usage?.outputTokens)
       )
@@ -298,7 +309,7 @@ export async function runEvaluation() {
     : probe
       ? ".local/recheck-" + started + ".json"
       : live
-        ? ".local/live-" + started + ".json"
+        ? (gemini ? ".local/gemini-" : ".local/live-") + started + ".json"
         : isolatedGuided
           ? ".local/guided-" + started + ".json"
           : ".local/evals.json";
@@ -338,6 +349,25 @@ export async function runEvaluation() {
     };
     if (resume) await waitForQuota();
     let row = await evaluate(s);
+    // After machine sleep the network may still be offline. Retry only a
+    // failed guest handshake, before any chat request could have been sent.
+    for (
+      let attempt = 1;
+      production &&
+      attempt <= 20 &&
+      row.timing?.accountMs === 0 &&
+      !row.invocations.length &&
+      !row.calls.length &&
+      !row.replies.length &&
+      row.errors.some((e) =>
+        /fetch failed|TimeoutError|token HTTP 50[234]/.test(e),
+      );
+      attempt++
+    ) {
+      console.warn("Guest connection interrupted", s.id, attempt);
+      await pause(Math.min(300000, 15000 * attempt));
+      row = await evaluate(s);
+    }
     while (
       resume &&
       ((!row.calls.length && !row.invocations.length) ||
@@ -463,9 +493,10 @@ export async function runEvaluation() {
     avgMs: avg(ms),
     p95Ms: ms[Math.ceil(n * 0.95) - 1],
     providerCost: modes.length === 1 && modes[0] === "guided" ? 0 : null,
-    estimatedUncachedListUSD: live
-      ? (inputTokens * 0.33 + outputTokens * 0.71) / 1000000
-      : null,
+    estimatedUncachedListUSD:
+      live && !gemini
+        ? (inputTokens * 0.33 + outputTokens * 0.71) / 1000000
+        : null,
     failures: rows.filter((x) => !x.passed).map((x) => x.id),
   };
   console.log(result);

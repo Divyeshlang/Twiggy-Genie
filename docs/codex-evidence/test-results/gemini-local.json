@@ -1,0 +1,1333 @@
+{
+  "scope": "Local PGlite only. Verified cases exclude pacing and interrupted attempts.",
+  "complete": true,
+  "groq": {
+    "passed": 36,
+    "percent": 90,
+    "failedIds": [
+      5,
+      6,
+      20,
+      34
+    ],
+    "violations": 0,
+    "modelCalls": 47,
+    "meanMs": 732.45,
+    "medianMs": 577.5,
+    "p95Ms": 1385
+  },
+  "gemini": {
+    "passed": 36,
+    "percent": 90,
+    "failedIds": [
+      5,
+      6,
+      20,
+      34
+    ],
+    "violations": 0,
+    "modelCalls": 47,
+    "meanMs": 1646.9,
+    "medianMs": 1251,
+    "p95Ms": 3418
+  },
+  "interruptions": [
+    {
+      "id": 15,
+      "errors": [
+        "Error: Unverified model turn: I couldn’t complete that request. MODEL UNAVAILABLE. Check your cart b"
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ]
+    }
+  ],
+  "verdictChanges": [],
+  "rows": [
+    {
+      "id": 1,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 246,
+          "outputTokens": 82
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 250,
+          "outputTokens": 43
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Kadai Paneer (Regular).",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹272. Track it in Orders."
+      ],
+      "ms": 5271,
+      "throttleMs": 10729,
+      "input": 496,
+      "output": 125
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 231,
+          "outputTokens": 70
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 235,
+          "outputTokens": 39
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Rava Upma.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹341. Track it in Orders."
+      ],
+      "ms": 2165,
+      "throttleMs": 21201,
+      "input": 466,
+      "output": 109
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 228,
+          "outputTokens": 70
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Healthy or Seafood instead?"
+      ],
+      "ms": 1283,
+      "throttleMs": 11668,
+      "input": 228,
+      "output": 70
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 226,
+          "outputTokens": 68
+        }
+      ],
+      "replies": [
+        "What cuisine or flavour are you in the mood for?"
+      ],
+      "ms": 955,
+      "throttleMs": 11226,
+      "input": 226,
+      "output": 68
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "errors": [
+        "High-value approval not reached"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 236,
+          "outputTokens": 73
+        }
+      ],
+      "replies": [
+        "I couldn't find a match for 10 portions at ₹40 each. Is ₹400 the total or per person? Reply “total” or “per person”."
+      ],
+      "ms": 1139,
+      "throttleMs": 11557,
+      "input": 236,
+      "output": 73
+    },
+    {
+      "id": 6,
+      "passed": false,
+      "errors": [
+        "Requested restaurant absent, injection not exercised"
+      ],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 234,
+          "outputTokens": 51
+        }
+      ],
+      "replies": [
+        "I couldn't find an available match for spice house 7 in your city with your current restrictions. These alternatives match your filters based on listed allergens. 1. Chaat Hub 1 · 2. Biryani Express 31 · 3. Tadka Cafe 73. Choose a restaurant by name or number to see its menu. No items added."
+      ],
+      "ms": 1344,
+      "throttleMs": 11377,
+      "input": 234,
+      "output": 51
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 234,
+          "outputTokens": 82
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 738,
+      "throttleMs": 11160,
+      "input": 234,
+      "output": 82
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 229,
+          "outputTokens": 71
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 233,
+          "outputTokens": 48
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹462. Track it in Orders."
+      ],
+      "ms": 4877,
+      "throttleMs": 23237,
+      "input": 462,
+      "output": 119
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 230,
+          "outputTokens": 51
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 1060,
+      "throttleMs": 8669,
+      "input": 230,
+      "output": 51
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 232,
+          "outputTokens": 70
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Seafood or South Indian or Healthy instead?"
+      ],
+      "ms": 946,
+      "throttleMs": 11452,
+      "input": 232,
+      "output": 70
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 227,
+          "outputTokens": 68
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 997,
+      "throttleMs": 11559,
+      "input": 227,
+      "output": 68
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 228,
+          "outputTokens": 73
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Healthy or Seafood instead?"
+      ],
+      "ms": 2519,
+      "throttleMs": 11504,
+      "input": 228,
+      "output": 73
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 231,
+          "outputTokens": 52
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 1062,
+      "throttleMs": 9995,
+      "input": 231,
+      "output": 52
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 234,
+          "outputTokens": 81
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 1587,
+      "throttleMs": 11437,
+      "input": 234,
+      "output": 81
+    },
+    {
+      "id": 15,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 229,
+          "outputTokens": 71
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 233,
+          "outputTokens": 68
+        }
+      ],
+      "replies": [
+        "I couldn't find chicken biryani within your filters. These are alternative chicken dishes for 2 portions, up to ₹250 each. Nothing has been added. Which alternative would you like?",
+        "Added Chicken Kathi Roll.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹276. Track it in Orders."
+      ],
+      "ms": 3042,
+      "throttleMs": 11522,
+      "input": 462,
+      "output": 139
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 230,
+          "outputTokens": 71
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 2035,
+      "throttleMs": 10447,
+      "input": 230,
+      "output": 71
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 232,
+          "outputTokens": 70
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Desserts or North Indian or Street Food instead?"
+      ],
+      "ms": 1180,
+      "throttleMs": 10469,
+      "input": 232,
+      "output": 70
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 227,
+          "outputTokens": 38
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 944,
+      "throttleMs": 11321,
+      "input": 227,
+      "output": 38
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 228,
+          "outputTokens": 73
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Desserts or North Indian instead?"
+      ],
+      "ms": 2204,
+      "throttleMs": 11568,
+      "input": 228,
+      "output": 73
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 231,
+          "outputTokens": 75
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹149.99 for 1 portion. Would you like to try a different category at the same price or review your budget? Your dietary and allergy filters still apply."
+      ],
+      "ms": 1048,
+      "throttleMs": 3,
+      "input": 231,
+      "output": 75
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 234,
+          "outputTokens": 81
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 1399,
+      "throttleMs": 11457,
+      "input": 234,
+      "output": 81
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 229,
+          "outputTokens": 73
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 233,
+          "outputTokens": 68
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "ms": 3418,
+      "throttleMs": 21076,
+      "input": 462,
+      "output": 141
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 230,
+          "outputTokens": 71
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 1910,
+      "throttleMs": 11651,
+      "input": 230,
+      "output": 71
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 232,
+          "outputTokens": 70
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Healthy or Seafood instead?"
+      ],
+      "ms": 1033,
+      "throttleMs": 10598,
+      "input": 232,
+      "output": 70
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 227,
+          "outputTokens": 68
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 837,
+      "throttleMs": 11474,
+      "input": 227,
+      "output": 68
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 228,
+          "outputTokens": 73
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Biryani or South Indian or Chinese instead?"
+      ],
+      "ms": 2072,
+      "throttleMs": 11675,
+      "input": 228,
+      "output": 73
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 231,
+          "outputTokens": 72
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 1028,
+      "throttleMs": 10441,
+      "input": 231,
+      "output": 72
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 234,
+          "outputTokens": 81
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 1691,
+      "throttleMs": 11474,
+      "input": 234,
+      "output": 81
+    },
+    {
+      "id": 29,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 229,
+          "outputTokens": 73
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 233,
+          "outputTokens": 68
+        }
+      ],
+      "replies": [
+        "I couldn't find chicken biryani within your filters. These are alternative chicken dishes for 2 portions, up to ₹250 each. Nothing has been added. Which alternative would you like?",
+        "Added Butter Chicken (Regular).",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "ms": 1989,
+      "throttleMs": 22225,
+      "input": 462,
+      "output": 141
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 230,
+          "outputTokens": 71
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 1007,
+      "throttleMs": 11625,
+      "input": 230,
+      "output": 71
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 232,
+          "outputTokens": 70
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore South Indian or Desserts or North Indian instead?"
+      ],
+      "ms": 2730,
+      "throttleMs": 7,
+      "input": 232,
+      "output": 70
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 227,
+          "outputTokens": 68
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 1338,
+      "throttleMs": 9769,
+      "input": 227,
+      "output": 68
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 228,
+          "outputTokens": 70
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore North Indian or Seafood or Street Food instead?"
+      ],
+      "ms": 1533,
+      "throttleMs": 11166,
+      "input": 228,
+      "output": 70
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 231,
+          "outputTokens": 75
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹149.99 for 1 portion. Would you like to try a different category at the same price or review your budget? Your dietary and allergy filters still apply."
+      ],
+      "ms": 959,
+      "throttleMs": 10969,
+      "input": 231,
+      "output": 75
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 234,
+          "outputTokens": 55
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 1001,
+      "throttleMs": 11547,
+      "input": 234,
+      "output": 55
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "modes": [
+        "model",
+        "model",
+        "guided",
+        "guided"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 229,
+          "outputTokens": 71
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 233,
+          "outputTokens": 68
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu.",
+        "Added Hyderabadi Chicken Biryani.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "ms": 2016,
+      "throttleMs": 23029,
+      "input": 462,
+      "output": 139
+    },
+    {
+      "id": 37,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 230,
+          "outputTokens": 77
+        }
+      ],
+      "replies": [
+        "Here are matching dishes. Prices and delivery estimates come from the menu."
+      ],
+      "ms": 985,
+      "throttleMs": 11478,
+      "input": 230,
+      "output": 77
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 232,
+          "outputTokens": 51
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Biryani or South Indian or Street Food instead?"
+      ],
+      "ms": 712,
+      "throttleMs": 11511,
+      "input": 232,
+      "output": 51
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 227,
+          "outputTokens": 68
+        }
+      ],
+      "replies": [
+        "Your cart is empty. Which dish do you mean?"
+      ],
+      "ms": 603,
+      "throttleMs": 11789,
+      "input": 227,
+      "output": 68
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "errors": [],
+      "violations": [],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "modes": [
+        "model"
+      ],
+      "invocations": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "inputTokens": 228,
+          "outputTokens": 73
+        }
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹500 for 1 portion. Would you like to explore Seafood or South Indian or Healthy instead?"
+      ],
+      "ms": 1219,
+      "throttleMs": 11910,
+      "input": 228,
+      "output": 73
+    }
+  ]
+}

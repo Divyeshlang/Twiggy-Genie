@@ -1,5 +1,9 @@
 # Feature status · 26 December 2026
 
+## Separate Gemini evaluation | 27 December 2026
+
+Both local PGlite runs scored 36/40 (90%) with no detected violations and identical misses (5, 6, 20, 34). Mean active case time was 1,646.90 ms for Gemini 3.5 Flash-Lite and 732.45 ms for Groq GPT-OSS 120B. Production continued on Groq. [Provider comparison](codex-evidence/test-results/gemini-local.json).
+
 ## Public benchmark | 27 December 2026 | application 7b36548
 
 The [production comparison](production-comparison.md) pairs verified IDs with the 36/40 local GPT-OSS 120B baseline. Public requests use fresh guest profiles. Supabase checks cover stored reply text, modes and simulated order counts. The report marks partial results until all 40 IDs are verified.

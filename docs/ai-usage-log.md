@@ -39,3 +39,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-27 | Deployed tested source 7b36548 after saving the full evidence in 9e33de2. Verified three separate public Groq GPT-OSS 120B requests, including node --import tsx tests/browser.ts --production. See [production verification](codex-evidence/07-ship.md).
 
 2026-12-27 | Public evaluation of release 7b36548 requested after the 90% local run. Codex added a pinned public origin in evals/run.ts and production reporting in evals/preview-progress.ts. The grading block matched 815623c. Production requires neither a Vercel cookie nor a local agent. Groq rate-limited case 3 after two verified cases. The runner saved the interruption outside the scored records.
+
+2026-12-27 | User requested a parallel local Gemini test while keeping production on Groq. Codex implemented opt-in local selection in src/model.ts, evals/live.ts and evals/run.ts, with provider safeguards in tests/model.test.ts and a separate tests/compare-gemini.mjs. The first key was rejected. The replacement authenticated successfully. No secrets entered the reports and Vercel was unchanged.

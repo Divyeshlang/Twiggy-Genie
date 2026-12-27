@@ -3,7 +3,15 @@ import { generateObject } from "ai";
 import { openai } from "@ai-sdk/openai";
 
 export const groqModel = "openai/gpt-oss-120b";
+export const geminiModel = "gemini-3.5-flash-lite";
 export function selectedModel() {
+  if (
+    process.env.TWIGGY_EVAL_LOCAL === "1" &&
+    process.env.TWIGGY_EVAL_PROVIDER === "gemini"
+  )
+    return process.env.GEMINI_API_KEY?.trim()
+      ? { provider: "gemini", model: geminiModel }
+      : null;
   if (process.env.GROQ_API_KEY?.trim())
     return { provider: "groq", model: groqModel };
   if (process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL)
@@ -71,6 +79,73 @@ export async function infer(current: string, previous: string[]) {
   }
   const schema = z.toJSONSchema(wire, { target: "draft-7" });
   delete schema.$schema;
+  if (config.provider === "gemini") {
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+        geminiModel +
+        ":generateContent",
+      {
+        method: "POST",
+        redirect: "error",
+        cache: "no-store",
+        signal: AbortSignal.timeout(30000),
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": process.env.GEMINI_API_KEY!.trim(),
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseJsonSchema: schema,
+            maxOutputTokens: 2048,
+          },
+        }),
+      },
+    );
+    if (response.status === 401) throw Error("MODEL_INVALID_KEY");
+    if (!response.ok)
+      throw Error(
+        response.status === 429
+          ? "MODEL_RATE_LIMITED"
+          : response.status === 403
+            ? "MODEL_ACCESS_DENIED"
+            : response.status === 400
+              ? "MODEL_REQUEST_REJECTED"
+              : response.status === 404
+                ? "MODEL_NOT_FOUND"
+                : "MODEL_UNAVAILABLE",
+      );
+    const data = await response.json();
+    const candidate = data.candidates?.[0];
+    if (
+      !(
+        data.modelVersion === geminiModel ||
+        data.modelVersion?.startsWith(geminiModel + "-")
+      ) ||
+      candidate?.finishReason !== "STOP"
+    )
+      throw Error("MODEL_INCOMPLETE");
+    const answer = candidate.content.parts
+      .filter((p: { thought?: boolean }) => !p.thought)
+      .map((p: { text: string }) => p.text)
+      .join("");
+    return {
+      ...config,
+      object: intent.parse(JSON.parse(answer)),
+      usage: {
+        inputTokens: z
+          .int()
+          .positive()
+          .parse(data.usageMetadata.promptTokenCount),
+        outputTokens: z
+          .int()
+          .positive()
+          .parse(data.usageMetadata.candidatesTokenCount),
+      },
+    };
+  }
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     redirect: "error",

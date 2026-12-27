@@ -9,12 +9,23 @@ import { POST as mcp } from "../src/app/mcp/route";
 async function main() {
   const check = process.argv.includes("--check");
   const guided = process.argv.includes("--guided");
+  const gemini = process.argv.includes("--gemini");
+  if (
+    gemini &&
+    (check ||
+      guided ||
+      !process.argv.includes("--live") ||
+      !process.env.GEMINI_API_KEY?.trim())
+  )
+    throw Error("Gemini local evaluation requires a separate test key");
+  if (gemini) process.env.TWIGGY_EVAL_PROVIDER = "gemini";
+  else delete process.env.TWIGGY_EVAL_PROVIDER;
   if (check || guided) {
     delete process.env.GROQ_API_KEY;
     delete process.env.OPENAI_API_KEY;
   } else if (
     !process.argv.includes("--live") ||
-    !process.env.GROQ_API_KEY?.trim()
+    (!gemini && !process.env.GROQ_API_KEY?.trim())
   )
     throw Error(
       "Set GROQ_API_KEY in the ignored .env.local file before running live evaluation.",
