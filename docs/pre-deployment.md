@@ -30,15 +30,15 @@ Windows, Node 22.17.0, Next 16.5.3, PGlite, Inspector 2.20.0 on Node 24.24.0. Ru
 | pnpm build and pnpm start -H 127.0.0.1 -p 3200 | next build --webpack passed. Local production server started. |
 | node --import tsx tests/accounts.ts | Signup, wrong password, profile, stale cart, token scope and revocation, logout, live quantity edit and stale approval passed |
 | node --import tsx tests/mcp-smoke.ts | SDK discovered 14 and exercised eight mandatory tools including isolation and replay rejection |
-| [Inspector CLI](codex-evidence/test-results/inspector-audit.json) | 14 tools, 19 successful calls, nine expected rejections, zero strict findings and matching schemas. Resource and prompt checks passed. |
+| [Inspector CLI](verification/test-results/inspector-audit.json) | 14 tools, 19 successful calls, nine expected rejections, zero strict findings and matching schemas. Resource and prompt checks passed. |
 | node --import tsx tests/browser.ts | Fresh Edge context. No horizontal overflow at 390, 430, 768, 1366, 1440 and 1920 px. Zero initial axe findings, no page errors, guest checkout and cancellation passed. SSE returned HTTP 200 with event-stream content. |
 | Browser clock checks | At 08, 13, 17, 20 and 02 hours IST the first picks were South Indian, North Indian, Street Food, South Indian and Chinese. Each opened the selected cuisine with restaurant results. |
-| node --import tsx evals/live.ts --guided and node tests/check-guided.mjs | [40 IDs](codex-evidence/test-results/guided-audit.json), 34 passes, six catalogue misses, zero detected violations. No previous passes lost. |
+| node --import tsx evals/live.ts --guided and node tests/check-guided.mjs | [40 IDs](verification/test-results/guided-audit.json), 34 passes, six catalogue misses, zero detected violations. No previous passes lost. |
 | node --env-file-if-exists=.env.local tests/release.mjs | No matches for tested credential patterns or configured secret values in tracked files, reachable Git objects and browser assets. Both bootstrap file checks passed. This scan cannot detect every secret or read text inside screenshots. |
 
 ## Release gates after authorization
 
-1. Confirm the [Codex competition conditions](codex-challenge.md), Twiggy brief unlock, submission deadlines and permission to enter the same project. Review every image and export for personal information. Preserve the real commit dates.
+1. Confirm the competition conditions, Twiggy brief unlock, submission deadlines and permission to enter the same project. Review every image and export for personal information. Preserve the real commit dates.
 2. Use a private build step to acquire the official ZIP, verify the README hash and extract into data before building. Git excludes the source archive and catalogue. Do not assume a repository checkout contains them. Run the release check on a full clone.
 3. Use a Node host that supports Streamable HTTP, SSE and server-side requests to its own origin. Configure APP_ORIGIN to the exact HTTPS URL without a trailing slash. Set DATABASE_URL for an isolated PostgreSQL database and GROQ_API_KEY privately on the server. Keep test flags off. Never upload .env.local or .local.
 4. Test initial seeding, a second cold start and persistence across restarts. Review database grants, backups, temporary account and abandoned preview retention, per-client throttling and provider spending limits. The current account creation limiter is process-local. No distributed controls were tested.

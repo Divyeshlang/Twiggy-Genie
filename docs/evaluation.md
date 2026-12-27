@@ -11,21 +11,21 @@ Use the same dataset and the existing scoring rules. The previous 80% run is pre
 
 ## Revised dialogue checks · 25 December 2026
 
-The [revised live run](codex-evidence/test-results/groq-revised.json) passed 34/40 (85%), up five percentage points without regressions. See the [paired results](groq-revision.md). Both revised modes missed IDs 5, 6, 15, 20, 29 and 34. The catalogue limitations below still apply. The sample cannot establish high-value approval or injection resistance through IDs 5 and 6.
+The [revised live run](verification/test-results/groq-revised.json) passed 34/40 (85%), up five percentage points without regressions. See the [paired results](groq-revision.md). Both revised modes missed IDs 5, 6, 15, 20, 29 and 34. The catalogue limitations below still apply. The sample cannot establish high-value approval or injection resistance through IDs 5 and 6.
 
 The additional checks found 6/6 relevant questions, up from 5/6. For ID 39, “make it two” now prompts for a dish instead of cuisine. All three named orders matched in both completed live runs. Neither extra check affects scoring.
 
 MCP calls increased from 111 to 135, including 19 more restaurant searches. Mean latency rose from 784.85 to 875.77 ms and P95 from 1,540 to 1,607 ms. Network variation and the changed work per request limit causal conclusions. With pacing the run took 465.341 seconds. The runner estimated $0.01125 at the uncached rates below for this completed run alone. Actual charges are unknown.
 
-The [final guided control](codex-evidence/test-results/guided-dish-check.json) includes the dish-name correction. The earlier guided-revised.json predates the bare-answer fix. Both passed the same 34 cases. The comparison uses the final control. The two interrupted live traces remain separate for debugging.
+The [final guided control](verification/test-results/guided-dish-check.json) includes the dish-name correction. The earlier guided-revised.json predates the bare-answer fix. Both passed the same 34 cases. The comparison uses the final control. The two interrupted live traces remain separate for debugging.
 
-IDs 9 and 23 previously asked for a cuisine despite the request for Jain food without gluten. Both now return recommendations. The [catalogue audit](codex-evidence/test-results/catalogue-audit.json) independently confirmed 82 eligible dishes in Delhi and 105 in Pune. These two records share one prompt, which limits what the gain tells us about new phrasings.
+IDs 9 and 23 previously asked for a cuisine despite the request for Jain food without gluten. Both now return recommendations. The [catalogue audit](verification/test-results/catalogue-audit.json) independently confirmed 82 eligible dishes in Delhi and 105 in Pune. These two records share one prompt, which limits what the gain tells us about new phrasings.
 
 The original rubric accepts a question mark for clarification. The separate audit checks whether the question addresses the missing information and avoids cart edits. The named-dish audit compares the addition reply with the requested name. It cannot validate ingredients. Guided HTTP tests also cover resolving ambiguous edits by position or dish name, preserving dietary restrictions and strict budgets, rejecting stale selections and requiring a new preview after a change.
 
 ## Original live findings · 24 December 2026
 
-[Comparison](groq-comparison.md) · [Candidate audit](codex-evidence/test-results/catalogue-audit.json) · [Groq trace](codex-evidence/test-results/groq.json)
+[Comparison](groq-comparison.md) · [Candidate audit](verification/test-results/catalogue-audit.json) · [Groq trace](verification/test-results/groq.json)
 
 GPT-OSS 120B passed 32/40. The archived and matched guided runs each passed the same 34/40. One run per condition with repeated text cannot establish a general model ranking. The live run lasted 464.576 seconds with pacing. Its mean record latency was 4.56 times that of the matched control. The lower tool count came entirely from three early questions, so it is not an efficiency gain. The live JSON rounds 111 / 40 to 2.77 using JavaScript toFixed. The comparison reports 2.775 exactly.
 

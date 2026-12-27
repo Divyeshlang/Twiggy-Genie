@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const dir = "docs/codex-evidence/test-results/";
+const dir = "docs/verification/test-results/";
 const read = (name) => JSON.parse(readFileSync(dir + name + ".json", "utf8"));
 const base = read("groq-revised");
 const next = read("groq-alternatives");

@@ -10,7 +10,7 @@ const file =
 const report = JSON.parse(readFileSync(file, "utf8"));
 const baseline = JSON.parse(
   readFileSync(
-    "docs/codex-evidence/test-results/guided-dish-check.json",
+    "docs/verification/test-results/guided-dish-check.json",
     "utf8",
   ),
 );

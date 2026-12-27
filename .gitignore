@@ -10,4 +10,7 @@ playwright-report/
 test-results/
 next-env.d.ts
 *.log
-!docs/codex-evidence/test-results/
+!docs/verification/test-results/
+/docs/codex-evidence/
+/CODEX_EVIDENCE_PACK.md
+/docs/codex-challenge.md

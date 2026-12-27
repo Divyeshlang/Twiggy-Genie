@@ -5,7 +5,7 @@ import { previewOrigin } from "../tests/preview";
 
 // The dashboard is derived only from verified, completed cases. No request
 // headers, tokens, raw model replies, or checkout IDs enter the progress log.
-const dir = "docs/codex-evidence/test-results/";
+const dir = "docs/verification/test-results/";
 export const productionOrigin = "https://twiggy-genie-eight-iota.vercel.app";
 export const progressFile = ".local/preview-progress.json";
 export const intervalMs = 870_000; // reported 864 seconds plus a small margin

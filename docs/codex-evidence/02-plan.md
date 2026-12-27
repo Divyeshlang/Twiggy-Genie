@@ -1,1 +1,0 @@
-User approved the detailed chat plan on the build turn. Preserve one commerce path via MCP, transactional preview, isolated judge users, eligibility checks before publication. See docs/development-plan.md and ARCHITECTURE.md.

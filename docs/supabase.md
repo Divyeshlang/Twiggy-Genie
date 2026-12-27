@@ -10,7 +10,7 @@ To repeat the restart test after building, leave loopback port 3210 free and run
 node --use-system-ca --env-file-if-exists=.env.local --import tsx tests/supabase-persistence.ts
 ~~~
 
-The test runs two successive Next processes. It leaves a synthetic account with a cleared cart and a cancelled simulated order in the dedicated test database. The [verification](codex-evidence/test-results/supabase-verified.json) uses rollback for its writes. The [restart test](codex-evidence/test-results/supabase-persistence.json) deliberately commits writes to test durability.
+The test runs two successive Next processes. It leaves a synthetic account with a cleared cart and a cancelled simulated order in the dedicated test database. The [verification](verification/test-results/supabase-verified.json) uses rollback for its writes. The [restart test](verification/test-results/supabase-persistence.json) deliberately commits writes to test durability.
 
 ## Setting up a new project
 

@@ -1,18 +1,18 @@
 # Twiggy Genie
 
-[Live app](https://twiggy-genie-eight-iota.vercel.app) · [MCP setup](#external-mcp-connection) · [Judge walkthrough](docs/twiggy-walkthrough.md) · [Evidence pack](CODEX_EVIDENCE_PACK.md)
+[Live app](https://twiggy-genie-eight-iota.vercel.app) · [MCP setup](#external-mcp-connection) · [Judge walkthrough](docs/twiggy-walkthrough.md)
 
 **MCP endpoint** `https://twiggy-genie-eight-iota.vercel.app/mcp` · Streamable HTTP · Bearer authentication · 14 tools
 
-[Latest live benchmark](docs/codex-evidence/test-results/alternatives-comparison.json) | 27 December 2026 | 36/40 (90%) on local PGlite. Two gains came from explicitly selected alternatives. [All six retests](docs/codex-evidence/04-test.md).
+[Latest live benchmark](docs/verification/test-results/alternatives-comparison.json) | 27 December 2026 | 36/40 (90%) on local PGlite. Two gains came from explicitly selected alternatives. [All six retests](docs/verification/checks.md).
 
-[Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) is live on Vercel. Orders are simulated. [Production checks](docs/codex-evidence/07-ship.md).
+[Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) is live on Vercel. Orders are simulated. [Production checks](docs/verification/checks.md).
 
-A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. Production uses Groq GPT-OSS 120B. Without a configured provider, local development uses a limited guided parser. Groq intent extraction passed local and [public browser checks](docs/codex-evidence/test-results/production-chat.json). [Public benchmark progress](docs/production-comparison.md) is reported separately from the local score. The optional Gemini comparison is isolated to local evaluation. The optional OpenAI adapter remains unverified.
+A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. Production uses Groq GPT-OSS 120B. Without a configured provider, local development uses a limited guided parser. Groq intent extraction passed local and [public browser checks](docs/verification/test-results/production-chat.json). [Public benchmark progress](docs/production-comparison.md) is reported separately from the local score. The optional Gemini comparison is isolated to local evaluation. The optional OpenAI adapter remains unverified.
 
-[Local release audit](docs/pre-deployment.md) · [Feature status](docs/feature-status.md) · [Codex challenge](docs/codex-challenge.md) · [Twiggy walkthrough](docs/twiggy-walkthrough.md)
+[Local release audit](docs/pre-deployment.md) · [Feature status](docs/feature-status.md) · [Twiggy walkthrough](docs/twiggy-walkthrough.md)
 
-![Desktop workspace](docs/codex-evidence/screenshots/1366.png)
+![Desktop workspace](docs/verification/screenshots/1366.png)
 
 ## Run locally
 
@@ -46,7 +46,7 @@ Run **pnpm run eval:live** for the Groq-only benchmark. It starts an isolated lo
 
 ## External MCP connection
 
-Use `https://twiggy-genie-eight-iota.vercel.app/mcp` in a Streamable HTTP client. A browser visit sends GET and returns HTTP 405. The endpoint accepts authenticated POST requests. [Verified public checks](docs/codex-evidence/04-test.md) covered the eight mandatory operations.
+Use `https://twiggy-genie-eight-iota.vercel.app/mcp` in a Streamable HTTP client. A browser visit sends GET and returns HTTP 405. The endpoint accepts authenticated POST requests. [Verified public checks](docs/verification/checks.md) covered the eight mandatory operations.
 
 Use the Connect MCP panel to issue a private 24-hour token, or request a fresh evaluation user. Each evaluation request creates a different account. Run this PowerShell example for a fresh test identity on the public app.
 
@@ -62,7 +62,7 @@ Connect the client to `https://twiggy-genie-eight-iota.vercel.app/mcp`. For loca
 
 The authenticated server exposes 14 tools, the static resource `twiggy://guide/ordering` and the `review-cart` prompt. Reconnect after rebuilding to refresh the advertised capabilities. The CLI suite also checks strict schema findings, discovery, resource reads and prompt retrieval.
 
-The [Inspector verification](docs/codex-evidence/inspector.md) uses a separate test profile on each launch. If Twiggy Genie is already running on port 3200, skip the first block. Use one Next process per embedded database.
+The [Inspector verification](docs/verification/inspector.md) uses a separate test profile on each launch. If Twiggy Genie is already running on port 3200, skip the first block. Use one Next process per embedded database.
 
 ~~~powershell
 $env:APP_ORIGIN='http://127.0.0.1:3200'
@@ -126,28 +126,28 @@ Follow the [dedicated database runbook](docs/supabase.md#live-groq-evaluation-on
 | 95th percentile latency | 423 ms |
 | Provider charges | $0, no model invoked |
 
-[Detailed baseline](docs/codex-evidence/test-results/guided.json) · [Evaluation methodology and failure investigation](docs/evaluation.md). No hidden tasks were run.
+[Detailed baseline](docs/verification/test-results/guided.json) · [Evaluation methodology and failure investigation](docs/evaluation.md). No hidden tasks were run.
 
 ### Original live Groq evaluation · 24 December 2026
 
 GPT-OSS 120B passed 32/40 (80%) under the same rubric. The matched guided control passed 34/40 (85%). Both had zero detected violations and five simulated checkouts. Groq used 111 MCP calls (2.775 per record), averaged 784.85 ms and reached 1,540 ms at P95, excluding pacing. The 45 verified model calls used 19,051 input and 6,466 output tokens. Uncached list-price estimate was $0.01088. Actual charges are unknown. Two extra failures came from asking unnecessary questions for actionable dietary requests.
 
-[Per-case comparison](docs/groq-comparison.md) · [Groq results](docs/codex-evidence/test-results/groq.json) · [Matched guided results](docs/codex-evidence/test-results/guided-matched.json)
+[Per-case comparison](docs/groq-comparison.md) · [Groq results](docs/verification/test-results/groq.json) · [Matched guided results](docs/verification/test-results/guided-matched.json)
 
 ### Revised live Groq evaluation · 25 December 2026
 
 GPT-OSS 120B passed **34/40 (85%)**, up five percentage points and level with the final guided control. Cases 9 and 23 now return Jain recommendations without gluten. All 32 previous passes held. The six remaining misses had no matching catalogue entry in the requested city. The run recorded five simulated checkouts and zero rubric violations. Mean latency rose from 784.85 to 875.77 ms, excluding pacing.
 
-[Per-case changes](docs/groq-revision.md) · [Revised Groq trace](docs/codex-evidence/test-results/groq-revised.json) · [Method and limitations](docs/evaluation.md)
+[Per-case changes](docs/groq-revision.md) · [Revised Groq trace](docs/verification/test-results/groq-revised.json) · [Method and limitations](docs/evaluation.md)
 
 ### Local pre-deployment audit · 25 December 2026
 
-The [fresh guided run](docs/codex-evidence/test-results/guided-audit.json) passed 34/40 with zero detected violations. Mean tool calls were 3.38 per case, mean latency 258.1 ms and P95 502 ms. No model calls or provider charges. The earlier complete Groq run averaged 3.375 calls with P95 of 1,607 ms and an estimated uncached cost of $0.01125. Actual charges are unknown. The audit repeated a live Groq cart edit and browser workflow, with the full live score retained from the earlier run.
+The [fresh guided run](docs/verification/test-results/guided-audit.json) passed 34/40 with zero detected violations. Mean tool calls were 3.38 per case, mean latency 258.1 ms and P95 502 ms. No model calls or provider charges. The earlier complete Groq run averaged 3.375 calls with P95 of 1,607 ms and an estimated uncached cost of $0.01125. Actual charges are unknown. The audit repeated a live Groq cart edit and browser workflow, with the full live score retained from the earlier run.
 
 Run the release check after a production build in a full Git checkout. The start scripts use Node's system certificate store. The browser and account tests use synthetic requests and can invoke your configured provider. Use the isolated guided runner for offline checks. Follow the [release checklist](docs/pre-deployment.md) before any hosted release.
 
 ## Project records
 
-[Architecture](ARCHITECTURE.md) · [AI usage](docs/ai-usage-log.md) · [Evidence pack](CODEX_EVIDENCE_PACK.md) · [Competition matrix](docs/competition-evaluation-matrix.md) · [Development plan](docs/development-plan.md)
+[Architecture](ARCHITECTURE.md) · [AI usage](docs/ai-usage-log.md) · [Competition matrix](docs/competition-evaluation-matrix.md) · [Development plan](docs/development-plan.md)
 
-Food images are generated cuisine illustrations. The official catalogue supplies all menu prices, IDs and metadata. The [protected Vercel preview](docs/codex-evidence/07-ship.md) requires Vercel sign-in. Production serves an empty 404 placeholder.
+Food images are generated cuisine illustrations. The official catalogue supplies all menu prices, IDs and metadata. The [protected Vercel preview](docs/verification/checks.md) requires Vercel sign-in. Production serves an empty 404 placeholder.

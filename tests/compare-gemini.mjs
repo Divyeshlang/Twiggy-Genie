@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const load = (file) => JSON.parse(readFileSync(file, "utf8"));
-const base = load("docs/codex-evidence/test-results/groq-alternatives.json");
+const base = load("docs/verification/test-results/groq-alternatives.json");
 const files = process.argv.slice(2);
 const rows = [],
   interruptions = [];

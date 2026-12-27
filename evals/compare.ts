@@ -22,7 +22,7 @@ type Row = {
     outputTokens: number;
   }[];
 };
-const dir = "docs/codex-evidence/test-results/";
+const dir = "docs/verification/test-results/";
 function read(path: string, kind: "live" | "guided" | "baseline") {
   const { rows, complete, result } = JSON.parse(readFileSync(path, "utf8")) as {
     rows: Row[];
