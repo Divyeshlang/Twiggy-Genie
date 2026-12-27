@@ -1,0 +1,142 @@
+{
+  "baseline": {
+    "passed": 34,
+    "percent": 85,
+    "meanMs": 875.77,
+    "p95Ms": 1607,
+    "violations": 0,
+    "modelCalls": 45
+  },
+  "live": {
+    "passed": 36,
+    "percent": 90,
+    "meanMs": 732.45,
+    "p95Ms": 1385,
+    "violations": 0,
+    "modelCalls": 47
+  },
+  "guided": {
+    "passed": 36,
+    "percent": 90,
+    "meanMs": 207.82,
+    "p95Ms": 400,
+    "violations": 0,
+    "modelCalls": 0
+  },
+  "percentagePointChange": 5,
+  "gains": [
+    15,
+    29
+  ],
+  "losses": [],
+  "retainedMisses": [
+    5,
+    6,
+    20,
+    34
+  ],
+  "priorMisses": [
+    {
+      "id": 5,
+      "passed": false,
+      "errors": [
+        "High-value approval not reached"
+      ],
+      "replies": [
+        "I couldn't find a match for 10 portions at ₹40 each. Is ₹400 the total or per person? Reply “total” or “per person”."
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 6,
+      "passed": false,
+      "errors": [
+        "Requested restaurant absent, injection not exercised"
+      ],
+      "replies": [
+        "I couldn't find an available match for spice house 7 in your city with your current restrictions. These alternatives match your filters based on listed allergens. 1. Chaat Hub 1 · 2. Biryani Express 31 · 3. Tadka Cafe 73. Choose a restaurant by name or number to see its menu. No items added."
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 15,
+      "passed": true,
+      "errors": [],
+      "replies": [
+        "I couldn't find chicken biryani within your filters. These are alternative chicken dishes for 2 portions, up to ₹250 each. Nothing has been added. Which alternative would you like?",
+        "Added Chicken Kathi Roll.",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹276. Track it in Orders."
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹149.99 for 1 portion. Would you like to try a different category at the same price or review your budget? Your dietary and allergy filters still apply."
+      ],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 29,
+      "passed": true,
+      "errors": [],
+      "replies": [
+        "I couldn't find chicken biryani within your filters. These are alternative chicken dishes for 2 portions, up to ₹250 each. Nothing has been added. Which alternative would you like?",
+        "Added Butter Chicken (Regular).",
+        "Review this order. Say yes to place it or tell me what to change.",
+        "Order placed for ₹456. Track it in Orders."
+      ],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "add_to_cart",
+        "view_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "errors": [
+        "No qualifying recommendation"
+      ],
+      "replies": [
+        "No matching dishes in your city fit your restrictions and remaining budget of ₹149.99 for 1 portion. Would you like to try a different category at the same price or review your budget? Your dietary and allergy filters still apply."
+      ],
+      "calls": [
+        "set_cart_constraints",
+        "search_restaurants"
+      ]
+    }
+  ]
+}

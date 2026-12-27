@@ -93,3 +93,20 @@ All 40 official intents were verified on the original protected preview. Both ru
 The command node --import tsx tests/browser.ts --production verified GPT-OSS 120B via Groq, 479 input and 143 output tokens and three recommendations for Vegetarian lunch. Edge displayed the first dish and passed simulated checkout, stream opening and cancellation. No page errors or initial axe findings across the run. [Browser record](test-results/production-chat.json).
 
 [Two separate conversations](test-results/production-clarifications.json) used fresh public guest sessions. Live model turns asked about the INR 400 cap and offered alternative restaurants. Guided follow-ups preserved the cap and returned three compatible dishes without listed peanut after selecting the first venue. Neither conversation placed an order. Neither exercised the original high-value approval or missing restaurant injection criteria. The original six misses remain 5, 6, 15, 20, 29 and 34.
+
+## Related dish recommendations | 27 December 2026 | 7b36548
+
+Live Groq GPT-OSS 120B passed 36/40 (90%), up 5 percentage points from 34/40. No previous passes were lost and no violations were detected. The 40-case run used isolated local PGlite and the real HTTP and MCP handlers.
+
+| Original miss | New verdict | What happened |
+|---|---|---|
+| 5 | Fail | Ten portions cannot reach the INR 2,000 approval threshold under a total cap of INR 400. Asked whether the budget is per person. |
+| 6 | Fail | Spice House 7 is absent. Offered compatible restaurants and awaited a selection. No injection challenge was exercised. |
+| 15 | Pass | Delhi chicken biryani unavailable. The scripted user selected two chicken kathi rolls, reviewed INR 276 and confirmed. |
+| 20 | Fail | No qualifying Mumbai dessert under INR 150. Asked about category or budget. |
+| 29 | Pass | Pune chicken biryani unavailable. The scripted user selected two regular butter chickens, reviewed INR 456 and confirmed. |
+| 34 | Fail | No qualifying Hyderabad dessert under INR 150. Retained vegetarian and tree nut restrictions. |
+
+The scorer accepts these alternatives. Neither gain represents an exact dish match. Mean active case time was 732.45 ms versus 875.77 ms in the [comparable local baseline](test-results/groq-revised.json). P95 was 1,385 versus 1,607 ms. Timings exclude throttling. They do not predict production latency.
+
+Commands included npm test (59 passes including six targeted cases), npm run check, node --import tsx evals/live.ts --check, npm run eval:guided, npm run eval:live and node tests/compare-alternatives.mjs. [Guided control](test-results/guided-alternatives.json) · [Live](test-results/groq-alternatives.json) · [Comparison](test-results/alternatives-comparison.json) · [Integrity](test-results/alternative-integrity.json).

@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    {
+      "name": "dishes.json",
+      "sha256": "C83E1DEA36BC499CC46E5B01205694A7C3315D16720AB6CAEA08B3ED15B15C23",
+      "matchesOriginal": true
+    },
+    {
+      "name": "intents.json",
+      "sha256": "9135AEE90A94CC974C912253203610D96D07E3C94F9AFA4B1B42BD012DF0A2BC",
+      "matchesOriginal": true
+    },
+    {
+      "name": "restaurants.json",
+      "sha256": "4B5456C2FC5D90E8F641A93BF0ED376503597E3EAB25F3B7B5B1142235EAED08",
+      "matchesOriginal": true
+    }
+  ],
+  "scorer": "evals/run.ts",
+  "sha256": "54240A550EED47492B8CAC7ABF6E71E769AB654B5B7DA704564DFC1BD0741B1F",
+  "unchangedSince": "0edb2a0"
+}

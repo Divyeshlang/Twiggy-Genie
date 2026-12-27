@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+[Latest live benchmark](docs/codex-evidence/test-results/alternatives-comparison.json) | 27 December 2026 | 36/40 (90%) on local PGlite. Two gains came from explicitly selected alternatives. [All six retests](docs/codex-evidence/04-test.md).
+
 [Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) is live on Vercel. Orders are simulated. [Production checks](docs/codex-evidence/07-ship.md).
 
 A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. The default experience uses a limited guided parser. Groq intent extraction passed local and [public browser checks](docs/codex-evidence/test-results/production-chat.json). The [original preview benchmark](docs/preview-comparison.md) matched the local 34/40 (85%). The optional OpenAI adapter remains unverified.

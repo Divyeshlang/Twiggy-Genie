@@ -1,5 +1,9 @@
 # Competition evaluation matrix
 
+## Related dish recommendations | 27 December 2026 | 7b36548
+
+Live Groq GPT-OSS 120B passed 36/40 (90%), up 5 percentage points from 34/40. No previous passes were lost and no violations were detected. The 40-case run used isolated local PGlite and the real HTTP and MCP handlers. Cases 15 and 29 passed after explicit selection of a chicken alternative for two. Neither city had the requested biryani. Cases 5, 6, 20 and 34 still failed. [Evidence](codex-evidence/test-results/alternatives-comparison.json). Earlier hosted figures below use the previous release.
+
 All 40 official intents were verified on the original protected preview. Both runs passed 34/40 (85%), with identical verdicts and zero detected violations. Mean active time fell from 3,848.22 to 1,139.88 ms (70.4%). [Per-intent comparison](preview-comparison.md).
 
 The public build returned three live Groq recommendations in Edge. Separate production conversations verified group budget clarification and restaurant selection. These checks do not rescore the earlier preview. [Live Groq evidence](codex-evidence/test-results/production-chat.json).
