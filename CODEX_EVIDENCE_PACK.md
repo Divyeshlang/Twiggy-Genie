@@ -1,5 +1,7 @@
 # Twiggy Genie • Codex evidence
 
+[Submission review](docs/codex-challenge.md) · [Judge walkthrough](docs/twiggy-walkthrough.md) · [Current production comparison](docs/production-comparison.md). On 27 December the public SDK discovered all 14 tools and exercised all eight mandatory operations. Public repository status remains unverified.
+
 ## Separate Gemini evaluation | 27 December 2026
 
 Both local PGlite runs scored 36/40 (90%) with no detected violations and identical misses (5, 6, 20, 34). Mean active case time was 1,646.90 ms for Gemini 3.5 Flash-Lite and 732.45 ms for Groq GPT-OSS 120B. Production continued on Groq. [Local provider comparison](docs/codex-evidence/test-results/gemini-local.json) · [Public Groq benchmark](docs/production-comparison.md).

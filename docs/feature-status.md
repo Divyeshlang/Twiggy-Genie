@@ -1,5 +1,7 @@
 # Feature status · 26 December 2026
 
+Public SDK verification passed on 27 December for all eight mandatory tools. Repository status is recorded in the [submission review](codex-challenge.md).
+
 ## Separate Gemini evaluation | 27 December 2026
 
 Both local PGlite runs scored 36/40 (90%) with no detected violations and identical misses (5, 6, 20, 34). Mean active case time was 1,646.90 ms for Gemini 3.5 Flash-Lite and 732.45 ms for Groq GPT-OSS 120B. Production continued on Groq. [Provider comparison](codex-evidence/test-results/gemini-local.json).

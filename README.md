@@ -40,6 +40,8 @@ Run **pnpm run eval:live** for the Groq-only benchmark. It starts an isolated lo
 
 ## External MCP connection
 
+For the public app, set $root to https://twiggy-genie-eight-iota.vercel.app in the example below. The public MCP endpoint is https://twiggy-genie-eight-iota.vercel.app/mcp.
+
 Use the Connect MCP panel to issue a private 24-hour token, or request a fresh evaluation user. Each evaluation request creates a different account. Example for local PowerShell
 
 ~~~powershell
