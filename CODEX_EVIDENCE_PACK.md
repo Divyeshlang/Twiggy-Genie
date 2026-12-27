@@ -1,5 +1,11 @@
 # Twiggy Genie • Codex evidence
 
+## Production verification | 27 December 2026 | 7b36548
+
+[Public app](https://twiggy-genie-eight-iota.vercel.app) · [Production build](https://vercel.com/divyesh-workspace/twiggy-genie/AgvobtDsSHercJ1vRgioNXX9oNM6) · [Public alternative checks](docs/codex-evidence/test-results/production-alternatives.json) · [Browser results](docs/codex-evidence/test-results/alternatives-browser.json)
+
+Tokyo deployment reached READY after benchmark evidence commit 9e33de2. Both public Groq checks returned labelled alternatives and left guest carts empty. Edge rendered three live recommendations, passed six viewport checks and completed simulated checkout and cancellation.
+
 ## Related dish recommendations | 27 December 2026 | 7b36548
 
 Live Groq GPT-OSS 120B passed 36/40 (90%), up 5 percentage points from 34/40. No previous passes were lost and no violations were detected. The 40-case run used isolated local PGlite and the real HTTP and MCP handlers. Cases 15 and 29 passed after explicit selection of a chicken alternative for two. Neither city had the requested biryani. Cases 5, 6, 20 and 34 still failed.

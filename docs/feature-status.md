@@ -1,5 +1,7 @@
 # Feature status · 26 December 2026
 
+[Production verification](codex-evidence/07-ship.md) on 27 December 2026 covered the two improved recommendations and a separate browser checkout.
+
 ## Related dish recommendations | 27 December 2026 | 7b36548
 
 Live Groq GPT-OSS 120B passed 36/40 (90%), up 5 percentage points from 34/40. No previous passes were lost and no violations were detected. The 40-case run used isolated local PGlite and the real HTTP and MCP handlers. Cases 15 and 29 passed after explicit selection of a chicken alternative for two. Neither city had the requested biryani. Cases 5, 6, 20 and 34 still failed. [Evidence](codex-evidence/test-results/alternatives-comparison.json). Earlier hosted figures below use the previous release.

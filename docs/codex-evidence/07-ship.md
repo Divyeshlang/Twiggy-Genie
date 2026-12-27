@@ -50,3 +50,9 @@ Public deployment authorized by the user. Verified the staging source against th
 ## Final benchmark and live production checks | 26 December 2026
 
 The public build returned three live Groq recommendations in Edge. Separate production conversations verified group budget clarification and restaurant selection. These checks do not rescore the earlier preview. [Browser result](test-results/production-chat.json) · [Conversation results](test-results/production-clarifications.json). The quota follow-up was removed after completion. No production changes were needed.
+
+## Production verification | 27 December 2026 | 7b36548
+
+[Public app](https://twiggy-genie-eight-iota.vercel.app) · [Production build](https://vercel.com/divyesh-workspace/twiggy-genie/AgvobtDsSHercJ1vRgioNXX9oNM6) · [Guest sessions](test-results/production-alternatives.json) · [Edge](test-results/alternatives-browser.json)
+
+Tokyo deployment reached READY after benchmark evidence commit 9e33de2. Both public Groq checks returned labelled alternatives and left guest carts empty. Edge rendered three live recommendations, passed six viewport checks and completed simulated checkout and cancellation. The source directory was compared with the tested workspace before vercel deploy --prod. The public alias was verified through the deployment API. Delhi offered two Chicken Kathi Rolls for INR 276 and Pune offered two portions of Butter Chicken for INR 456. No order was placed in either guest check. The browser checkout was a separate session. Public tests sampled the deployment. The full 90% result used local PGlite.

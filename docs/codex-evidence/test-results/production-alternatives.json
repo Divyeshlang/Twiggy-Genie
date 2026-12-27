@@ -1,0 +1,42 @@
+{
+  "origin": "https://twiggy-genie-eight-iota.vercel.app",
+  "scope": "Production smoke test only",
+  "checks": [
+    {
+      "id": 15,
+      "city": "Delhi",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "reply": "I couldn't find chicken biryani within your filters. These are alternative chicken dishes for 2 portions, up to ₹250 each. Nothing has been added. Which alternative would you like?",
+      "choices": [
+        {
+          "dish": "D0503",
+          "name": "Chicken Kathi Roll",
+          "restaurant": "Dosa Cafe 21",
+          "quantity": 2,
+          "total": 276
+        }
+      ],
+      "emptyCart": true,
+      "checked": "2026-12-27T05:21:03.632Z"
+    },
+    {
+      "id": 29,
+      "city": "Pune",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "reply": "I couldn't find chicken biryani within your filters. These are alternative chicken dishes for 2 portions, up to ₹250 each. Nothing has been added. Which alternative would you like?",
+      "choices": [
+        {
+          "dish": "D0418",
+          "name": "Butter Chicken (Regular)",
+          "restaurant": "Masala Kitchen 17",
+          "quantity": 2,
+          "total": 456
+        }
+      ],
+      "emptyCart": true,
+      "checked": "2026-12-27T05:21:05.031Z"
+    }
+  ]
+}
