@@ -4,13 +4,15 @@
 
 [Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) is live on Vercel. Orders are simulated. [Production checks](docs/codex-evidence/07-ship.md).
 
-A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. The default experience uses a limited guided parser. Groq intent extraction passed local and [public browser checks](docs/codex-evidence/test-results/production-chat.json). The [original preview benchmark](docs/preview-comparison.md) matched the local 34/40 (85%). The optional OpenAI adapter remains unverified.
+A simulated food-ordering workspace with one authenticated MCP path for browser actions, conversation and external clients. Production uses Groq GPT-OSS 120B. Without a configured provider, local development uses a limited guided parser. Groq intent extraction passed local and [public browser checks](docs/codex-evidence/test-results/production-chat.json). [Public benchmark progress](docs/production-comparison.md) is reported separately from the local score. The optional Gemini comparison is isolated to local evaluation. The optional OpenAI adapter remains unverified.
 
 [Local release audit](docs/pre-deployment.md) · [Feature status](docs/feature-status.md) · [Codex challenge](docs/codex-challenge.md) · [Twiggy walkthrough](docs/twiggy-walkthrough.md)
 
 ![Desktop workspace](docs/codex-evidence/screenshots/1366.png)
 
 ## Run locally
+
+Clone [Twiggy Genie](https://github.com/Divyeshlang/Twiggy-Genie) and open the repository root. [Automated checks](https://github.com/Divyeshlang/Twiggy-Genie/actions) run on pushes and pull requests.
 
 Tested with Node 22.17.0 and pnpm 11.25.0 on Windows. Use a supported Node 22 installation. From the repository root, put the [official archive](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832421911-twiggy_genie_v1.zip) in the parent folder. The original data is excluded from Git. Verify the SHA-256 is C05D33D4D9099778D618B759B38C6C995690047E83B50CB12BA56AD35CE5C68F.
 

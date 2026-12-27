@@ -7,9 +7,9 @@ import assert from "node:assert/strict";
 const git = (...args) =>
   execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 const forbidden =
-  /(?:^|\/)(?:\.env(?!\.example$)(?:\..*)?|\.local\/|data\/twiggy_genie_v1\/|[^/]+\.(?:pem|pfx|key)$)/;
+  /(?:^|\/)(?:\.env(?!\.example$)(?:\..*)?|\.local\/|data\/twiggy_genie_v1\/|[^/]+\.(?:pem|pfx|key|dpapi)$)/;
 const patterns =
-  /(?:gsk_[A-Za-z0-9]{24,}|sk-(?:proj-)?[A-Za-z0-9_-]{32,}|(?:web|mcp)_[A-Za-z0-9_-]{43}\b|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{35,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|postgres(?:ql)?:\/\/[^\s:/]+:[^@\s]+@)/;
+  /(?:AIza[A-Za-z0-9_-]{35}|AQ\.[A-Za-z0-9_.-]{40,}|gsk_[A-Za-z0-9]{24,}|sk-(?:proj-)?[A-Za-z0-9_-]{32,}|(?:web|mcp)_[A-Za-z0-9_-]{43}\b|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{35,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|postgres(?:ql)?:\/\/[^\s:/]+:[^@\s]+@)/;
 let inspected = 0;
 function check(data) {
   inspected++;
@@ -18,6 +18,7 @@ function check(data) {
     [
       process.env.GROQ_API_KEY,
       process.env.OPENAI_API_KEY,
+      process.env.GEMINI_API_KEY,
       process.env.DATABASE_URL,
     ].some((value) => value?.length >= 12 && data.includes(value))
   )

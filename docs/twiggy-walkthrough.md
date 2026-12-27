@@ -11,4 +11,4 @@ Open [the public app](https://twiggy-genie-eight-iota.vercel.app) or use [local 
 
 Time-of-day ranking was exercised locally at five IST hours. Tool activity streams and the final reply arrives together. Tracking updates the order interface. Preference reuse is limited to a recent delivered cuisine. Full Hinglish, voice and group ordering are outside verified coverage. No bonus points claimed.
 
-The supplied brief requires a public repository created after unlock and public operation. Public operation and the eight required MCP tools passed on 27 December. No Git remote was configured when checked. Verify a public repository and creation date before submission.
+The supplied brief requires a public repository created after unlock and public operation. Public operation and the eight required MCP tools passed on 27 December. The [public GitHub repository](https://github.com/Divyeshlang/Twiggy-Genie) was created on 27 December 2026 at 10:04 UTC. See [hosted checks](https://github.com/Divyeshlang/Twiggy-Genie/actions).

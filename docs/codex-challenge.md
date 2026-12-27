@@ -11,8 +11,8 @@ Twiggy Genie connects a browser agent and an independent MCP client to one trans
 | Review | [Review findings](codex-evidence/05-review.md) | Codex self-review only |
 | Document | [README](../README.md), [AGENTS](../AGENTS.md), [AI usage](ai-usage-log.md) | Local instructions and attribution |
 | Ship | [Production and preview records](codex-evidence/07-ship.md) | [Public app](https://twiggy-genie-eight-iota.vercel.app) verified in Edge and via the MCP SDK |
-| Automate | [Checks workflow](../.github/workflows/checks.yml) | Authored and locally exercised. Hosted execution outstanding. |
+| Automate | [Checks workflow](../.github/workflows/checks.yml) | Locally exercised. [Hosted check runs](https://github.com/Divyeshlang/Twiggy-Genie/actions). |
 
-Git history inspected on 27 December 2026 showed four distinct commit dates, 24 through 27 December. The project checklist calls for five days of meaningful commits. No Git remote was configured. Confirm public repository visibility and creation after the brief unlock before submitting.
+Git history inspected on 27 December 2026 showed four distinct commit dates, 24 through 27 December. The project checklist calls for five days of meaningful commits. The [public GitHub repository](https://github.com/Divyeshlang/Twiggy-Genie) was created on 27 December 2026 at 10:04 UTC. Confirm the official unlock time before submitting.
 
 Before entry, verify individual authorship, the permitted one-month window, any reuse restrictions and whether a runnable release satisfies the applicable Ship rules. Preserve a sanitized conversation export if required and available. Do not claim approval, eligibility or a hosted result from this local record.

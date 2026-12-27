@@ -1,6 +1,6 @@
 # Twiggy Genie • Codex evidence
 
-[Submission review](docs/codex-challenge.md) · [Judge walkthrough](docs/twiggy-walkthrough.md) · [Current production comparison](docs/production-comparison.md). On 27 December the public SDK discovered all 14 tools and exercised all eight mandatory operations. Public repository status remains unverified.
+[Submission review](docs/codex-challenge.md) · [Judge walkthrough](docs/twiggy-walkthrough.md) · [Current production comparison](docs/production-comparison.md). On 27 December the public SDK discovered all 14 tools and exercised all eight mandatory operations. The [public GitHub repository](https://github.com/Divyeshlang/Twiggy-Genie) is linked to this workspace.
 
 ## Separate Gemini evaluation | 27 December 2026
 

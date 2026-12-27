@@ -1,6 +1,6 @@
 # Feature status · 26 December 2026
 
-Public SDK verification passed on 27 December for all eight mandatory tools. Repository status is recorded in the [submission review](codex-challenge.md).
+Public SDK verification passed on 27 December for all eight mandatory tools. The [public GitHub repository](https://github.com/Divyeshlang/Twiggy-Genie) is linked in the [submission review](codex-challenge.md).
 
 ## Separate Gemini evaluation | 27 December 2026
 

@@ -43,3 +43,5 @@ Codex wrote the guided evaluation harness, reviewed results and authored the REA
 2026-12-27 | User requested a parallel local Gemini test while keeping production on Groq. Codex implemented opt-in local selection in src/model.ts, evals/live.ts and evals/run.ts, with provider safeguards in tests/model.test.ts and a separate tests/compare-gemini.mjs. The first key was rejected. The replacement authenticated successfully. No secrets entered the reports and Vercel was unchanged.
 
 2026-12-27 | Submission readiness question. Codex reviewed the supplied checklists and Git dates, corrected stale hosted status in the walkthrough and challenge notes, and verified all eight mandatory tools through the public MCP endpoint. No external submission or repository publication.
+
+2026-12-27 | The user supplied the public GitHub destination. Codex verified the empty repository, linked origin, expanded credential scanning for Google keys and encrypted files, and prepared the existing main history for publication. Competition entries remain separate.
