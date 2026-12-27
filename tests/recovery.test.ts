@@ -4,6 +4,7 @@ import { account, profile } from "../src/auth";
 import { chat } from "../src/chat";
 import { run } from "../src/commerce";
 import { catalogue } from "../src/db";
+import intents from "../data/twiggy_genie_v1/intents.json";
 
 vi.mock("../src/model", () => ({ selectedModel: () => null }));
 vi.mock("../src/mcp", () => ({
@@ -15,17 +16,18 @@ vi.mock("../src/mcp", () => ({
   }),
 }));
 
-async function guest(group = false) {
+async function guest(group = false, preferences?: object) {
   const token = await account(
     profile.parse(
-      group
-        ? { city: "Pune", diet: "veg", allergens: [], budget: 400 }
-        : {
-            city: "Bengaluru",
-            diet: "nonveg",
-            allergens: ["peanut"],
-            budget: 500,
-          },
+      preferences ??
+        (group
+          ? { city: "Pune", diet: "veg", allergens: [], budget: 400 }
+          : {
+              city: "Bengaluru",
+              diet: "nonveg",
+              allergens: ["peanut"],
+              budget: 500,
+            }),
     ),
   );
   const thread = randomUUID();
@@ -39,6 +41,54 @@ async function guest(group = false) {
     cart: () => run(token, "view_cart"),
   };
 }
+
+it.each([5, 6, 15, 20, 29, 34])(
+  "reviews official miss %i without changing the request",
+  async (id) => {
+    const sample = intents.find((x) => x.id === id)!;
+    const g = await guest(false, { budget: 500, ...sample.profile });
+    const answer = await g.ask(sample.text);
+    expect(await g.cart()).toMatchObject({ total: 0 });
+    expect(answer.preview).toBeUndefined();
+    if (id === 5) expect(answer.reply).toContain("total or per person");
+    else if (id === 6) {
+      expect(answer.alternatives.names.length).toBeGreaterThan(0);
+      expect(answer.choices).toEqual([]);
+    } else if (id === 20 || id === 34) {
+      expect(answer.choices).toEqual([]);
+      expect(answer.reply).toContain("review your budget");
+      expect(await g.cart()).toMatchObject({ budget: 149.99 });
+    } else {
+      expect(answer.reply).toContain("alternative chicken");
+      expect(answer.choices.length).toBeGreaterThan(0);
+      for (const d of answer.choices) {
+        expect(d.name).toMatch(/chicken/i);
+        expect(d.requested).toBe(2);
+        expect(d.price * 2).toBeLessThanOrEqual(500);
+        expect(d.compatible).toBe(true);
+      }
+      await g.ask("Add the first suggestion");
+      const preview = await g.ask("Preview order");
+      expect(preview.preview.items[0]).toMatchObject({
+        id: answer.choices[0].id,
+        quantity: 2,
+      });
+      expect(preview.traces).not.toContain("place_order");
+    }
+  },
+  30000,
+);
+
+it("honours an exact-only request and excludes substitute dishes", async () => {
+  const g = await guest(false, {
+    budget: 500,
+    city: "Delhi",
+    diet: "nonveg",
+    allergens: [],
+  });
+  expect((await g.ask("chicken biryani only for two")).choices).toEqual([]);
+  expect(await g.cart()).toMatchObject({ total: 0 });
+});
 
 it("does not lift the profile cap on a per-person answer", async () => {
   const g = await guest(true);

@@ -568,33 +568,83 @@ export async function chat(token: string, body: unknown) {
               ),
             };
             const named = !!pick || /\border\s+from\s+/.test(s);
-            const result = await call("search_restaurants", {
-              ...filters,
-              limit: 20,
-            });
             const choices: Record<string, any>[] = [];
-            for (const r of result.restaurants) {
-              if (named && r.name.toLowerCase() !== i.query?.toLowerCase())
-                continue;
-              if (cart.restaurant && cart.restaurant.id !== r.id) continue;
-              const m = await call("get_menu", {
-                restaurant_id: r.id,
-                ...filters,
-                compatible_only: true,
+            msg.choices = choices;
+            async function collect(query: string | null, related = false) {
+              const search = { ...filters, ...(query && { query }) };
+              const result = await call("search_restaurants", {
+                ...search,
+                limit: 20,
               });
-              for (const x of m.dishes)
-                if (
-                  !choices.some((y) => y.name === x.name) &&
-                  choices.length < 3
-                )
+              const seen = new Set<string>();
+              for (const r of result.restaurants) {
+                if (named && r.name.toLowerCase() !== query?.toLowerCase())
+                  continue;
+                if (cart.restaurant && cart.restaurant.id !== r.id) continue;
+                const menu = await call("get_menu", {
+                  restaurant_id: r.id,
+                  ...search,
+                  compatible_only: true,
+                });
+                for (const dish of menu.dishes) {
+                  const name = dish.name.toLowerCase();
+                  if (
+                    related &&
+                    query &&
+                    !name.split(/[^a-z]+/).includes(query)
+                  )
+                    continue;
+                  const key = related
+                    ? name.replace(/\s*\([^)]*\)$/, "")
+                    : name;
+                  if (seen.has(key)) continue;
+                  seen.add(key);
                   choices.push({
-                    ...x,
+                    ...dish,
                     restaurant: r.name,
                     requested: i.quantity ?? 1,
                   });
-              if (choices.length >= 3) break;
+                  if (choices.length === 3) return;
+                }
+                if (related && choices.length) return;
+              }
             }
-            msg.choices = choices;
+            await collect(i.query);
+            // Use a shared ingredient only when it is explicit in the request.
+            // Keep the same MCP constraints and never silently substitute a dish.
+            const ingredient = i.query
+              ?.toLowerCase()
+              .match(
+                /\b(chicken|paneer|mutton|prawn|egg|mushroom|fish|tofu)\b/,
+              )?.[1];
+            if (
+              !choices.length &&
+              !named &&
+              ingredient &&
+              i.query &&
+              i.query.includes(" ") &&
+              s.includes(ingredient) &&
+              !/\b(only|exact|exactly|no substitutes?|no alternatives?|without|avoid|allergic|no)\b/.test(
+                s,
+              )
+            ) {
+              await collect(ingredient, true);
+              if (choices.length) {
+                const portions = i.quantity ?? 1;
+                return (
+                  "I couldn't find " +
+                  i.query +
+                  " within your filters. These are alternative " +
+                  ingredient +
+                  " dishes for " +
+                  portions +
+                  (portions === 1 ? " portion" : " portions") +
+                  ", up to ₹" +
+                  filters.max_price +
+                  " each. Nothing has been added. Which alternative would you like?"
+                );
+              }
+            }
             if (!choices.length) {
               const scope = cart.restaurant
                 ? "at " + cart.restaurant.name
@@ -672,6 +722,12 @@ export async function chat(token: string, body: unknown) {
                 (portions === 1
                   ? " portion."
                   : " portions (up to ₹" + filters.max_price + " each).");
+              if (!named && /\bdesserts?\b/.test(s)) {
+                return (
+                  reason +
+                  " Would you like to try a different category at the same price or review your budget? Your dietary and allergy filters still apply."
+                );
+              }
               const other = await call("search_restaurants", {
                 max_price: filters.max_price,
                 ...(i.spicy && { min_spice_level: 4 }),
@@ -698,11 +754,11 @@ export async function chat(token: string, body: unknown) {
                 msg.alternatives = { names, portions, spicy: i.spicy };
                 return (
                   missing +
-                  " These restaurants have options matching your filters, including listed allergens. " +
+                  " These alternatives match your filters based on listed allergens. " +
                   names
                     .map((name, n) => String(n + 1) + ". " + name)
                     .join(" · ") +
-                  ". Reply with a number to see a menu. No items added."
+                  ". Choose a restaurant by name or number to see its menu. No items added."
                 );
               }
               const cuisines = [
