@@ -1,5 +1,9 @@
 # Twiggy Genie
 
+[Live app](https://twiggy-genie-eight-iota.vercel.app) · [MCP setup](#external-mcp-connection) · [Judge walkthrough](docs/twiggy-walkthrough.md) · [Evidence pack](CODEX_EVIDENCE_PACK.md)
+
+**MCP endpoint** `https://twiggy-genie-eight-iota.vercel.app/mcp` · Streamable HTTP · Bearer authentication · 14 tools
+
 [Latest live benchmark](docs/codex-evidence/test-results/alternatives-comparison.json) | 27 December 2026 | 36/40 (90%) on local PGlite. Two gains came from explicitly selected alternatives. [All six retests](docs/codex-evidence/04-test.md).
 
 [Twiggy Genie](https://twiggy-genie-eight-iota.vercel.app) is live on Vercel. Orders are simulated. [Production checks](docs/codex-evidence/07-ship.md).
@@ -42,17 +46,17 @@ Run **pnpm run eval:live** for the Groq-only benchmark. It starts an isolated lo
 
 ## External MCP connection
 
-For the public app, set $root to https://twiggy-genie-eight-iota.vercel.app in the example below. The public MCP endpoint is https://twiggy-genie-eight-iota.vercel.app/mcp.
+Use `https://twiggy-genie-eight-iota.vercel.app/mcp` in a Streamable HTTP client. A browser visit sends GET and returns HTTP 405. The endpoint accepts authenticated POST requests. [Verified public checks](docs/codex-evidence/04-test.md) covered the eight mandatory operations.
 
-Use the Connect MCP panel to issue a private 24-hour token, or request a fresh evaluation user. Each evaluation request creates a different account. Example for local PowerShell
+Use the Connect MCP panel to issue a private 24-hour token, or request a fresh evaluation user. Each evaluation request creates a different account. Run this PowerShell example for a fresh test identity on the public app.
 
 ~~~powershell
-$root='http://127.0.0.1:3100'
+$root='https://twiggy-genie-eight-iota.vercel.app'
 $body=@{ diet='veg'; allergens=@('peanut'); city='Bengaluru'; budget=500 } | ConvertTo-Json
 $session=Invoke-RestMethod -Method Post -Uri "$root/api/eval/token" -ContentType 'application/json' -Body $body
 ~~~
 
-Connect an SDK client with Streamable HTTP at `http://127.0.0.1:3100/mcp` for the example above. Supply Authorization with the Bearer scheme and the value of `$session.token`. Do not record the token in screenshots or command history.
+Connect the client to `https://twiggy-genie-eight-iota.vercel.app/mcp`. For local development, replace the origin in both URLs with `http://127.0.0.1:3100`. Supply Authorization with the Bearer scheme and the value of `$session.token`. Do not record the token in screenshots or command history.
 
 ### Local MCP Inspector on port 3200
 
